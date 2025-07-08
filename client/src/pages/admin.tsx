@@ -249,7 +249,7 @@ export default function Admin() {
   const highPrioritySubmissions = submissions.filter((s: ContactSubmission) => s.priority === "high").length;
 
   return (
-    <div className="pt-16">
+    <div className="pt-16 pr-20 md:pr-64">
       {/* Hero Section */}
       <section className="py-20 relative grid-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

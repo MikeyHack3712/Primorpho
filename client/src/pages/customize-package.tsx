@@ -189,7 +189,7 @@ export default function CustomizePackage() {
   }, {} as Record<string, AddOn[]>);
 
   return (
-    <div className="min-h-screen bg-background neural-bg">
+    <div className="min-h-screen bg-background neural-bg pr-20 md:pr-64">
       {/* Header */}
       <section className="pt-32 pb-8 px-4">
         <div className="max-w-7xl mx-auto">

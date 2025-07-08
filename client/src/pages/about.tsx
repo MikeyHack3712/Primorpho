@@ -7,7 +7,7 @@ import Neural3D from "@/components/ui/neural-3d";
 
 export default function About() {
   return (
-    <div className="min-h-screen bg-background neural-bg relative">
+    <div className="min-h-screen bg-background neural-bg relative pr-20 md:pr-64">
       <Neural3D intensity="subtle" />
       {/* Header Section */}
       <section className="pt-20 md:pt-24 pb-6 md:pb-12 px-4">
