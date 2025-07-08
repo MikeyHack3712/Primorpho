@@ -34,7 +34,7 @@ export default function Navigation() {
       </div>
 
       {/* Right Sidebar Navigation - Desktop */}
-      <nav className="fixed top-0 right-0 h-full w-20 md:w-72 z-40 hidden md:flex flex-col items-center md:items-start justify-center">
+      <nav className="group fixed top-0 right-0 h-full w-20 hover:w-72 z-40 hidden md:flex flex-col items-center md:items-start justify-center transition-all duration-500 ease-in-out">
         {/* Sidebar Background with Neural Grid Effect */}
         <div className="absolute inset-0 bg-gradient-to-b from-gray-900/95 via-black/98 to-gray-900/95 backdrop-blur-2xl"></div>
         <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_24%,rgba(6,182,212,0.03)_25%,rgba(6,182,212,0.03)_26%,transparent_27%,transparent_74%,rgba(6,182,212,0.03)_75%,rgba(6,182,212,0.03)_76%,transparent_77%,transparent),linear-gradient(rgba(6,182,212,0.03)_24%,transparent_25%,transparent_26%,rgba(6,182,212,0.03)_27%,rgba(6,182,212,0.03)_74%,transparent_75%,transparent_76%,rgba(6,182,212,0.03)_77%,rgba(6,182,212,0.03))] bg-[size:24px_24px]"></div>
@@ -47,11 +47,11 @@ export default function Navigation() {
         </div>
         
         {/* Navigation Content */}
-        <div className="relative z-10 flex flex-col space-y-2 px-3 md:px-8">
+        <div className="relative z-10 flex flex-col space-y-2 px-3 group-hover:px-8 transition-all duration-500">
           {navItems.map((item, index) => (
             <Link key={item.href} href={item.href}>
               <div
-                className={`group relative overflow-hidden rounded-lg transition-all duration-500 hover:scale-105 ${
+                className={`nav-item relative overflow-hidden rounded-lg transition-all duration-500 hover:scale-105 ${
                   isActive(item.href) 
                     ? "bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 shadow-lg shadow-cyan-400/25" 
                     : "bg-gray-900/40 border border-gray-700/50 hover:border-gray-600/70 hover:bg-gray-800/60"
@@ -64,15 +64,15 @@ export default function Navigation() {
                 )}
                 
                 {/* Content */}
-                <div className="relative px-4 md:px-6 py-4 md:py-5">
-                  <div className="flex items-center justify-center md:justify-start">
+                <div className="relative px-4 group-hover:px-6 py-4 group-hover:py-5 transition-all duration-500">
+                  <div className="flex items-center justify-center group-hover:justify-start transition-all duration-500">
                     {item.special && (
                       <div className="relative">
-                        <Zap className="w-5 h-5 md:mr-3 text-yellow-400 drop-shadow-lg" />
+                        <Zap className="w-5 h-5 group-hover:mr-3 text-yellow-400 drop-shadow-lg transition-all duration-500" />
                         <div className="absolute inset-0 w-5 h-5 bg-yellow-400/20 rounded-full blur-sm animate-pulse"></div>
                       </div>
                     )}
-                    <span className={`hidden md:inline font-medium tracking-wide transition-colors duration-300 ${
+                    <span className={`opacity-0 group-hover:opacity-100 max-w-0 group-hover:max-w-xs overflow-hidden whitespace-nowrap font-medium tracking-wide transition-all duration-500 ${
                       isActive(item.href) 
                         ? "text-cyan-300 font-semibold" 
                         : item.special 
@@ -90,7 +90,7 @@ export default function Navigation() {
                   
                   {/* Hover Effect Line */}
                   {!isActive(item.href) && (
-                    <div className="absolute bottom-0 left-0 w-0 h-px bg-gradient-to-r from-cyan-400 to-purple-400 transition-all duration-300 group-hover:w-full"></div>
+                    <div className="absolute bottom-0 left-0 w-0 h-px bg-gradient-to-r from-cyan-400 to-purple-400 transition-all duration-300 nav-item:hover:w-full"></div>
                   )}
                 </div>
               </div>
@@ -100,6 +100,11 @@ export default function Navigation() {
         
         {/* Bottom Accent */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-12 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"></div>
+        
+        {/* Expand Hint */}
+        <div className="absolute top-1/2 right-2 transform -translate-y-1/2 opacity-30 group-hover:opacity-0 transition-opacity duration-300">
+          <div className="w-1 h-8 bg-gradient-to-b from-cyan-400/40 to-purple-400/40 rounded-full animate-pulse"></div>
+        </div>
       </nav>
 
       {/* Mobile Navigation */}
