@@ -25,7 +25,7 @@ export default function Home() {
           
           <div className="max-w-3xl mx-auto mb-4 md:mb-8 px-4">
             <p className="text-base md:text-xl text-readable leading-relaxed">
-              We build websites that <span className="text-cyan-300 font-semibold">actually work</span>.
+              Your website becomes your <span className="text-cyan-300 font-semibold">best salesperson</span> — working 24/7 to tell your story, showcase your expertise, and convert visitors into customers.
             </p>
           </div>
 

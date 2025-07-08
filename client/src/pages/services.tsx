@@ -22,62 +22,68 @@ interface Package {
 
 const packages: Package[] = [
   {
-    id: "launchpad",
-    name: "LAUNCHPAD",
+    id: "basic",
+    name: "BASIC",
     basePrice: 2500,
     duration: "1-2 WEEKS",
     color: "yellow-400",
     icon: <Rocket className="w-8 h-8 text-yellow-400" />,
-    description: "Fast market entry with professional digital presence that converts visitors to customers.",
+    description: "Perfect starter package for small businesses ready to establish their online presence.",
     features: [
-      "3-5 Page Website",
-      "Mobile Responsive Design", 
-      "Basic SEO Optimization",
-      "Contact Form Integration",
-      "Social Media Links",
-      "Google Analytics Setup",
-      "1 Month Free Support"
+      "Custom homepage design",
+      "About, Services, and Contact pages",
+      "Mobile optimization",
+      "Custom chatbot (non-AI) setup",
+      "SEO-friendly setup",
+      "1 revision included",
+      "Google Analytics setup",
+      "Social media integration"
     ]
   },
   {
-    id: "pro-presence",
-    name: "PRO PRESENCE", 
-    basePrice: 5500,
+    id: "professional",
+    name: "PROFESSIONAL", 
+    basePrice: 4500,
     duration: "2-3 WEEKS",
     color: "purple-400",
     icon: <Zap className="w-8 h-8 text-purple-400" />,
-    description: "Comprehensive digital platform that drives revenue growth and establishes market authority.",
+    description: "Complete business solution with advanced features to drive growth and conversions.",
     features: [
-      "8-12 Page Website",
-      "Custom Design System",
-      "Advanced SEO Package",
-      "Blog/News Section",
-      "Lead Generation Forms",
-      "Performance Optimization",
-      "Social Media Integration",
-      "3 Months Free Support"
+      "Custom homepage design",
+      "About, Gallery, FAQ, Contact, and Booking pages",
+      "Mobile optimization",
+      "Custom chatbot (non-AI) setup",
+      "SEO-friendly setup",
+      "1 revision included",
+      "Blog/News section",
+      "Lead capture forms",
+      "Performance optimization",
+      "3 months free support"
     ],
     popular: true
   },
   {
-    id: "smart-business",
-    name: "SMART BUSINESS",
-    basePrice: 12000,
+    id: "premium",
+    name: "PREMIUM",
+    basePrice: 7500,
     monthlyPrice: 800,
     duration: "3-4 WEEKS + ONGOING",
     color: "cyan-400", 
     icon: <Shield className="w-8 h-8 text-cyan-400" />,
-    description: "Premium digital infrastructure for market leaders who demand exceptional performance and ROI.",
+    description: "Enterprise-level solution with custom features and ongoing optimization.",
     features: [
-      "Unlimited Pages",
-      "Custom Web Application",
-      "AI-Powered Features",
-      "Advanced Database Design",
-      "API Development",
-      "Third-party Integrations",
-      "Performance Monitoring",
-      "Ongoing Optimization",
-      "Priority Support"
+      "Custom homepage design",
+      "About, Gallery, FAQ, Contact, and Booking pages",
+      "Mobile optimization", 
+      "Custom chatbot (non-AI) setup",
+      "SEO-friendly setup",
+      "1 revision included",
+      "Custom web application features",
+      "Database integration",
+      "Third-party integrations",
+      "Performance monitoring",
+      "Ongoing optimization",
+      "Priority support"
     ]
   }
 ];
@@ -171,17 +177,133 @@ export default function Services() {
         </div>
       </section>
 
+      {/* Optional Upgrades */}
+      <section className="pb-8 md:pb-12 px-4">
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold font-cyber text-cyan-400 mb-6 text-center text-subheading">
+            OPTIONAL UPGRADES
+          </h2>
+          <Card className="glass-card">
+            <CardContent className="p-6 md:p-8">
+              <div className="flex items-start gap-4">
+                <div className="text-cyan-400 text-2xl">🔹</div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-bold text-cyan-400 mb-2">AI Chatbot Integration</h3>
+                  <p className="text-readable mb-4">
+                    Add intelligence to your chatbot so it can answer questions, qualify leads, and help with bookings 24/7.
+                  </p>
+                  <div className="text-lg font-bold text-yellow-400">Starting at $750</div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* My Process */}
+      <section className="pb-8 md:pb-12 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold font-cyber text-purple-400 mb-8 text-center text-subheading">
+            MY PROCESS
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            <Card className="glass-card text-center">
+              <CardContent className="p-6">
+                <div className="w-16 h-16 mx-auto mb-4 bg-yellow-400/20 rounded-full flex items-center justify-center">
+                  <span className="text-2xl">🎨</span>
+                </div>
+                <h3 className="text-xl font-bold text-yellow-400 mb-2">Design</h3>
+                <p className="text-readable mb-2">1–2 weeks</p>
+                <p className="text-sm text-gray-400">Creating your custom design and getting your approval</p>
+              </CardContent>
+            </Card>
+            <Card className="glass-card text-center">
+              <CardContent className="p-6">
+                <div className="w-16 h-16 mx-auto mb-4 bg-purple-400/20 rounded-full flex items-center justify-center">
+                  <span className="text-2xl">⚡</span>
+                </div>
+                <h3 className="text-xl font-bold text-purple-400 mb-2">Build</h3>
+                <p className="text-readable mb-2">1–2 weeks</p>
+                <p className="text-sm text-gray-400">Coding your website with all features and functionality</p>
+              </CardContent>
+            </Card>
+            <Card className="glass-card text-center">
+              <CardContent className="p-6">
+                <div className="w-16 h-16 mx-auto mb-4 bg-cyan-400/20 rounded-full flex items-center justify-center">
+                  <span className="text-2xl">🚀</span>
+                </div>
+                <h3 className="text-xl font-bold text-cyan-400 mb-2">Launch</h3>
+                <p className="text-readable mb-2">Polishing, testing, and going live</p>
+                <p className="text-sm text-gray-400">Final testing and making your site live for the world</p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Maintenance & Support */}
+      <section className="pb-8 md:pb-12 px-4">
+        <div className="max-w-4xl mx-auto">
+          <Card className="glass-card">
+            <CardContent className="p-6 md:p-8">
+              <div className="flex items-start gap-4">
+                <div className="text-purple-400 text-2xl">💼</div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-bold text-purple-400 mb-2">Ongoing Maintenance & Support</h3>
+                  <p className="text-readable mb-4">
+                    $150/month — Includes monthly updates, bug fixes, backups, and priority support.
+                  </p>
+                  <p className="text-sm text-gray-400">(Optional add-on available for all packages)</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="pb-8 md:pb-12 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-2xl md:text-3xl font-bold font-cyber text-cyan-400 mb-8 text-center text-subheading">
+            CLIENT FEEDBACK
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+            <Card className="glass-card">
+              <CardContent className="p-6">
+                <div className="mb-4">
+                  <div className="flex text-yellow-400 mb-2">★★★★★</div>
+                  <p className="text-readable italic mb-4">
+                    "Primorpho transformed my old site into a high-end experience. The process was smooth and the results exceeded my expectations."
+                  </p>
+                  <div className="text-sm text-gray-400">— Sarah M., Restaurant Owner</div>
+                </div>
+              </CardContent>
+            </Card>
+            <Card className="glass-card">
+              <CardContent className="p-6">
+                <div className="mb-4">
+                  <div className="flex text-yellow-400 mb-2">★★★★★</div>
+                  <p className="text-readable italic mb-4">
+                    "Super clear process and reliable communication. Highly recommend! My website now actually brings in customers."
+                  </p>
+                  <div className="text-sm text-gray-400">— Mike T., Consulting Business</div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
+
       {/* Call to Action */}
       <section className="pb-16 px-4">
         <div className="max-w-4xl mx-auto">
           <Card className="glass-card">
             <CardContent className="p-8 text-center">
               <h3 className="text-2xl font-bold font-cyber text-cyan-400 mb-4 text-subheading">
-                NEED SOMETHING CUSTOM?
+                READY TO GET STARTED?
               </h3>
               <p className="text-readable mb-6">
-                Every business is unique. If none of our packages fit your exact needs, 
-                let's discuss a custom solution tailored specifically for you.
+                Choose a package above or contact me for a custom solution tailored to your business needs.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button 
@@ -189,7 +311,7 @@ export default function Services() {
                   asChild
                 >
                   <Link href="/contact">
-                    REQUEST CUSTOM QUOTE
+                    GET CUSTOM QUOTE
                   </Link>
                 </Button>
                 <Button 
