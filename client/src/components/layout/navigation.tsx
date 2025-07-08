@@ -34,30 +34,72 @@ export default function Navigation() {
       </div>
 
       {/* Right Sidebar Navigation - Desktop */}
-      <nav className="fixed top-0 right-0 h-full w-20 md:w-64 z-40 backdrop-blur-xl bg-black/90 border-l border-gray-800/30 hidden md:flex flex-col items-center md:items-start justify-center">
-        <div className="flex flex-col space-y-1 md:space-y-2 px-2 md:px-6">
-          {navItems.map((item) => (
+      <nav className="fixed top-0 right-0 h-full w-20 md:w-72 z-40 hidden md:flex flex-col items-center md:items-start justify-center">
+        {/* Sidebar Background with Neural Grid Effect */}
+        <div className="absolute inset-0 bg-gradient-to-b from-gray-900/95 via-black/98 to-gray-900/95 backdrop-blur-2xl"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_24%,rgba(6,182,212,0.03)_25%,rgba(6,182,212,0.03)_26%,transparent_27%,transparent_74%,rgba(6,182,212,0.03)_75%,rgba(6,182,212,0.03)_76%,transparent_77%,transparent),linear-gradient(rgba(6,182,212,0.03)_24%,transparent_25%,transparent_26%,rgba(6,182,212,0.03)_27%,rgba(6,182,212,0.03)_74%,transparent_75%,transparent_76%,rgba(6,182,212,0.03)_77%,rgba(6,182,212,0.03))] bg-[size:24px_24px]"></div>
+        <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-cyan-400/20 to-transparent"></div>
+        
+        {/* Animated Scanner Line */}
+        <div className="absolute inset-y-0 left-0 w-full overflow-hidden">
+          <div className="absolute left-0 w-px h-20 bg-gradient-to-b from-transparent via-cyan-400/60 to-transparent animate-pulse"></div>
+          <div className="absolute left-0 w-full h-px bg-gradient-to-r from-cyan-400/30 via-transparent to-transparent animate-[scan_3s_ease-in-out_infinite]"></div>
+        </div>
+        
+        {/* Navigation Content */}
+        <div className="relative z-10 flex flex-col space-y-2 px-3 md:px-8">
+          {navItems.map((item, index) => (
             <Link key={item.href} href={item.href}>
               <div
-                className={`relative px-3 md:px-4 py-3 md:py-3 rounded-md text-sm font-medium tracking-wide transition-all duration-300 group w-full text-center md:text-left ${
+                className={`group relative overflow-hidden rounded-lg transition-all duration-500 hover:scale-105 ${
                   isActive(item.href) 
-                    ? "text-cyan-300 bg-cyan-300/10 border border-cyan-300/30" 
-                    : item.special 
-                      ? "text-yellow-300 hover:text-yellow-200 hover:bg-yellow-300/10" 
-                      : "text-gray-400 hover:text-gray-200 hover:bg-gray-300/10"
+                    ? "bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 shadow-lg shadow-cyan-400/25" 
+                    : "bg-gray-900/40 border border-gray-700/50 hover:border-gray-600/70 hover:bg-gray-800/60"
                 }`}
+                style={{ animationDelay: `${index * 100}ms` }}
               >
-                <span className="relative flex items-center justify-center md:justify-start">
-                  {item.special && <Zap className="w-4 h-4 md:mr-2 opacity-70" />}
-                  <span className="hidden md:inline">{item.label}</span>
-                </span>
-                {!isActive(item.href) && (
-                  <div className="absolute left-1 md:left-1/2 bottom-1 w-0 h-px bg-cyan-300/60 transition-all duration-300 group-hover:w-3/4 md:group-hover:left-1/8"></div>
+                {/* Animated Background Gradient */}
+                {isActive(item.href) && (
+                  <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/10 via-purple-400/10 to-cyan-400/10 animate-[gradient_3s_ease-in-out_infinite]"></div>
                 )}
+                
+                {/* Content */}
+                <div className="relative px-4 md:px-6 py-4 md:py-5">
+                  <div className="flex items-center justify-center md:justify-start">
+                    {item.special && (
+                      <div className="relative">
+                        <Zap className="w-5 h-5 md:mr-3 text-yellow-400 drop-shadow-lg" />
+                        <div className="absolute inset-0 w-5 h-5 bg-yellow-400/20 rounded-full blur-sm animate-pulse"></div>
+                      </div>
+                    )}
+                    <span className={`hidden md:inline font-medium tracking-wide transition-colors duration-300 ${
+                      isActive(item.href) 
+                        ? "text-cyan-300 font-semibold" 
+                        : item.special 
+                          ? "text-yellow-300 group-hover:text-yellow-200" 
+                          : "text-gray-300 group-hover:text-gray-100"
+                    }`}>
+                      {item.label}
+                    </span>
+                  </div>
+                  
+                  {/* Active Indicator */}
+                  {isActive(item.href) && (
+                    <div className="absolute right-0 top-1/2 transform -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-cyan-400 to-purple-400 rounded-l-full shadow-lg shadow-cyan-400/50"></div>
+                  )}
+                  
+                  {/* Hover Effect Line */}
+                  {!isActive(item.href) && (
+                    <div className="absolute bottom-0 left-0 w-0 h-px bg-gradient-to-r from-cyan-400 to-purple-400 transition-all duration-300 group-hover:w-full"></div>
+                  )}
+                </div>
               </div>
             </Link>
           ))}
         </div>
+        
+        {/* Bottom Accent */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-12 h-px bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"></div>
       </nav>
 
       {/* Mobile Navigation */}
@@ -77,25 +119,51 @@ export default function Navigation() {
         {/* Mobile slide-in menu */}
         {isOpen && (
           <div className="fixed inset-0 z-40">
-            <div className="absolute inset-0 bg-black/80" onClick={() => setIsOpen(false)} />
-            <div className="absolute top-0 right-0 h-full w-64 backdrop-blur-xl bg-black/95 border-l border-gray-800/30 flex flex-col justify-center">
-              <div className="px-6 space-y-2">
-                {navItems.map((item) => (
+            <div className="absolute inset-0 bg-black/90 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
+            <div className="absolute top-0 right-0 h-full w-80 flex flex-col justify-center">
+              {/* Mobile Sidebar Background */}
+              <div className="absolute inset-0 bg-gradient-to-b from-gray-900/98 via-black/99 to-gray-900/98 backdrop-blur-2xl"></div>
+              <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_24%,rgba(6,182,212,0.03)_25%,rgba(6,182,212,0.03)_26%,transparent_27%,transparent_74%,rgba(6,182,212,0.03)_75%,rgba(6,182,212,0.03)_76%,transparent_77%,transparent),linear-gradient(rgba(6,182,212,0.03)_24%,transparent_25%,transparent_26%,rgba(6,182,212,0.03)_27%,rgba(6,182,212,0.03)_74%,transparent_75%,transparent_76%,rgba(6,182,212,0.03)_77%,rgba(6,182,212,0.03))] bg-[size:24px_24px]"></div>
+              <div className="absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-cyan-400/30 to-transparent"></div>
+              
+              {/* Navigation Content */}
+              <div className="relative z-10 px-8 space-y-3">
+                {navItems.map((item, index) => (
                   <Link key={item.href} href={item.href}>
                     <div
-                      className={`block px-4 py-3 rounded-md text-base font-medium transition-colors duration-300 ${
-                        isActive(item.href)
-                          ? "text-cyan-300 bg-cyan-300/10"
-                          : item.special
-                            ? "text-yellow-300 hover:text-yellow-200 hover:bg-yellow-300/10"
-                            : "text-gray-400 hover:text-gray-200 hover:bg-gray-300/10"
+                      className={`group relative overflow-hidden rounded-lg transition-all duration-500 ${
+                        isActive(item.href) 
+                          ? "bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 shadow-lg shadow-cyan-400/25" 
+                          : "bg-gray-900/50 border border-gray-700/50 hover:border-gray-600/70 hover:bg-gray-800/70"
                       }`}
+                      style={{ animationDelay: `${index * 100}ms` }}
                       onClick={() => setIsOpen(false)}
                     >
-                      <span className="flex items-center">
-                        {item.special && <Zap className="w-4 h-4 mr-2 opacity-70" />}
-                        {item.label}
-                      </span>
+                      {/* Content */}
+                      <div className="relative px-6 py-4">
+                        <div className="flex items-center">
+                          {item.special && (
+                            <div className="relative mr-4">
+                              <Zap className="w-5 h-5 text-yellow-400 drop-shadow-lg" />
+                              <div className="absolute inset-0 w-5 h-5 bg-yellow-400/20 rounded-full blur-sm animate-pulse"></div>
+                            </div>
+                          )}
+                          <span className={`font-medium tracking-wide text-lg transition-colors duration-300 ${
+                            isActive(item.href) 
+                              ? "text-cyan-300 font-semibold" 
+                              : item.special 
+                                ? "text-yellow-300" 
+                                : "text-gray-300"
+                          }`}>
+                            {item.label}
+                          </span>
+                        </div>
+                        
+                        {/* Active Indicator */}
+                        {isActive(item.href) && (
+                          <div className="absolute right-0 top-1/2 transform -translate-y-1/2 w-1 h-8 bg-gradient-to-b from-cyan-400 to-purple-400 rounded-l-full shadow-lg shadow-cyan-400/50"></div>
+                        )}
+                      </div>
                     </div>
                   </Link>
                 ))}

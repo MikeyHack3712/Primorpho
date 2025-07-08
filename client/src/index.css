@@ -7,6 +7,17 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Custom animations for navigation */
+@keyframes scan {
+  0%, 100% { transform: translateY(0); opacity: 0.3; }
+  50% { transform: translateY(100vh); opacity: 1; }
+}
+
+@keyframes gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
 @layer base {
   :root {
     --background: 222.2 84% 4.9%;
