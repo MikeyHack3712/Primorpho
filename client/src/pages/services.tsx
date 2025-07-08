@@ -24,66 +24,67 @@ const packages: Package[] = [
   {
     id: "basic",
     name: "BASIC",
-    basePrice: 2500,
+    basePrice: 5000,
     duration: "1-2 WEEKS",
     color: "yellow-400",
     icon: <Rocket className="w-8 h-8 text-yellow-400" />,
     description: "Perfect starter package for small businesses ready to establish their online presence.",
     features: [
-      "Custom homepage design",
-      "About, Services, and Contact pages",
-      "Mobile optimization",
-      "Custom chatbot (non-AI) setup",
-      "SEO-friendly setup",
-      "1 revision included",
+      "5-page custom website",
+      "Mobile-responsive design",
+      "Custom branding integration",
+      "Contact forms & lead capture",
+      "Basic SEO optimization",
+      "Social media integration",
       "Google Analytics setup",
-      "Social media integration"
+      "30-day post-launch support",
+      "Content management training"
     ]
   },
   {
     id: "professional",
     name: "PROFESSIONAL", 
-    basePrice: 4500,
+    basePrice: 12000,
     duration: "2-3 WEEKS",
     color: "purple-400",
     icon: <Zap className="w-8 h-8 text-purple-400" />,
     description: "Complete business solution with advanced features to drive growth and conversions.",
     features: [
-      "Custom homepage design",
-      "About, Gallery, FAQ, Contact, and Booking pages",
-      "Mobile optimization",
-      "Custom chatbot (non-AI) setup",
-      "SEO-friendly setup",
-      "1 revision included",
-      "Blog/News section",
-      "Lead capture forms",
+      "10-15 page custom website",
+      "Advanced responsive design",
+      "Custom CMS integration",
+      "Blog/news management system",
+      "Advanced SEO package",
+      "Lead generation forms",
+      "Third-party integrations",
       "Performance optimization",
-      "3 months free support"
+      "E-commerce ready foundation",
+      "90-day premium support"
     ],
     popular: true
   },
   {
     id: "premium",
     name: "PREMIUM",
-    basePrice: 7500,
-    monthlyPrice: 800,
+    basePrice: 25000,
+    monthlyPrice: 1500,
     duration: "3-4 WEEKS + ONGOING",
     color: "cyan-400", 
     icon: <Shield className="w-8 h-8 text-cyan-400" />,
     description: "Enterprise-level solution with custom features and ongoing optimization.",
     features: [
-      "Custom homepage design",
-      "About, Gallery, FAQ, Contact, and Booking pages",
-      "Mobile optimization", 
-      "Custom chatbot (non-AI) setup",
-      "SEO-friendly setup",
-      "1 revision included",
-      "Custom web application features",
-      "Database integration",
-      "Third-party integrations",
+      "Unlimited custom pages",
+      "Custom web application",
+      "Advanced database design",
+      "API development & integrations",
+      "E-commerce functionality",
+      "User authentication system",
+      "Advanced analytics dashboard",
       "Performance monitoring",
-      "Ongoing optimization",
-      "Priority support"
+      "Monthly optimization",
+      "Priority 24/7 support",
+      "Dedicated project manager",
+      "Quarterly strategy reviews"
     ]
   }
 ];
@@ -251,7 +252,7 @@ export default function Services() {
                 <div className="flex-1">
                   <h3 className="text-xl font-bold text-purple-400 mb-2">Ongoing Maintenance & Support</h3>
                   <p className="text-readable mb-4">
-                    $150/month — Includes monthly updates, bug fixes, backups, and priority support.
+                    $300/month — Includes monthly updates, bug fixes, security monitoring, backups, and priority support.
                   </p>
                   <p className="text-sm text-gray-400">(Optional add-on available for all packages)</p>
                 </div>
