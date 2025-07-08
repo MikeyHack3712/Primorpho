@@ -297,9 +297,9 @@ export default function ReserveSlot() {
                           <SelectValue placeholder="Choose your package" />
                         </SelectTrigger>
                         <SelectContent className="backdrop-blur-sm bg-gray-900/90 border border-gray-600/50">
-                          <SelectItem value="launchpad">LaunchPad - $2,500 (1-2 weeks)</SelectItem>
-                          <SelectItem value="pro-presence">Pro Presence - $5,500 (2-3 weeks)</SelectItem>
-                          <SelectItem value="smart-business">Smart Business - $12,000 + $800/month (3-4 weeks)</SelectItem>
+                          <SelectItem value="essential">Essential Presence - $4,000 (1-2 weeks)</SelectItem>
+                          <SelectItem value="business">Business Engine - $8,500 (2-3 weeks)</SelectItem>
+                          <SelectItem value="enterprise">Custom Enterprise - $15,000 + $1,500/month (3-4 weeks)</SelectItem>
                         </SelectContent>
                       </Select>
                       {form.formState.errors.package && (
@@ -382,7 +382,7 @@ export default function ReserveSlot() {
                             <SelectValue placeholder="Select budget range" />
                           </SelectTrigger>
                           <SelectContent className="backdrop-blur-sm bg-gray-900/90 border border-gray-600/50">
-                            <SelectItem value="2500-5000">$2,500 - $5,000</SelectItem>
+                            <SelectItem value="4000-8500">$4,000 - $8,500</SelectItem>
                             <SelectItem value="5000-10000">$5,000 - $10,000</SelectItem>
                             <SelectItem value="10000-20000">$10,000 - $20,000</SelectItem>
                             <SelectItem value="20000+">$20,000+</SelectItem>

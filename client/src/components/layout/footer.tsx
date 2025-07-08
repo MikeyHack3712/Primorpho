@@ -32,9 +32,9 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold mb-4 font-cyber text-cyan-400">SERVICES</h3>
             <ul className="space-y-2 text-gray-300">
-              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">LaunchPad</Link></li>
-              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Pro Presence</Link></li>
-              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Smart Business</Link></li>
+              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Essential Presence</Link></li>
+              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Business Engine</Link></li>
+              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Custom Enterprise</Link></li>
               <li><Link href="/tools" className="hover:text-yellow-400 transition-colors">Website Audit</Link></li>
             </ul>
           </div>

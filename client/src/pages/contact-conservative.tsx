@@ -151,9 +151,9 @@ export default function ContactConservative() {
                         <SelectValue placeholder="Select a package" />
                       </SelectTrigger>
                       <SelectContent className="bg-white border-gray-200">
-                        <SelectItem value="launchpad">LaunchPad - $2,500</SelectItem>
-                        <SelectItem value="pro-presence">Pro Presence - $5,500</SelectItem>
-                        <SelectItem value="smart-business">Smart Business - $12,000</SelectItem>
+                        <SelectItem value="essential">Essential Presence - $4,000</SelectItem>
+                        <SelectItem value="business">Business Engine - $8,500</SelectItem>
+                        <SelectItem value="enterprise">Custom Enterprise - $15,000</SelectItem>
                         <SelectItem value="custom">Custom Quote</SelectItem>
                         <SelectItem value="audit">Website Audit Only</SelectItem>
                       </SelectContent>
@@ -319,8 +319,8 @@ export default function ContactConservative() {
             <div className="border-b border-gray-200 pb-8">
               <h3 className="text-xl font-semibold text-gray-900 mb-3">How long does a typical project take?</h3>
               <p className="text-gray-600">
-                Project timelines vary based on complexity and package selection. LaunchPad projects typically 
-                take 2-3 weeks, Pro Presence 4-6 weeks, and Smart Business solutions 6-8 weeks. We'll provide 
+                Project timelines vary based on complexity and package selection. Essential Presence projects typically 
+                take 2-3 weeks, Business Engine 4-6 weeks, and Custom Enterprise solutions 6-8 weeks. We'll provide 
                 a detailed timeline during our initial consultation.
               </p>
             </div>

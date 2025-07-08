@@ -203,9 +203,9 @@ export default function Contact() {
                       <SelectValue placeholder="Select Package" />
                     </SelectTrigger>
                     <SelectContent className="bg-gray-900/90 border-gray-600/50">
-                      <SelectItem value="launchpad">LaunchPad - $2,500</SelectItem>
-                      <SelectItem value="pro-presence">Pro Presence - $5,500</SelectItem>
-                      <SelectItem value="smart-business">Smart Business - $12,000</SelectItem>
+                      <SelectItem value="essential">Essential Presence - $4,000</SelectItem>
+                      <SelectItem value="business">Business Engine - $8,500</SelectItem>
+                      <SelectItem value="enterprise">Custom Enterprise - $15,000</SelectItem>
                       <SelectItem value="custom">Custom Quote</SelectItem>
                       <SelectItem value="audit">Website Audit Only</SelectItem>
                     </SelectContent>

@@ -45,11 +45,11 @@ export default function LiveChatWidget() {
     const msg = userMessage.toLowerCase();
     
     if (msg.includes("price") || msg.includes("cost")) {
-      return "Our packages start at $2,500 for LaunchPad, $5,500 for Pro Presence, and $12,000 for Smart Business. Would you like details on any specific package?";
+      return "Our packages start at $4,000 for Essential Presence, $8,500 for Business Engine, and $15,000 for Custom Enterprise. Would you like details on any specific package?";
     }
     
     if (msg.includes("time") || msg.includes("long")) {
-      return "LaunchPad takes 1-2 weeks, Pro Presence 2-3 weeks, and Smart Business 3-4 weeks. All projects include regular updates and communication.";
+      return "Essential Presence takes 1-2 weeks, Business Engine 2-3 weeks, and Custom Enterprise 3-4 weeks. All projects include regular updates and communication.";
     }
     
     if (msg.includes("audit") || msg.includes("analyze")) {

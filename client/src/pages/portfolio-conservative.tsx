@@ -17,7 +17,7 @@ export default function PortfolioConservative() {
       },
       technologies: ["React", "Node.js", "PostgreSQL", "AWS"],
       timeline: "8 weeks",
-      package: "Smart Business"
+      package: "Custom Enterprise"
     },
     {
       id: 2,
@@ -32,7 +32,7 @@ export default function PortfolioConservative() {
       },
       technologies: ["React", "TypeScript", "Stripe", "HIPAA Compliant"],
       timeline: "6 weeks",
-      package: "Pro Presence"
+      package: "Business Engine"
     },
     {
       id: 3,
@@ -47,7 +47,7 @@ export default function PortfolioConservative() {
       },
       technologies: ["React", "Shopify", "Analytics", "Email Marketing"],
       timeline: "5 weeks",
-      package: "Pro Presence"
+      package: "Business Engine"
     },
     {
       id: 4,
@@ -62,7 +62,7 @@ export default function PortfolioConservative() {
       },
       technologies: ["React", "CMS", "Forms", "SEO"],
       timeline: "4 weeks",
-      package: "Pro Presence"
+      package: "Business Engine"
     },
     {
       id: 5,
@@ -77,7 +77,7 @@ export default function PortfolioConservative() {
       },
       technologies: ["React", "Animation", "SEO", "Analytics"],
       timeline: "3 weeks",
-      package: "LaunchPad"
+      package: "Essential Presence"
     },
     {
       id: 6,
@@ -92,15 +92,15 @@ export default function PortfolioConservative() {
       },
       technologies: ["React", "Security", "API Integration", "Compliance"],
       timeline: "10 weeks",
-      package: "Smart Business"
+      package: "Custom Enterprise"
     }
   ];
 
   const getPackageColor = (packageName: string) => {
     switch (packageName) {
-      case "LaunchPad": return "text-blue-600 bg-blue-100";
-      case "Pro Presence": return "text-green-600 bg-green-100";
-      case "Smart Business": return "text-purple-600 bg-purple-100";
+      case "Essential Presence": return "text-blue-600 bg-blue-100";
+      case "Business Engine": return "text-green-600 bg-green-100";
+      case "Custom Enterprise": return "text-purple-600 bg-purple-100";
       default: return "text-gray-600 bg-gray-100";
     }
   };

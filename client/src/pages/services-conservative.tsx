@@ -18,49 +18,53 @@ interface Package {
 export default function ServicesConservative() {
   const packages: Package[] = [
     {
-      id: "launchpad",
-      name: "LaunchPad",
-      basePrice: 2500,
-      duration: "2-3 weeks",
+      id: "essential",
+      name: "Essential Presence",
+      basePrice: 4000,
+      duration: "1-2 weeks",
       color: "blue",
       icon: <Star className="w-6 h-6" />,
-      description: "Perfect for small businesses and startups looking to establish their digital presence with a professional website.",
+      description: "Essential foundation for small businesses entering the digital marketplace.",
       features: [
-        "5-page responsive website",
-        "Mobile-optimized design",
-        "Basic SEO setup",
-        "Contact form integration",
+        "5-page custom website",
+        "Mobile-responsive design",
+        "Custom branding integration",
+        "Contact forms & lead capture",
+        "Basic SEO optimization",
+        "Social media integration",
         "Google Analytics setup",
-        "3 months support included",
-        "SSL certificate & hosting setup"
+        "30-day post-launch support",
+        "Content management training"
       ]
     },
     {
-      id: "pro-presence",
-      name: "Pro Presence",
-      basePrice: 5500,
-      duration: "4-6 weeks",
+      id: "business",
+      name: "Business Engine",
+      basePrice: 8500,
+      duration: "2-3 weeks",
       color: "green",
       icon: <Users className="w-6 h-6" />,
-      description: "Comprehensive solution for growing businesses that need advanced features and professional polish.",
+      description: "Comprehensive platform designed to power business growth and drive conversions.",
       features: [
-        "10-page custom website",
+        "10-15 page custom website",
         "Advanced responsive design",
-        "Complete SEO optimization",
-        "CMS integration",
-        "E-commerce capability",
+        "Custom CMS integration",
+        "Blog/news management system",
+        "Advanced SEO package",
+        "Lead generation forms",
+        "Third-party integrations",
         "Performance optimization",
-        "6 months support included",
-        "Training & documentation"
+        "E-commerce ready foundation",
+        "90-day premium support"
       ],
       popular: true
     },
     {
-      id: "smart-business",
-      name: "Smart Business",
-      basePrice: 12000,
-      monthlyPrice: 800,
-      duration: "6-8 weeks",
+      id: "enterprise",
+      name: "Custom Enterprise",
+      basePrice: 15000,
+      monthlyPrice: 1500,
+      duration: "3-4 weeks",
       color: "purple",
       icon: <DollarSign className="w-6 h-6" />,
       description: "Enterprise-level solution with ongoing support for businesses requiring continuous digital growth.",
@@ -272,9 +276,9 @@ export default function ServicesConservative() {
           <div className="bg-white rounded-xl border border-slate-200 overflow-hidden">
             <div className="grid grid-cols-4 gap-4 p-6 bg-slate-50 border-b border-slate-200">
               <div className="font-semibold text-gray-900">Features</div>
-              <div className="text-center font-semibold text-blue-600">LaunchPad</div>
-              <div className="text-center font-semibold text-green-600">Pro Presence</div>
-              <div className="text-center font-semibold text-purple-600">Smart Business</div>
+              <div className="text-center font-semibold text-blue-600">Essential Presence</div>
+              <div className="text-center font-semibold text-green-600">Business Engine</div>
+              <div className="text-center font-semibold text-purple-600">Custom Enterprise</div>
             </div>
 
             {[
