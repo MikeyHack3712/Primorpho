@@ -59,12 +59,12 @@ const allAddOns: AddOn[] = [
 const packages: Package[] = [
   {
     id: "basic",
-    name: "BASIC",
-    basePrice: 5000,
+    name: "ESSENTIAL PRESENCE",
+    basePrice: 4000,
     duration: "1-2 WEEKS",
     color: "yellow-400",
     icon: <Rocket className="w-8 h-8 text-yellow-400" />,
-    description: "Perfect starter package for small businesses ready to establish their online presence.",
+    description: "Essential foundation for small businesses entering the digital marketplace.",
     features: [
       "5-page custom website",
       "Mobile-responsive design",
@@ -80,12 +80,12 @@ const packages: Package[] = [
   },
   {
     id: "professional",
-    name: "PROFESSIONAL", 
-    basePrice: 12000,
+    name: "BUSINESS ENGINE", 
+    basePrice: 8500,
     duration: "2-3 WEEKS",
     color: "purple-400",
     icon: <Zap className="w-8 h-8 text-purple-400" />,
-    description: "Complete business solution with advanced features to drive growth and conversions.",
+    description: "Comprehensive platform designed to power business growth and drive conversions.",
     features: [
       "10-15 page custom website",
       "Advanced responsive design",
@@ -103,8 +103,8 @@ const packages: Package[] = [
   },
   {
     id: "premium",
-    name: "PREMIUM",
-    basePrice: 25000,
+    name: "CUSTOM ENTERPRISE",
+    basePrice: 15000,
     monthlyPrice: 1500,
     duration: "3-4 WEEKS + ONGOING",
     color: "cyan-400", 

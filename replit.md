@@ -126,14 +126,14 @@ Primorpho is a full-stack web application built to showcase custom web developme
 
 ```
 Changelog:
-- July 08, 2025. Updated pricing to industry-standard levels based on market research
-  * Basic package: $2,500 → $5,000 (industry standard for 5-page custom sites)
-  * Professional package: $4,500 → $12,000 (industry standard for 10-15 page advanced sites)
-  * Premium package: $7,500 → $25,000 (industry standard for unlimited custom web applications)
-  * Monthly maintenance: $150 → $300 (industry standard for premium ongoing support)
-  * Enhanced feature descriptions to justify pricing with specific deliverables
+- July 08, 2025. Updated pricing to freelance industry standard levels per user request
+  * Essential Presence (formerly Basic): $4,000 (freelance standard $3,500-$5,000 range)
+  * Business Engine (formerly Professional): $8,500 (freelance standard $7,000-$10,000 range)
+  * Custom Enterprise (formerly Premium): $15,000 + $1,500/mo (freelance standard starting at $15,000)
+  * Monthly maintenance: $200/month (competitive freelance rate)
+  * Package names updated to reflect value-focused positioning
   * AI chatbot upgrade remains at $750 (competitive positioning)
-  * Pricing now reflects authentic market rates from 2025 industry research
+  * Pricing now reflects authentic freelance market rates from user's industry research
 Changelog:
 - June 19, 2025. Initial setup
 - June 19, 2025. Simplified home page to match clean cyberpunk design reference
