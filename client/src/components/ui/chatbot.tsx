@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { MessageCircle, X, Send, Bot, User } from "lucide-react";
-import { apiRequest } from "@/lib/queryClient";
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -53,7 +52,7 @@ export default function Chatbot() {
     setIsLoading(true);
 
     try {
-      const response = await apiRequest('/api/chat', {
+      const response = await fetch('/api/chat', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
