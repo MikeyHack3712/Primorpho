@@ -1,0 +1,430 @@
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "wouter";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Neural3D } from "@/components/ui/neural-3d";
+import { ArrowRight, ArrowLeft, Calculator, CheckCircle, Plus, Minus } from "lucide-react";
+
+export default function CustomQuote() {
+  const [location] = useLocation();
+  const urlParams = new URLSearchParams(location.split('?')[1] || '');
+  const selectedPackage = urlParams.get('package') || 'business';
+
+  const [basePackage, setBasePackage] = useState(selectedPackage);
+  const [selectedAddons, setSelectedAddons] = useState<string[]>([]);
+  const [totalPrice, setTotalPrice] = useState(0);
+
+  const packages = {
+    essential: {
+      name: "Essential Presence",
+      price: 4000,
+      description: "Perfect for small businesses and personal websites",
+      features: [
+        "Up to 5 pages",
+        "Custom design",
+        "Mobile optimization",
+        "Basic SEO setup",
+        "Contact forms",
+        "30-day support"
+      ]
+    },
+    business: {
+      name: "Business Engine",
+      price: 8500,
+      description: "Ideal for growing businesses and professional services",
+      features: [
+        "Up to 15 pages",
+        "Advanced design & animations",
+        "Content management system",
+        "Enhanced SEO optimization",
+        "Analytics integration",
+        "90-day support",
+        "Performance optimization"
+      ]
+    },
+    enterprise: {
+      name: "Custom Enterprise",
+      price: 15000,
+      description: "Enterprise solution for complex business needs",
+      features: [
+        "Unlimited pages",
+        "Custom web applications",
+        "E-commerce functionality",
+        "Advanced integrations",
+        "Database design",
+        "1-year support",
+        "Priority maintenance"
+      ]
+    }
+  };
+
+  const addons = [
+    // Design Enhancements
+    {
+      id: "premium-animations",
+      category: "Design",
+      name: "Premium Animations",
+      description: "Advanced CSS animations and interactive elements",
+      price: 750,
+      badge: "Popular"
+    },
+    {
+      id: "custom-illustrations",
+      category: "Design", 
+      name: "Custom Illustrations",
+      description: "Unique hand-crafted illustrations for your brand",
+      price: 1200
+    },
+    {
+      id: "logo-design",
+      category: "Design",
+      name: "Logo Design Package",
+      description: "Professional logo design with 3 concepts and revisions",
+      price: 800
+    },
+    {
+      id: "brand-guidelines",
+      category: "Design",
+      name: "Brand Guidelines",
+      description: "Complete brand style guide and asset library",
+      price: 950
+    },
+
+    // Content Services
+    {
+      id: "professional-copywriting",
+      category: "Content",
+      name: "Professional Copywriting",
+      description: "Expert copywriting for all website pages",
+      price: 600,
+      badge: "Recommended"
+    },
+    {
+      id: "photography-package",
+      category: "Content",
+      name: "Professional Photography",
+      description: "Custom photography session and image optimization",
+      price: 1500
+    },
+    {
+      id: "video-production",
+      category: "Content",
+      name: "Video Production",
+      description: "Professional video content creation and editing",
+      price: 2500
+    },
+
+    // Technical Features
+    {
+      id: "ecommerce-store",
+      category: "Technical",
+      name: "E-commerce Store",
+      description: "Full online store with payment processing",
+      price: 2000,
+      badge: "Popular"
+    },
+    {
+      id: "booking-system",
+      category: "Technical",
+      name: "Booking System",
+      description: "Online appointment and reservation system",
+      price: 1300
+    },
+    {
+      id: "membership-portal",
+      category: "Technical",
+      name: "Membership Portal",
+      description: "User accounts, login system, and member content",
+      price: 1800
+    },
+    {
+      id: "ai-chatbot",
+      category: "Technical",
+      name: "AI Chatbot Integration",
+      description: "Intelligent customer support chatbot",
+      price: 750,
+      badge: "Hot"
+    },
+    {
+      id: "multi-language",
+      category: "Technical",
+      name: "Multi-language Support",
+      description: "Website translation and language switching",
+      price: 1100
+    },
+
+    // Marketing & SEO
+    {
+      id: "advanced-seo",
+      category: "Marketing",
+      name: "Advanced SEO Package",
+      description: "Comprehensive SEO optimization and strategy",
+      price: 900,
+      badge: "Recommended"
+    },
+    {
+      id: "social-media-integration",
+      category: "Marketing",
+      name: "Social Media Integration",
+      description: "Social feeds, sharing buttons, and automation",
+      price: 400
+    },
+    {
+      id: "email-marketing",
+      category: "Marketing",
+      name: "Email Marketing Setup",
+      description: "Newsletter system and automated campaigns",
+      price: 650
+    },
+    {
+      id: "analytics-dashboard",
+      category: "Marketing",
+      name: "Analytics Dashboard",
+      description: "Custom analytics and reporting system",
+      price: 800
+    }
+  ];
+
+  const categories = ["Design", "Content", "Technical", "Marketing"];
+
+  const getBadgeColor = (badge: string) => {
+    switch (badge) {
+      case "Popular": return "bg-cyan-400/20 text-cyan-400 border-cyan-400/30";
+      case "Recommended": return "bg-green-400/20 text-green-400 border-green-400/30";
+      case "Hot": return "bg-red-400/20 text-red-400 border-red-400/30";
+      default: return "bg-purple-400/20 text-purple-400 border-purple-400/30";
+    }
+  };
+
+  const toggleAddon = (addonId: string) => {
+    setSelectedAddons(prev => 
+      prev.includes(addonId) 
+        ? prev.filter(id => id !== addonId)
+        : [...prev, addonId]
+    );
+  };
+
+  useEffect(() => {
+    const basePrice = packages[basePackage as keyof typeof packages].price;
+    const addonsPrice = selectedAddons.reduce((total, addonId) => {
+      const addon = addons.find(a => a.id === addonId);
+      return total + (addon?.price || 0);
+    }, 0);
+    setTotalPrice(basePrice + addonsPrice);
+  }, [basePackage, selectedAddons]);
+
+  const selectedAddonsList = selectedAddons.map(id => addons.find(a => a.id === id)).filter(Boolean);
+
+  return (
+    <div className="min-h-screen bg-background relative pr-20">
+      <Neural3D intensity="subtle" />
+      
+      {/* Header */}
+      <section className="relative pt-20 md:pt-24 pb-8 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex items-center gap-4 mb-6">
+            <Button variant="outline" size="sm" asChild className="border-gray-600/50 text-gray-300">
+              <Link href="/services">
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Back to Services
+              </Link>
+            </Button>
+          </div>
+          
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 page-title">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">
+              CUSTOM QUOTE BUILDER
+            </span>
+          </h1>
+          <p className="text-lg md:text-xl text-readable max-w-3xl">
+            Build your perfect website package by selecting your base plan and adding custom features.
+          </p>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 pb-16">
+        <div className="grid lg:grid-cols-3 gap-8">
+          
+          {/* Main Configuration */}
+          <div className="lg:col-span-2 space-y-8">
+            
+            {/* Base Package Selection */}
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-cyan-400/30 p-6">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-2xl text-cyan-400 flex items-center gap-3">
+                  <div className="w-8 h-8 bg-cyan-400/20 rounded-full flex items-center justify-center">
+                    <span className="text-cyan-400 font-bold text-sm">1</span>
+                  </div>
+                  Choose Your Base Package
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                <Select value={basePackage} onValueChange={setBasePackage}>
+                  <SelectTrigger className="w-full mb-4">
+                    <SelectValue placeholder="Select a package" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="essential">Essential Presence - $4,000</SelectItem>
+                    <SelectItem value="business">Business Engine - $8,500</SelectItem>
+                    <SelectItem value="enterprise">Custom Enterprise - $15,000</SelectItem>
+                  </SelectContent>
+                </Select>
+                
+                <div className="backdrop-blur-sm bg-gray-800/30 rounded-lg p-4">
+                  <h4 className="font-semibold text-white mb-2">
+                    {packages[basePackage as keyof typeof packages].name}
+                  </h4>
+                  <p className="text-gray-400 text-sm mb-3">
+                    {packages[basePackage as keyof typeof packages].description}
+                  </p>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    {packages[basePackage as keyof typeof packages].features.map((feature, idx) => (
+                      <div key={idx} className="flex items-center gap-2">
+                        <CheckCircle className="w-3 h-3 text-green-400 flex-shrink-0" />
+                        <span className="text-xs text-gray-300">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Add-ons Selection */}
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-purple-400/30 p-6">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-2xl text-purple-400 flex items-center gap-3">
+                  <div className="w-8 h-8 bg-purple-400/20 rounded-full flex items-center justify-center">
+                    <span className="text-purple-400 font-bold text-sm">2</span>
+                  </div>
+                  Add Custom Features
+                </CardTitle>
+              </CardHeader>
+              <CardContent>
+                {categories.map(category => (
+                  <div key={category} className="mb-6">
+                    <h4 className="font-semibold text-gray-200 mb-3 text-lg">{category} Enhancements</h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {addons.filter(addon => addon.category === category).map(addon => (
+                        <div 
+                          key={addon.id}
+                          className={`backdrop-blur-sm border rounded-lg p-4 cursor-pointer transition-all duration-300 ${
+                            selectedAddons.includes(addon.id) 
+                              ? 'bg-gray-700/50 border-cyan-400/50' 
+                              : 'bg-gray-800/30 border-gray-600/30 hover:border-gray-500/50'
+                          }`}
+                          onClick={() => toggleAddon(addon.id)}
+                        >
+                          <div className="flex items-start justify-between mb-2">
+                            <div className="flex items-center gap-2">
+                              <Checkbox 
+                                checked={selectedAddons.includes(addon.id)}
+                                className="border-gray-500"
+                              />
+                              <h5 className="font-medium text-white text-sm">{addon.name}</h5>
+                            </div>
+                            {addon.badge && (
+                              <Badge variant="outline" className={`text-xs ${getBadgeColor(addon.badge)}`}>
+                                {addon.badge}
+                              </Badge>
+                            )}
+                          </div>
+                          <p className="text-gray-400 text-xs mb-2 leading-relaxed">{addon.description}</p>
+                          <div className="text-cyan-400 font-semibold text-sm">+${addon.price.toLocaleString()}</div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Price Calculator Sidebar */}
+          <div className="lg:col-span-1">
+            <div className="sticky top-24">
+              <Card className="backdrop-blur-sm bg-gray-900/50 border-yellow-400/30 p-6">
+                <CardHeader className="pb-4">
+                  <CardTitle className="text-2xl text-yellow-400 flex items-center gap-3">
+                    <Calculator className="w-6 h-6" />
+                    Quote Summary
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  
+                  {/* Base Package */}
+                  <div className="flex justify-between items-center pb-3 border-b border-gray-700/50">
+                    <div>
+                      <div className="font-medium text-white">
+                        {packages[basePackage as keyof typeof packages].name}
+                      </div>
+                      <div className="text-xs text-gray-400">Base package</div>
+                    </div>
+                    <div className="text-white font-semibold">
+                      ${packages[basePackage as keyof typeof packages].price.toLocaleString()}
+                    </div>
+                  </div>
+
+                  {/* Selected Add-ons */}
+                  {selectedAddonsList.length > 0 && (
+                    <div className="space-y-2">
+                      <div className="text-sm font-medium text-gray-300 mb-2">Selected Add-ons:</div>
+                      {selectedAddonsList.map(addon => (
+                        <div key={addon!.id} className="flex justify-between items-center text-sm">
+                          <div className="text-gray-300">{addon!.name}</div>
+                          <div className="text-cyan-400">+${addon!.price.toLocaleString()}</div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {/* Total */}
+                  <div className="pt-4 border-t border-gray-700/50">
+                    <div className="flex justify-between items-center mb-4">
+                      <div className="text-lg font-bold text-white">Total Investment:</div>
+                      <div className="text-2xl font-bold text-yellow-400">
+                        ${totalPrice.toLocaleString()}
+                      </div>
+                    </div>
+                    
+                    {/* Maintenance Notice */}
+                    <div className="backdrop-blur-sm bg-gray-800/30 rounded-lg p-3 mb-4">
+                      <div className="text-xs text-gray-400 mb-1">Optional Maintenance:</div>
+                      <div className="text-sm text-gray-300">$200/month</div>
+                      <div className="text-xs text-gray-500">Ongoing support & updates</div>
+                    </div>
+
+                    {/* Action Buttons */}
+                    <div className="space-y-3">
+                      <Button 
+                        className="w-full bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-2 border-cyan-400/50 text-white hover:border-cyan-400/80"
+                        asChild
+                      >
+                        <Link href={`/contact?package=${basePackage}&addons=${selectedAddons.join(',')}&total=${totalPrice}`}>
+                          Request This Quote
+                          <ArrowRight className="w-4 h-4 ml-2" />
+                        </Link>
+                      </Button>
+                      
+                      <Button 
+                        variant="outline"
+                        className="w-full border-purple-400/30 text-purple-400 hover:bg-purple-400/10"
+                        asChild
+                      >
+                        <Link href="/book-consultation">
+                          Schedule Consultation
+                        </Link>
+                      </Button>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
