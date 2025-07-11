@@ -5,7 +5,7 @@ export default function Footer() {
   return (
     <footer className="relative mt-20 pr-20">
       {/* Neural Grid Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-gray-900/95 via-black/98 to-gray-900/95 backdrop-blur-2xl"></div>
+      <div className="absolute inset-0 bg-black"></div>
       <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_24%,rgba(6,182,212,0.03)_25%,rgba(6,182,212,0.03)_26%,transparent_27%,transparent_74%,rgba(6,182,212,0.03)_75%,rgba(6,182,212,0.03)_76%,transparent_77%,transparent),linear-gradient(rgba(6,182,212,0.03)_24%,transparent_25%,transparent_26%,rgba(6,182,212,0.03)_27%,rgba(6,182,212,0.03)_74%,transparent_75%,transparent_76%,rgba(6,182,212,0.03)_77%,rgba(6,182,212,0.03))] bg-[size:24px_24px]"></div>
       
       {/* Top Border with Glow */}
