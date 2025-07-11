@@ -96,8 +96,8 @@ export default function Services() {
 
   const pricingTiers = [
     {
-      name: "Starter",
-      price: "Custom Quote",
+      name: "Essential Presence",
+      price: "$4,000",
       description: "Perfect for small businesses and personal websites",
       features: [
         "Up to 5 pages",
@@ -111,8 +111,8 @@ export default function Services() {
       color: "blue"
     },
     {
-      name: "Standard",
-      price: "Custom Quote", 
+      name: "Business Engine",
+      price: "$8,500", 
       description: "Ideal for growing businesses and professional services",
       features: [
         "Up to 15 pages",
@@ -127,8 +127,8 @@ export default function Services() {
       color: "cyan"
     },
     {
-      name: "Premium",
-      price: "Custom Quote",
+      name: "Custom Enterprise",
+      price: "$15,000+",
       description: "Enterprise solution for complex business needs",
       features: [
         "Unlimited pages",
