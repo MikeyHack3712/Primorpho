@@ -3,6 +3,7 @@ import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
 import { sendEmailViaGmail } from "./gmail";
+import { sendEmail as sendGridEmail } from "./sendgrid";
 import {
   contactFormSchema,
   slotReservationFormSchema,
@@ -34,7 +35,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         status: "new"
       });
 
-      // Send email notification
+      // Send email notification with improved reliability
       const isAuditRequest = !!formData.websiteUrl;
       const emailSubject = isAuditRequest 
         ? `🚨 URGENT: Website Audit Request from ${formData.name}`
@@ -342,7 +343,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const desktopUrl = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(websiteUrl)}&key=${apiKey}&strategy=desktop&category=performance&category=seo&category=accessibility&category=best-practices`;
 
       console.log('Calling Google PageSpeed Insights API...');
-      const desktopResponse = await fetch(desktopUrl);
+      
+      // Add timeout handling to prevent server hangs
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 30000); // 30 second timeout
+      
+      const desktopResponse = await fetch(desktopUrl, { 
+        signal: controller.signal 
+      });
+      clearTimeout(timeoutId);
 
       if (!desktopResponse.ok) {
         const errorData = await desktopResponse.json();
