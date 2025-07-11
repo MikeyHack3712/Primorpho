@@ -20,7 +20,7 @@ export default function CustomQuote() {
   const packages = {
     essential: {
       name: "Essential Presence",
-      price: 4000,
+      price: 3500,
       description: "Perfect for small businesses and personal websites",
       features: [
         "Up to 5 pages",
@@ -33,7 +33,7 @@ export default function CustomQuote() {
     },
     business: {
       name: "Business Engine",
-      price: 8500,
+      price: 6000,
       description: "Ideal for growing businesses and professional services",
       features: [
         "Up to 15 pages",
@@ -47,7 +47,7 @@ export default function CustomQuote() {
     },
     enterprise: {
       name: "Custom Enterprise",
-      price: 15000,
+      price: 9500,
       description: "Enterprise solution for complex business needs",
       features: [
         "Unlimited pages",
@@ -98,16 +98,16 @@ export default function CustomQuote() {
       id: "professional-copywriting",
       category: "Content",
       name: "Professional Copywriting",
-      description: "Expert copywriting for all website pages",
-      price: 600,
+      description: "Expert copywriting for all website pages", 
+      price: 400,
       badge: "Recommended"
     },
     {
       id: "photography-package",
       category: "Content",
-      name: "Professional Photography",
+      name: "Professional Photography", 
       description: "Custom photography session and image optimization",
-      price: 1500
+      price: 800
     },
     {
       id: "video-production",
@@ -120,10 +120,10 @@ export default function CustomQuote() {
     // Technical Features
     {
       id: "ecommerce-store",
-      category: "Technical",
+      category: "Technical", 
       name: "E-commerce Store",
       description: "Full online store with payment processing",
-      price: 2000,
+      price: 1500,
       badge: "Popular"
     },
     {
@@ -162,7 +162,7 @@ export default function CustomQuote() {
       category: "Marketing",
       name: "Advanced SEO Package",
       description: "Comprehensive SEO optimization and strategy",
-      price: 900,
+      price: 700,
       badge: "Recommended"
     },
     {
@@ -268,13 +268,13 @@ export default function CustomQuote() {
                   </SelectTrigger>
                   <SelectContent className="bg-gray-900/90 border-gray-600/50 backdrop-blur-sm">
                     <SelectItem value="essential" className="text-white hover:bg-gray-700/50 focus:bg-gray-700/50 py-3 cursor-pointer">
-                      Essential Presence - $4,000
+                      Essential Presence - $3,500
                     </SelectItem>
                     <SelectItem value="business" className="text-white hover:bg-gray-700/50 focus:bg-gray-700/50 py-3 cursor-pointer">
-                      Business Engine - $8,500
+                      Business Engine - $6,000
                     </SelectItem>
                     <SelectItem value="enterprise" className="text-white hover:bg-gray-700/50 focus:bg-gray-700/50 py-3 cursor-pointer">
-                      Custom Enterprise - $15,000
+                      Custom Enterprise - $9,500
                     </SelectItem>
                   </SelectContent>
                 </Select>
