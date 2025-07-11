@@ -26,6 +26,10 @@ import CustomizePackage from "@/pages/customize-package";
 import Blog from "@/pages/blog";
 import ReserveSlot from "@/pages/reserve-slot";
 import BookConsultation from "@/pages/book-consultation";
+import Process from "@/pages/process";
+import Testimonials from "@/pages/testimonials";
+import PrivacyPolicy from "@/pages/privacy-policy";
+import TermsOfService from "@/pages/terms-of-service";
 import Admin from "@/pages/admin";
 import NotFound from "@/pages/not-found";
 
@@ -55,6 +59,10 @@ function Router() {
       <Route path="/blog" component={Blog} />
       <Route path="/reserve-slot" component={ReserveSlot} />
       <Route path="/book-consultation" component={BookConsultation} />
+      <Route path="/process" component={Process} />
+      <Route path="/testimonials" component={Testimonials} />
+      <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/admin" component={Admin} />
       <Route component={NotFound} />
     </Switch>

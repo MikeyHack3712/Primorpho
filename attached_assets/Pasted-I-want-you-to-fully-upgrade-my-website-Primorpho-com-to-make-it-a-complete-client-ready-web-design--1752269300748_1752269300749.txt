@@ -1,0 +1,48 @@
+I want you to fully upgrade my website Primorpho.com to make it a complete, client-ready web design service platform. Keep the clean and modern aesthetic, but implement the following improvements across structure, content, and trust signals:
+1. Homepage (Revisions + CTA)
+Refine the tagline and opening message to quickly tell users what we do, who we serve, and why we’re different.
+Add a bold, visible CTA button: "Request a Free Quote" or "Start Your Project" that links to the contact form.
+2. Add New Pages
+a. Services
+
+Create a clear page that outlines what we offer:
+Custom Website Design
+Full Website Development
+Mobile Optimization
+SEO Fundamentals
+Maintenance & Support
+E-commerce Setup (optional)
+Include optional pricing tiers (Starter, Standard, Premium), or a note: “Custom quotes based on project size.”
+b. Portfolio
+
+Add 3–6 featured project cards (use placeholders if needed) with:
+Client name
+Image preview
+Project summary
+Tech used and outcomes
+c. About
+
+Write a short founder bio (can be placeholder): e.g.
+“Founded by a creative technologist with 6+ years of experience in design and software engineering. Primorpho bridges aesthetics and performance to help brands grow.”
+d. Testimonials
+
+Include 2–3 fake testimonials for now (placeholder), styled professionally.
+e. Process
+
+Add a page outlining our workflow:
+Discovery Call → Proposal → Design → Revisions → Launch → Support
+f. Contact
+
+Full contact form with name, email, business name, message
+Add social links (Instagram, LinkedIn, etc.)
+3. Navigation
+Update the top menu to include:
+Home | Services | Portfolio | Process | About | Testimonials | Contact
+4. Legal & Trust
+Add Privacy Policy and Terms of Service pages in footer.
+Add SSL (if not already active).
+Add small “Built with ❤️ by Primorpho” footer credit.
+5. Optional Enhancements
+Add blog capability (even if hidden for now).
+Ensure full mobile responsiveness and fast loading speeds.
+Keep the visuals modern, minimal, and professional. Add dummy text/images where needed so I can replace them later. The final result should feel complete, client-ready, and inspire confidence in hiring us.
