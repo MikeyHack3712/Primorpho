@@ -76,8 +76,7 @@ export default function Cover() {
               
               {/* Content */}
               <div className="relative z-10 flex items-center gap-2 md:gap-3">
-                <span className="hidden sm:inline">GET STARTED</span>
-                <span className="sm:hidden">START</span>
+                <span>Enter</span>
                 <ArrowRight className="w-5 md:w-6 h-5 md:h-6 group-hover:translate-x-1 transition-transform duration-300" />
               </div>
             </Link>
