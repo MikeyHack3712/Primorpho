@@ -27,6 +27,7 @@ import Blog from "@/pages/blog";
 import ReserveSlot from "@/pages/reserve-slot";
 import BookConsultation from "@/pages/book-consultation";
 import CustomQuote from "@/pages/custom-quote";
+import Pricing from "@/pages/pricing";
 import Process from "@/pages/process";
 import Testimonials from "@/pages/testimonials";
 import PrivacyPolicy from "@/pages/privacy-policy";
@@ -61,6 +62,7 @@ function Router() {
       <Route path="/reserve-slot" component={ReserveSlot} />
       <Route path="/book-consultation" component={BookConsultation} />
       <Route path="/custom-quote" component={CustomQuote} />
+      <Route path="/pricing" component={Pricing} />
       <Route path="/process" component={Process} />
       <Route path="/testimonials" component={Testimonials} />
       <Route path="/privacy-policy" component={PrivacyPolicy} />

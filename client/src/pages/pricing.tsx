@@ -1,0 +1,244 @@
+import { Link } from "wouter";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import Neural3D from "@/components/ui/neural-3d";
+import { CheckCircle, ArrowRight, DollarSign, Calendar, Shield, Clock } from "lucide-react";
+
+export default function Pricing() {
+  const paymentOptions = [
+    {
+      id: "full-payment",
+      title: "Pay in Full",
+      subtitle: "Best Value",
+      price: "$2,500",
+      totalPrice: 2500,
+      description: "Pay upfront and save. This includes the full design, development, and launch of your website.",
+      badge: "SAVE $500",
+      badgeColor: "bg-green-400/20 text-green-400 border-green-400/30",
+      perks: [
+        "Priority scheduling",
+        "1 free update after delivery", 
+        "Optional 1-month free maintenance",
+        "Immediate project start",
+        "Best value pricing"
+      ],
+      paymentStructure: "Single upfront payment",
+      popular: true,
+      icon: DollarSign,
+      color: "green"
+    },
+    {
+      id: "payment-plan",
+      title: "Payment Plan", 
+      subtitle: "More Flexible",
+      price: "$3,000",
+      totalPrice: 3000,
+      description: "Spread the cost over time. Great for small businesses or new entrepreneurs.",
+      badge: "FLEXIBLE",
+      badgeColor: "bg-cyan-400/20 text-cyan-400 border-cyan-400/30",
+      perks: [
+        "3 monthly payments of $1,000",
+        "OR 4 bi-weekly payments of $750",
+        "Project starts after first payment",
+        "Site launches after 80% paid",
+        "Flexible scheduling"
+      ],
+      paymentStructure: "Spread over 3-4 payments",
+      popular: false,
+      icon: Calendar,
+      color: "cyan"
+    }
+  ];
+
+  return (
+    <div className="min-h-screen bg-background relative pr-20">
+      <Neural3D intensity="subtle" />
+      
+      {/* Header */}
+      <section className="relative pt-20 md:pt-24 pb-12 px-4">
+        <div className="max-w-7xl mx-auto text-center">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 page-title">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">
+              PRICING OPTIONS
+            </span>
+          </h1>
+          <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto mb-8">
+            Choose the payment option that works best for your business. Both options include full website design, development, and launch.
+          </p>
+          
+          {/* Value Proposition */}
+          <div className="flex flex-wrap justify-center gap-6 mb-12">
+            <div className="flex items-center gap-2 text-gray-300">
+              <Shield className="w-5 h-5 text-green-400" />
+              <span className="text-sm">Signed service agreement</span>
+            </div>
+            <div className="flex items-center gap-2 text-gray-300">
+              <Clock className="w-5 h-5 text-cyan-400" />
+              <span className="text-sm">2-4 week delivery</span>
+            </div>
+            <div className="flex items-center gap-2 text-gray-300">
+              <CheckCircle className="w-5 h-5 text-purple-400" />
+              <span className="text-sm">Full ownership transfer</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Pricing Cards */}
+      <section className="relative py-12 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-16">
+            {paymentOptions.map((option) => (
+              <Card 
+                key={option.id} 
+                className={`backdrop-blur-sm bg-gray-900/50 border-gray-700/50 hover:border-${option.color}-400/50 transition-all duration-300 relative overflow-hidden ${
+                  option.popular ? 'ring-2 ring-green-400/30 scale-105' : ''
+                }`}
+              >
+                {option.popular && (
+                  <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-green-500 to-emerald-500 text-white">
+                    Best Value
+                  </Badge>
+                )}
+                
+                <CardHeader className="text-center pb-6">
+                  <div className="flex justify-center mb-4">
+                    <div className={`w-16 h-16 bg-${option.color}-400/20 rounded-full flex items-center justify-center`}>
+                      <option.icon className={`w-8 h-8 text-${option.color}-400`} />
+                    </div>
+                  </div>
+                  
+                  <CardTitle className={`text-2xl text-${option.color}-400 mb-2`}>
+                    {option.title}
+                  </CardTitle>
+                  <div className="text-sm text-gray-400 mb-3">{option.subtitle}</div>
+                  
+                  <div className="text-4xl font-bold text-white mb-2">{option.price}</div>
+                  <div className="text-sm text-gray-400 mb-4">{option.paymentStructure}</div>
+                  
+                  <Badge variant="outline" className={`${option.badgeColor} text-xs`}>
+                    {option.badge}
+                  </Badge>
+                </CardHeader>
+                
+                <CardContent>
+                  <p className="text-gray-300 text-center mb-6 leading-relaxed">
+                    {option.description}
+                  </p>
+                  
+                  <div className="space-y-3 mb-8">
+                    {option.perks.map((perk, idx) => (
+                      <div key={idx} className="flex items-start gap-3">
+                        <CheckCircle className={`w-4 h-4 text-${option.color}-400 mt-0.5 flex-shrink-0`} />
+                        <span className="text-sm text-gray-300">{perk}</span>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  <Button 
+                    className={`w-full ${
+                      option.popular 
+                        ? 'bg-gradient-to-r from-green-500/20 to-emerald-500/20 border-2 border-green-400/50 text-green-400 hover:border-green-400/80' 
+                        : 'bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-2 border-cyan-400/50 text-cyan-400 hover:border-cyan-400/80'
+                    }`}
+                    asChild
+                  >
+                    <Link href={`/contact?pricing=${option.id}&amount=${option.totalPrice}`}>
+                      Choose This Plan
+                      <ArrowRight className="w-4 h-4 ml-2" />
+                    </Link>
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          
+          {/* Payment Plan Details */}
+          <Card className="backdrop-blur-sm bg-gray-900/50 border-purple-400/30 p-6 mb-8">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-xl text-purple-400 text-center">Payment Plan Details</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-3">
+                  <h4 className="font-semibold text-cyan-400">Timeline & Process:</h4>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
+                      Project starts immediately after first payment
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
+                      Website launches after 80% payment received
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
+                      Full ownership transfers after final payment
+                    </li>
+                  </ul>
+                </div>
+                <div className="space-y-3">
+                  <h4 className="font-semibold text-cyan-400">Payment Options:</h4>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-cyan-400 mt-1 flex-shrink-0" />
+                      3 monthly payments of $1,000
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-cyan-400 mt-1 flex-shrink-0" />
+                      4 bi-weekly payments of $750
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-yellow-400 mt-1 flex-shrink-0" />
+                      Late payments incur $25 fee
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          {/* Legal & Assurance */}
+          <div className="backdrop-blur-sm bg-gray-800/30 rounded-lg p-6 border border-gray-700/50">
+            <div className="flex items-start gap-3 mb-4">
+              <Shield className="w-5 h-5 text-cyan-400 mt-0.5 flex-shrink-0" />
+              <h4 className="font-semibold text-cyan-400">Legal & Assurance</h4>
+            </div>
+            <p className="text-xs text-gray-400 leading-relaxed">
+              All projects require a signed service agreement and deposit. Ownership of the website transfers after final payment. 
+              Payment plans include a small markup to cover timeline and processing. All work is backed by our professional 
+              guarantee and delivered according to agreed specifications and timeline.
+            </p>
+          </div>
+          
+          {/* Call to Action */}
+          <div className="text-center mt-12">
+            <h3 className="text-2xl font-bold text-white mb-4">Ready to Get Started?</h3>
+            <p className="text-gray-300 mb-6">Have questions about pricing or want to discuss your project?</p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                className="bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-2 border-cyan-400/50 text-white hover:border-cyan-400/80"
+                asChild
+              >
+                <Link href="/contact">
+                  Get Started Today
+                  <ArrowRight className="w-4 h-4 ml-2" />
+                </Link>
+              </Button>
+              <Button 
+                variant="outline"
+                className="border-purple-400/30 text-purple-400 hover:bg-purple-400/10"
+                asChild
+              >
+                <Link href="/book-consultation">
+                  Schedule Free Consultation
+                </Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
