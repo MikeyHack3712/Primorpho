@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Neural3D } from "@/components/ui/neural-3d";
+import Neural3D from "@/components/ui/neural-3d";
 import { ArrowRight, ArrowLeft, Calculator, CheckCircle, Plus, Minus } from "lucide-react";
 
 export default function CustomQuote() {
