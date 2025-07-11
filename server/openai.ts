@@ -1,7 +1,8 @@
 import OpenAI from "openai";
+import { getFallbackResponse } from "./chatbot-fallback";
 
 if (!process.env.OPENAI_API_KEY) {
-  throw new Error("OPENAI_API_KEY environment variable must be set");
+  console.warn("OPENAI_API_KEY not set, chatbot will use fallback responses");
 }
 
 // the newest OpenAI model is "gpt-4o" which was released May 13, 2024. do not change this unless explicitly requested by the user
@@ -13,7 +14,15 @@ export interface ChatMessage {
 }
 
 export async function getChatbotResponse(messages: ChatMessage[]): Promise<string> {
+  // If no API key is available, use fallback responses
+  if (!process.env.OPENAI_API_KEY) {
+    const userMessage = messages[messages.length - 1]?.content || "";
+    return getFallbackResponse(userMessage);
+  }
+
   try {
+    const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+    
     const systemPrompt = `You are Primorpho's AI assistant, helping visitors with questions about our web development services. You're knowledgeable, friendly, and focused on guiding users toward the right solutions.
 
 ABOUT PRIMORPHO:
@@ -74,7 +83,11 @@ Never make up pricing or services not listed above. Always be accurate about wha
 
     return response.choices[0].message.content || "I apologize, but I'm having trouble responding right now. Please try again or contact our team directly.";
   } catch (error) {
-    console.error('OpenAI API error:', error);
-    throw new Error("Failed to get chatbot response: " + (error as Error).message);
+    console.error('OpenAI API error, using fallback:', error);
+    
+    // Use fallback response when API fails (quota exceeded, network issues, etc.)
+    const userMessage = messages[messages.length - 1]?.content || "";
+    console.log('Using fallback response for:', userMessage);
+    return getFallbackResponse(userMessage);
   }
 }

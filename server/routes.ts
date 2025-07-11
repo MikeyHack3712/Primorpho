@@ -768,9 +768,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const response = await getChatbotResponse(messages);
       res.json({ response });
     } catch (error) {
-      console.error('Chatbot error:', error);
-      res.status(500).json({ 
-        error: "Failed to get chatbot response",
+      console.error('Chatbot route error:', error);
+      
+      // This should rarely happen since getChatbotResponse handles errors internally
+      res.status(200).json({ 
         response: "I'm sorry, I'm having trouble responding right now. Please try again or contact our team directly through the contact form."
       });
     }
