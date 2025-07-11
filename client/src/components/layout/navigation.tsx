@@ -1,20 +1,20 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Zap } from "lucide-react";
+import { Menu, X, Zap, Home, Package, Briefcase, GitBranch, User, MessageSquare, Star } from "lucide-react";
 
 export default function Navigation() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
 
   const navItems = [
-    { href: "/home", label: "Home" },
-    { href: "/services", label: "Services" },
-    { href: "/portfolio", label: "Portfolio" },
-    { href: "/process", label: "Process" },
-    { href: "/about", label: "About" },
-    { href: "/testimonials", label: "Testimonials" },
-    { href: "/contact", label: "Contact" }
+    { href: "/home", label: "Home", icon: Home },
+    { href: "/services", label: "Services", icon: Package },
+    { href: "/portfolio", label: "Portfolio", icon: Briefcase },
+    { href: "/process", label: "Process", icon: GitBranch },
+    { href: "/about", label: "About", icon: User },
+    { href: "/testimonials", label: "Testimonials", icon: Star },
+    { href: "/contact", label: "Contact", icon: MessageSquare }
   ];
 
   const isActive = (href: string) => {
@@ -66,18 +66,23 @@ export default function Navigation() {
                 {/* Content */}
                 <div className="relative px-4 group-hover:px-6 py-4 group-hover:py-5 transition-all duration-500">
                   <div className="flex items-center justify-center group-hover:justify-start transition-all duration-500">
-                    {item.special && (
-                      <div className="relative">
-                        <Zap className="w-5 h-5 group-hover:mr-3 text-yellow-400 drop-shadow-lg transition-all duration-500" />
-                        <div className="absolute inset-0 w-5 h-5 bg-yellow-400/20 rounded-full blur-sm animate-pulse"></div>
-                      </div>
-                    )}
+                    {/* Icon - Always visible */}
+                    <div className="relative flex-shrink-0">
+                      <item.icon className={`w-5 h-5 group-hover:mr-3 transition-all duration-500 ${
+                        isActive(item.href) 
+                          ? "text-cyan-400 drop-shadow-lg" 
+                          : "text-gray-400 group-hover:text-gray-200"
+                      }`} />
+                      {isActive(item.href) && (
+                        <div className="absolute inset-0 w-5 h-5 bg-cyan-400/20 rounded-full blur-sm animate-pulse"></div>
+                      )}
+                    </div>
+                    
+                    {/* Label - Only visible on hover */}
                     <span className={`opacity-0 group-hover:opacity-100 max-w-0 group-hover:max-w-xs overflow-hidden whitespace-nowrap font-medium tracking-wide transition-all duration-500 ${
                       isActive(item.href) 
                         ? "text-cyan-300 font-semibold" 
-                        : item.special 
-                          ? "text-yellow-300 group-hover:text-yellow-200" 
-                          : "text-gray-300 group-hover:text-gray-100"
+                        : "text-gray-300 group-hover:text-gray-100"
                     }`}>
                       {item.label}
                     </span>
@@ -147,12 +152,17 @@ export default function Navigation() {
                       {/* Content */}
                       <div className="relative px-6 py-4">
                         <div className="flex items-center">
-                          {item.special && (
-                            <div className="relative mr-4">
-                              <Zap className="w-5 h-5 text-yellow-400 drop-shadow-lg" />
-                              <div className="absolute inset-0 w-5 h-5 bg-yellow-400/20 rounded-full blur-sm animate-pulse"></div>
-                            </div>
-                          )}
+                          {/* Icon */}
+                          <div className="relative mr-4 flex-shrink-0">
+                            <item.icon className={`w-5 h-5 transition-all duration-300 ${
+                              isActive(item.href) 
+                                ? "text-cyan-400 drop-shadow-lg" 
+                                : "text-gray-400"
+                            }`} />
+                            {isActive(item.href) && (
+                              <div className="absolute inset-0 w-5 h-5 bg-cyan-400/20 rounded-full blur-sm animate-pulse"></div>
+                            )}
+                          </div>
                           <span className={`font-medium tracking-wide text-lg transition-colors duration-300 ${
                             isActive(item.href) 
                               ? "text-cyan-300 font-semibold" 
