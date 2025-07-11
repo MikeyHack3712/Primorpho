@@ -263,13 +263,19 @@ export default function CustomQuote() {
               </CardHeader>
               <CardContent>
                 <Select value={basePackage} onValueChange={setBasePackage}>
-                  <SelectTrigger className="w-full mb-4">
+                  <SelectTrigger className="w-full mb-4 bg-gray-900/50 border-gray-600/50 text-white focus:border-cyan-300/50">
                     <SelectValue placeholder="Select a package" />
                   </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="essential">Essential Presence - $4,000</SelectItem>
-                    <SelectItem value="business">Business Engine - $8,500</SelectItem>
-                    <SelectItem value="enterprise">Custom Enterprise - $15,000</SelectItem>
+                  <SelectContent className="bg-gray-900/90 border-gray-600/50 backdrop-blur-sm">
+                    <SelectItem value="essential" className="text-white hover:bg-gray-700/50 focus:bg-gray-700/50 py-3 cursor-pointer">
+                      Essential Presence - $4,000
+                    </SelectItem>
+                    <SelectItem value="business" className="text-white hover:bg-gray-700/50 focus:bg-gray-700/50 py-3 cursor-pointer">
+                      Business Engine - $8,500
+                    </SelectItem>
+                    <SelectItem value="enterprise" className="text-white hover:bg-gray-700/50 focus:bg-gray-700/50 py-3 cursor-pointer">
+                      Custom Enterprise - $15,000
+                    </SelectItem>
                   </SelectContent>
                 </Select>
                 
