@@ -9,11 +9,11 @@ export default function Navigation() {
 
   const navItems = [
     { href: "/home", label: "Home" },
-    { href: "/about", label: "About" },
     { href: "/services", label: "Services" },
     { href: "/portfolio", label: "Portfolio" },
-    { href: "/mood-board", label: "Vision Board", special: true },
-    { href: "/tools", label: "Website Audit", special: true },
+    { href: "/process", label: "Process" },
+    { href: "/about", label: "About" },
+    { href: "/testimonials", label: "Testimonials" },
     { href: "/contact", label: "Contact" }
   ];
 

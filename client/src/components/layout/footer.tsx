@@ -32,10 +32,10 @@ export default function Footer() {
           <div>
             <h3 className="font-semibold mb-4 font-cyber text-cyan-400">SERVICES</h3>
             <ul className="space-y-2 text-gray-300">
-              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Essential Presence</Link></li>
-              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Business Engine</Link></li>
-              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Custom Enterprise</Link></li>
-              <li><Link href="/tools" className="hover:text-yellow-400 transition-colors">Website Audit</Link></li>
+              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Website Design</Link></li>
+              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Website Development</Link></li>
+              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Mobile Optimization</Link></li>
+              <li><Link href="/services" className="hover:text-cyan-400 transition-colors">SEO & Maintenance</Link></li>
             </ul>
           </div>
 
@@ -45,8 +45,8 @@ export default function Footer() {
             <ul className="space-y-2 text-gray-300">
               <li><Link href="/about" className="hover:text-cyan-400 transition-colors">About</Link></li>
               <li><Link href="/portfolio" className="hover:text-cyan-400 transition-colors">Portfolio</Link></li>
-              <li><Link href="/blog" className="hover:text-cyan-400 transition-colors">Blog</Link></li>
-              <li><Link href="/contact" className="hover:text-cyan-400 transition-colors">Contact</Link></li>
+              <li><Link href="/process" className="hover:text-cyan-400 transition-colors">Process</Link></li>
+              <li><Link href="/testimonials" className="hover:text-cyan-400 transition-colors">Testimonials</Link></li>
             </ul>
           </div>
 
@@ -55,9 +55,9 @@ export default function Footer() {
             <h3 className="font-semibold mb-4 font-cyber text-yellow-400">GET STARTED</h3>
             <ul className="space-y-2 text-gray-300">
               <li><Link href="/contact" className="hover:text-cyan-400 transition-colors">Free Consultation</Link></li>
-              <li><Link href="/reserve-slot" className="hover:text-cyan-400 transition-colors">Reserve Slot</Link></li>
-              <li><Link href="/tools" className="hover:text-yellow-400 transition-colors">Free Audit</Link></li>
-              <li><Link href="/admin" className="hover:text-purple-400 transition-colors">Admin Panel</Link></li>
+              <li><Link href="/privacy-policy" className="hover:text-cyan-400 transition-colors">Privacy Policy</Link></li>
+              <li><Link href="/terms-of-service" className="hover:text-cyan-400 transition-colors">Terms of Service</Link></li>
+              <li><Link href="/contact" className="hover:text-cyan-400 transition-colors">Contact Us</Link></li>
             </ul>
           </div>
         </div>
@@ -67,7 +67,7 @@ export default function Footer() {
             &copy; 2024 PRIMORPHO. ALL RIGHTS RESERVED.
           </div>
           <div className="text-gray-400 font-cyber text-sm mt-4 md:mt-0">
-            <span className="text-cyan-400">NEURAL</span> WEB SOLUTIONS
+            Built with ❤️ by PRIMORPHO
           </div>
         </div>
       </div>
