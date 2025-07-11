@@ -126,6 +126,15 @@ Primorpho is a full-stack web application built to showcase custom web developme
 
 ```
 Changelog:
+- July 11, 2025. IMPLEMENTED AI CHATBOT ASSISTANT - Enhanced user experience with intelligent guidance
+  * Added OpenAI-powered chatbot assistant available on all pages (except cover page)
+  * Chatbot provides knowledgeable responses about services, pricing, packages, and web development process
+  * Integrated with current pricing structure: Essential Presence ($3,500), Business Engine ($6,000), Custom Enterprise ($9,500+)
+  * Includes comprehensive knowledge of add-ons, payment options, and maintenance services
+  * Floating chat button with cyberpunk-themed design matching website aesthetic
+  * Professional conversation flow guiding users toward taking action (contact forms, custom quotes)
+  * Real-time responses using GPT-4o model with accurate business information and helpful recommendations
+  * Chatbot appears as gradient cyan-purple floating button in bottom-right corner for easy access
 - July 11, 2025. FIXED PRICING DISPLAY ISSUE - Services page now shows correct freelance industry pricing
   * Updated services page pricing tiers to show: Essential Presence ($3,500), Business Engine ($6,000), Custom Enterprise ($9,500+)
   * Removed "Custom Quote" placeholder text that was hiding actual pricing from clients

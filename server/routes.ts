@@ -12,6 +12,7 @@ import {
 } from "@shared/schema";
 import { z } from "zod";
 import * as cheerio from "cheerio";
+import { getChatbotResponse } from "./openai";
 // Lighthouse imports removed - using Google PageSpeed Insights API instead
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -752,6 +753,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(moodBoards);
     } catch (error) {
       res.status(500).json({ message: "Failed to fetch mood boards" });
+    }
+  });
+
+  // AI Chatbot API endpoint
+  app.post("/api/chat", async (req, res) => {
+    try {
+      const { messages } = req.body;
+      
+      if (!messages || !Array.isArray(messages)) {
+        return res.status(400).json({ error: "Invalid messages format" });
+      }
+
+      const response = await getChatbotResponse(messages);
+      res.json({ response });
+    } catch (error) {
+      console.error('Chatbot error:', error);
+      res.status(500).json({ 
+        error: "Failed to get chatbot response",
+        response: "I'm sorry, I'm having trouble responding right now. Please try again or contact our team directly through the contact form."
+      });
     }
   });
 
