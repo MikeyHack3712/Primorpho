@@ -38,8 +38,9 @@ export function getSession() {
     saveUninitialized: false,
     cookie: {
       httpOnly: true,
-      secure: true,
+      secure: false, // Allow cookies in development/preview iframes
       maxAge: sessionTtl,
+      sameSite: 'lax', // Allow cross-site usage for preview iframe
     },
   });
 }
