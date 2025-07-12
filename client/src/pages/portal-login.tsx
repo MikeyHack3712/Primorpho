@@ -74,6 +74,12 @@ export default function PortalLogin() {
           <CardDescription className="text-gray-300">
             Access your project dashboard and track progress
           </CardDescription>
+          <div className="mt-4 p-3 bg-purple-900/30 border border-purple-400/30 rounded-lg">
+            <p className="text-sm text-purple-200">
+              <strong>Existing Clients Only:</strong> This portal is for clients who already have active projects with Primorpho. 
+              New clients should <a href="/contact" className="text-cyan-400 hover:text-cyan-300 underline">contact us</a> to get started.
+            </p>
+          </div>
         </CardHeader>
 
         <CardContent>

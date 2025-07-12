@@ -74,6 +74,12 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/portal/login" className="group flex items-center justify-between text-gray-300 hover:text-purple-400 transition-all duration-300 text-sm">
+                    <span>Client Portal</span>
+                    <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </Link>
+                </li>
+                <li>
                   <Link href="/custom-quote" className="group flex items-center justify-between text-gray-300 hover:text-cyan-400 transition-all duration-300 text-sm">
                     <span>Custom Quote Builder</span>
                     <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
