@@ -9,8 +9,8 @@
 
 /* Custom animations for navigation */
 @keyframes scan {
-  0%, 100% { transform: translateY(0); opacity: 0.3; }
-  50% { transform: translateY(100vh); opacity: 1; }
+  0%, 100% { transform: translateX(-100%) translateY(0); opacity: 0; }
+  50% { transform: translateX(100%) translateY(0); opacity: 1; }
 }
 
 @keyframes gradient {

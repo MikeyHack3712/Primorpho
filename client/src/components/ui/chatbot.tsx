@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { MessageCircle, X, Send, Bot, User } from "lucide-react";
+import { MessageCircle, X, Send, Bot, User, Zap, Brain, Cpu } from "lucide-react";
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -110,10 +110,34 @@ export default function Chatbot() {
         {/* Main chat button */}
         <Button
           onClick={() => setIsOpen(true)}
-          className="w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 shadow-lg hover:shadow-xl hover:shadow-cyan-400/30 transition-all duration-300 group relative"
+          className="w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 shadow-lg hover:shadow-xl hover:shadow-cyan-400/30 transition-all duration-300 group relative overflow-hidden"
           aria-label="Open AI Assistant Chat - Available 24/7"
         >
-          <MessageCircle className="w-6 h-6 text-white" />
+          {/* Neural grid background */}
+          <div className="absolute inset-0 opacity-20">
+            <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_24%,rgba(255,255,255,0.1)_25%,rgba(255,255,255,0.1)_26%,transparent_27%,transparent_74%,rgba(255,255,255,0.1)_75%,rgba(255,255,255,0.1)_76%,transparent_77%,transparent),linear-gradient(rgba(255,255,255,0.1)_24%,transparent_25%,transparent_26%,rgba(255,255,255,0.1)_27%,rgba(255,255,255,0.1)_74%,transparent_75%,transparent_76%,rgba(255,255,255,0.1)_77%,rgba(255,255,255,0.1))] bg-[size:8px_8px]"></div>
+          </div>
+          
+          {/* Main icon with animated elements */}
+          <div className="relative flex items-center justify-center">
+            {/* Central brain/cpu icon */}
+            <Brain className="w-5 h-5 text-white relative z-10" />
+            
+            {/* Animated electric arcs */}
+            <div className="absolute inset-0 flex items-center justify-center">
+              <Zap className="w-3 h-3 text-cyan-300 absolute -top-1 -left-1 animate-pulse opacity-70" style={{ animationDelay: '0.5s' }} />
+              <Zap className="w-2 h-2 text-yellow-300 absolute -bottom-1 -right-1 animate-pulse opacity-60" style={{ animationDelay: '1s' }} />
+            </div>
+            
+            {/* Orbiting dots */}
+            <div className="absolute w-8 h-8 border border-white/20 rounded-full animate-spin" style={{ animationDuration: '3s' }}>
+              <div className="absolute w-1 h-1 bg-cyan-300 rounded-full -top-0.5 left-1/2 transform -translate-x-1/2"></div>
+              <div className="absolute w-1 h-1 bg-purple-300 rounded-full -bottom-0.5 left-1/2 transform -translate-x-1/2"></div>
+            </div>
+          </div>
+          
+          {/* Scanning line effect */}
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent transform -skew-x-12 animate-[scan_2s_ease-in-out_infinite] opacity-0 group-hover:opacity-100"></div>
         </Button>
         
         {/* Tooltip/hint on hover */}
