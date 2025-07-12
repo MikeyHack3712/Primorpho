@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -6,7 +7,6 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import { isUnauthorizedError } from "@/lib/authUtils";
 import Neural3D from "@/components/ui/neural-3d";
 import { 
   Mail, 
@@ -83,51 +83,136 @@ interface MoodBoard {
 }
 
 export default function Admin() {
+  const [, setLocation] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
-  // Note: Authentication temporarily disabled for testing
+  // Check admin authentication status
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const adminToken = localStorage.getItem('adminToken');
+        if (!adminToken) {
+          setLocation('/admin/login');
+          return;
+        }
+
+        const response = await fetch('/api/admin/status', {
+          headers: {
+            'X-Admin-Token': adminToken
+          }
+        });
+        
+        const data = await response.json();
+        if (!data.authenticated) {
+          localStorage.removeItem('adminToken');
+          setLocation('/admin/login');
+          return;
+        }
+        
+        setIsCheckingAuth(false);
+      } catch (error) {
+        console.error('Auth check failed:', error);
+        localStorage.removeItem('adminToken');
+        setLocation('/admin/login');
+      }
+    };
+
+    checkAuth();
+  }, [setLocation]);
 
   // Fetch contact submissions
   const { data: submissions = [], isLoading: submissionsLoading, error: submissionsError } = useQuery({
     queryKey: ["/api/admin/submissions"],
     retry: false,
+    enabled: !isCheckingAuth,
+    queryFn: async () => {
+      const adminToken = localStorage.getItem('adminToken');
+      const response = await fetch('/api/admin/submissions', {
+        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
+      });
+      if (!response.ok) throw new Error('Failed to fetch');
+      return response.json();
+    }
   });
 
   // Fetch slot reservations
   const { data: reservations = [], isLoading: reservationsLoading, error: reservationsError } = useQuery({
     queryKey: ["/api/admin/reservations"],
     retry: false,
+    enabled: !isCheckingAuth,
+    queryFn: async () => {
+      const adminToken = localStorage.getItem('adminToken');
+      const response = await fetch('/api/admin/reservations', {
+        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
+      });
+      if (!response.ok) throw new Error('Failed to fetch');
+      return response.json();
+    }
   });
 
   // Fetch audit results
   const { data: audits = [], isLoading: auditsLoading, error: auditsError } = useQuery({
     queryKey: ["/api/admin/audits"],
     retry: false,
+    enabled: !isCheckingAuth,
+    queryFn: async () => {
+      const adminToken = localStorage.getItem('adminToken');
+      const response = await fetch('/api/admin/audits', {
+        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
+      });
+      if (!response.ok) throw new Error('Failed to fetch');
+      return response.json();
+    }
   });
 
   // Fetch mood boards
   const { data: moodBoards = [], isLoading: moodBoardsLoading, error: moodBoardsError } = useQuery({
-    queryKey: ["/api/mood-boards"],
+    queryKey: ["/api/admin/mood-boards"],
     retry: false,
+    enabled: !isCheckingAuth,
+    queryFn: async () => {
+      const adminToken = localStorage.getItem('adminToken');
+      const response = await fetch('/api/admin/mood-boards', {
+        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
+      });
+      if (!response.ok) throw new Error('Failed to fetch');
+      return response.json();
+    }
   });
 
-  // Handle unauthorized errors
-  useEffect(() => {
-    const errors = [submissionsError, reservationsError, auditsError].filter(Boolean);
-    errors.forEach(error => {
-      if (error && isUnauthorizedError(error)) {
-        toast({
-          title: "Unauthorized",
-          description: "You are logged out. Logging in again...",
-          variant: "destructive",
-        });
-        setTimeout(() => {
-          window.location.href = "/api/login";
-        }, 500);
-      }
-    });
-  }, [submissionsError, reservationsError, auditsError, toast]);
+  // Add logout functionality
+  const handleLogout = async () => {
+    try {
+      await fetch('/api/admin/logout', { method: 'POST' });
+      localStorage.removeItem('adminToken');
+      setLocation('/admin/login');
+    } catch (error) {
+      console.error('Logout error:', error);
+      localStorage.removeItem('adminToken');
+      setLocation('/admin/login');
+    }
+  };
+
+  // Show loading while checking authentication
+  if (isCheckingAuth) {
+    return (
+      <div className="min-h-screen bg-background neural-bg relative pr-20">
+        <Neural3D intensity="normal" />
+        <div className="flex items-center justify-center min-h-screen">
+          <Card className="backdrop-blur-sm bg-gray-900/50 border border-gray-700/30">
+            <CardContent className="p-8">
+              <div className="flex items-center space-x-4">
+                <div className="animate-spin w-8 h-8 border-4 border-cyan-400 border-t-transparent rounded-full"></div>
+                <p className="text-gray-200">Verifying admin access...</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    );
+  }
 
   // Update submission status
   const updateSubmissionStatus = useMutation({
@@ -263,6 +348,13 @@ export default function Admin() {
               className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold px-8 py-3 rounded-lg text-lg"
             >
               📊 Business Analytics
+            </Button>
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              className="border-red-500/30 text-red-400 hover:bg-red-500/10 hover:border-red-400 px-8 py-3 rounded-lg text-lg"
+            >
+              🔒 Secure Logout
             </Button>
           </div>
         </div>

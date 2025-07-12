@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAdminAuth, requireAdminAuth } from "./admin-auth";
 import { sendEmailViaGmail } from "./gmail";
 import { sendEmail as sendGridEmail } from "./sendgrid";
 import {
@@ -22,6 +23,9 @@ import { hashPassword, verifyPassword, generateInvoiceNumber, type ClientSession
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
+  
+  // Admin auth setup
+  setupAdminAuth(app);
 
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
@@ -723,8 +727,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Admin routes (temporarily without auth for testing)
-  app.get("/api/admin/submissions", async (req, res) => {
+  // Admin routes with proper authentication
+  app.get("/api/admin/submissions", requireAdminAuth, async (req, res) => {
     try {
       const submissions = await storage.getContactSubmissions();
       res.json(submissions);
@@ -733,7 +737,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/reservations", async (req, res) => {
+  app.get("/api/admin/reservations", requireAdminAuth, async (req, res) => {
     try {
       const reservations = await storage.getSlotReservations();
       res.json(reservations);
@@ -742,7 +746,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/audits", async (req, res) => {
+  app.get("/api/admin/audits", requireAdminAuth, async (req, res) => {
     try {
       const audits = await storage.getAuditResults();
       res.json(audits);
@@ -751,7 +755,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/admin/mood-boards", async (req, res) => {
+  app.get("/api/admin/mood-boards", requireAdminAuth, async (req, res) => {
     try {
       const moodBoards = await storage.getMoodBoards();
       res.json(moodBoards);
@@ -1005,8 +1009,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
 
 
-  // Admin Routes for Project Management (temporarily allow without auth for testing)
-  app.get("/api/admin/projects", async (req: any, res) => {
+  // Admin Routes for Project Management with proper authentication
+  app.get("/api/admin/projects", requireAdminAuth, async (req: any, res) => {
     try {
       // Get all projects with client info for admin dashboard
       const projects = await storage.getProjects(); // Implement this method
