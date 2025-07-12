@@ -273,13 +273,7 @@ export default function Contact() {
                 <div className="space-y-4">
                   <div className="flex items-center">
                     <Mail className="w-5 h-5 text-cyan-300 mr-4" />
-                    <span className="text-readable">hello@primorpho.com</span>
-                  </div>
-                  <div className="flex items-center">
-                    <Phone className="w-5 h-5 text-yellow-300 mr-4" />
-                    <a href="tel:+15551234567" className="text-readable hover:text-cyan-300 transition-colors">
-                      +1 (555) 123-4567
-                    </a>
+                    <span className="text-readable">info@primorpho.com</span>
                   </div>
                   <div className="flex items-center">
                     <Clock className="w-5 h-5 text-purple-300 mr-4" />

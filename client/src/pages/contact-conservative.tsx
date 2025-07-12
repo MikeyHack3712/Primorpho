@@ -222,13 +222,7 @@ export default function ContactConservative() {
                 <div className="space-y-4">
                   <div className="flex items-center">
                     <Mail className="w-5 h-5 text-blue-600 mr-4" />
-                    <span className="text-gray-700">hello@primorpho.com</span>
-                  </div>
-                  <div className="flex items-center">
-                    <Phone className="w-5 h-5 text-green-600 mr-4" />
-                    <a href="tel:+15551234567" className="text-gray-700 hover:text-blue-600 transition-colors">
-                      +1 (555) 123-4567
-                    </a>
+                    <span className="text-gray-700">info@primorpho.com</span>
                   </div>
                   <div className="flex items-center">
                     <Clock className="w-5 h-5 text-orange-600 mr-4" />

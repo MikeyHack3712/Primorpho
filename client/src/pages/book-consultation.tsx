@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Clock, Video, Phone, CheckCircle, Zap } from "lucide-react";
+import { Calendar, Clock, Video, Mail, CheckCircle, Zap } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import Neural3D from "@/components/ui/neural-3d";
@@ -256,10 +256,10 @@ export default function BookConsultation() {
                   <h3 className="text-lg text-yellow-400 mb-4">ALTERNATIVE CONTACT</h3>
                   <div className="space-y-3">
                     <div className="flex items-center">
-                      <Phone className="w-5 h-5 text-cyan-400 mr-3" />
+                      <Mail className="w-5 h-5 text-cyan-400 mr-3" />
                       <div>
-                        <div className="text-gray-300 font-semibold">Direct Call</div>
-                        <div className="text-sm text-gray-400">+1 (555) 123-4567</div>
+                        <div className="text-gray-300 font-semibold">Direct Email</div>
+                        <div className="text-sm text-gray-400">info@primorpho.com</div>
                       </div>
                     </div>
                     <div className="flex items-center">

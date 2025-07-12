@@ -271,7 +271,6 @@ export const slotReservationFormSchema = insertSlotReservationSchema.pick({
   name: true,
   email: true,
   business: true,
-  phone: true,
   package: true,
   preferredSlot: true,
   projectDetails: true,

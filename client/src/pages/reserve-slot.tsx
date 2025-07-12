@@ -28,7 +28,6 @@ export default function ReserveSlot() {
       name: "",
       email: "",
       business: "",
-      phone: "",
       package: "",
       preferredSlot: "",
       projectDetails: "",
@@ -257,30 +256,16 @@ export default function ReserveSlot() {
                       </div>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-6">
-                      <div>
-                        <Label htmlFor="business" className="text-sm text-gray-300 mb-2 block">
-                          BUSINESS/ORGANIZATION
-                        </Label>
-                        <Input
-                          id="business"
-                          {...form.register("business")}
-                          placeholder="Your Business Name"
-                          className="bg-transparent border-gray-600/50 text-white focus:border-cyan-400"
-                        />
-                      </div>
-                      <div>
-                        <Label htmlFor="phone" className="text-sm text-gray-300 mb-2 block">
-                          PHONE NUMBER
-                        </Label>
-                        <Input
-                          id="phone"
-                          type="tel"
-                          {...form.register("phone")}
-                          placeholder="+1 (555) 123-4567"
-                          className="bg-transparent border-gray-600/50 text-white focus:border-cyan-400"
-                        />
-                      </div>
+                    <div>
+                      <Label htmlFor="business" className="text-sm text-gray-300 mb-2 block">
+                        BUSINESS/ORGANIZATION
+                      </Label>
+                      <Input
+                        id="business"
+                        {...form.register("business")}
+                        placeholder="Your Business Name"
+                        className="bg-transparent border-gray-600/50 text-white focus:border-cyan-400"
+                      />
                     </div>
                   </div>
                 )}

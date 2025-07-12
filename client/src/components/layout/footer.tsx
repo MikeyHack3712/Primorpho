@@ -38,7 +38,7 @@ export default function Footer() {
                 <div className="space-y-2 text-sm">
                   <div className="flex items-center gap-2 text-gray-400">
                     <Mail className="w-3 h-3 text-cyan-400" />
-                    <span>hello@primorpho.com</span>
+                    <span>info@primorpho.com</span>
                   </div>
                   <div className="flex items-center gap-2 text-gray-400">
                     <Globe className="w-3 h-3 text-purple-400" />
