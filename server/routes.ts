@@ -101,7 +101,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       `;
 
       await sendEmailViaGmail({
-        to: process.env.GMAIL_USER || 'admin@primorpho.com',
+        to: 'info@primorpho.com',
         subject: emailSubject,
         html: emailContent
       });
@@ -203,7 +203,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       `;
 
       await sendEmailViaGmail({
-        to: process.env.GMAIL_USER || 'your-email@gmail.com',
+        to: 'info@primorpho.com',
         subject: emailSubject,
         html: emailContent
       });
@@ -626,7 +626,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       `;
 
       await sendEmailViaGmail({
-        to: process.env.GMAIL_USER || 'admin@primorpho.com',
+        to: 'info@primorpho.com',
         subject: emailSubject,
         html: emailContent
       });
@@ -715,7 +715,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       `;
 
       await sendEmailViaGmail({
-        to: process.env.GMAIL_USER || 'admin@primorpho.com',
+        to: 'info@primorpho.com',
         subject: emailSubject,
         html: emailContent
       });
