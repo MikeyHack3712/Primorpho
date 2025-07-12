@@ -260,6 +260,14 @@ export default function Admin() {
             <p className="text-xl white-highlight max-w-3xl mx-auto font-futura">
               Quantum command center for monitoring submissions, reservations, and system analytics.
             </p>
+            <div className="mt-8">
+              <Button 
+                onClick={() => window.location.href = '/admin/dashboard'}
+                className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-semibold px-8 py-3 rounded-lg text-lg"
+              >
+                🚀 Open Project Management Dashboard
+              </Button>
+            </div>
           </div>
         </div>
       </section>
