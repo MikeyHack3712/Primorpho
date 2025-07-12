@@ -13,17 +13,29 @@ import {
   Mail, 
   Phone, 
   Eye, 
-  Rocket, 
   Calendar, 
   User, 
   Building, 
-  Package, 
-  MessageSquare,
   Clock,
   AlertTriangle,
   CheckCircle,
   Search,
-  Palette
+  Palette,
+  Zap,
+  Brain,
+  Network,
+  Cpu,
+  Server,
+  Database,
+  Code,
+  Terminal,
+  Workflow,
+  Globe,
+  Shield,
+  LogOut,
+  Package,
+  MessageSquare,
+  Rocket
 } from "lucide-react";
 
 interface ContactSubmission {
@@ -284,20 +296,23 @@ function AdminDashboardContent() {
               onClick={() => window.location.href = '/admin/dashboard'}
               className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white font-semibold px-8 py-3 rounded-lg text-lg"
             >
-              🚀 Project Management Hub
+              <Brain className="w-5 h-5 mr-2" />
+              Neural Management Hub
             </Button>
             <Button 
               onClick={() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' })}
               className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold px-8 py-3 rounded-lg text-lg"
             >
-              📊 Business Analytics
+              <Database className="w-5 h-5 mr-2" />
+              System Analytics
             </Button>
             <Button
               onClick={handleLogout}
               variant="outline"
               className="border-red-500/30 text-red-400 hover:bg-red-500/10 hover:border-red-400 px-8 py-3 rounded-lg text-lg"
             >
-              🔒 Secure Logout
+              <Shield className="w-5 h-5 mr-2" />
+              Secure Logout
             </Button>
           </div>
         </div>
@@ -348,16 +363,20 @@ function AdminDashboardContent() {
           <Tabs defaultValue="submissions" className="space-y-6">
             <TabsList className="grid w-full grid-cols-4 backdrop-blur-sm bg-gray-900/50 border border-gray-700/30 rounded-lg p-1">
               <TabsTrigger value="submissions" className="text-gray-300 hover:text-cyan-400 data-[state=active]:text-cyan-400 data-[state=active]:bg-gray-800/70 transition-all">
-                SUBMISSIONS
+                <Network className="w-4 h-4 mr-2" />
+                DATA STREAMS
               </TabsTrigger>
               <TabsTrigger value="reservations" className="text-gray-300 hover:text-cyan-400 data-[state=active]:text-cyan-400 data-[state=active]:bg-gray-800/70 transition-all">
-                RESERVATIONS
+                <Server className="w-4 h-4 mr-2" />
+                PROJECT QUEUE
               </TabsTrigger>
               <TabsTrigger value="audits" className="text-gray-300 hover:text-cyan-400 data-[state=active]:text-cyan-400 data-[state=active]:bg-gray-800/70 transition-all">
-                AUDITS
+                <Cpu className="w-4 h-4 mr-2" />
+                SYSTEM SCANS
               </TabsTrigger>
               <TabsTrigger value="moodboards" className="text-gray-300 hover:text-cyan-400 data-[state=active]:text-cyan-400 data-[state=active]:bg-gray-800/70 transition-all">
-                MOOD BOARDS
+                <Terminal className="w-4 h-4 mr-2" />
+                VISION BOARDS
               </TabsTrigger>
             </TabsList>
 
