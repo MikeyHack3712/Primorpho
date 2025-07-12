@@ -108,8 +108,14 @@ export default function PortalDashboard() {
     if (authData?.client) {
       setClient(authData.client);
     } else if (!authLoading && !authData) {
-      // Redirect to login if not authenticated
-      window.location.href = "/portal/login";
+      // Check if we're in an iframe (preview) - redirect differently
+      if (window !== window.parent) {
+        // In iframe - show login link instead of redirect
+        console.log("In iframe - cannot redirect, user must use new tab");
+      } else {
+        // Normal browser - safe to redirect
+        window.location.href = "/portal/login";
+      }
     }
   }, [authData, authLoading]);
 
@@ -127,12 +133,59 @@ export default function PortalDashboard() {
     }
   };
 
-  if (authLoading || !client) {
+  if (authLoading) {
     return (
       <div className="min-h-screen bg-gray-950 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin w-8 h-8 border-4 border-cyan-400 border-t-transparent rounded-full mx-auto mb-4"></div>
           <p className="text-gray-300">Loading your dashboard...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!client) {
+    // Check if we're in iframe (preview mode)
+    const inIframe = window !== window.parent;
+    
+    return (
+      <div className="min-h-screen bg-gray-950 flex items-center justify-center p-4">
+        <div className="text-center space-y-6 max-w-md">
+          <div className="w-16 h-16 bg-gradient-to-br from-cyan-400 to-purple-400 rounded-2xl flex items-center justify-center mx-auto">
+            <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+          </div>
+          
+          <div className="space-y-4">
+            <h2 className="text-2xl font-bold text-white">Authentication Required</h2>
+            {inIframe ? (
+              <div className="space-y-4">
+                <p className="text-gray-300">
+                  The preview panel has limited access. For the full portal experience:
+                </p>
+                <button
+                  onClick={() => window.open("/portal/login", "_blank")}
+                  className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-700 hover:to-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-all"
+                >
+                  Open Client Portal in New Tab
+                </button>
+                <p className="text-sm text-gray-400">
+                  Use demo@example.com / demo1234
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <p className="text-gray-300">Please sign in to access your project dashboard.</p>
+                <button
+                  onClick={() => window.location.href = "/portal/login"}
+                  className="bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-700 hover:to-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-all"
+                >
+                  Go to Login
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     );

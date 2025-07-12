@@ -37,6 +37,7 @@ import Admin from "@/pages/admin";
 import PortalLogin from "@/pages/portal-login";
 import PortalDashboard from "@/pages/portal-dashboard";
 import PortalProject from "@/pages/portal-project";
+import PortalDebug from "@/pages/portal-debug";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -73,6 +74,7 @@ function Router() {
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/admin" component={Admin} />
       <Route path="/portal/login" component={PortalLogin} />
+      <Route path="/portal/debug" component={PortalDebug} />
       <Route path="/portal" component={PortalDashboard} />
       <Route path="/portal/project/:id" component={PortalProject} />
       <Route component={NotFound} />

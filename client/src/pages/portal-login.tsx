@@ -44,10 +44,8 @@ export default function PortalLogin() {
           title: "Welcome back!",
           description: `Successfully logged in as ${result.client.firstName}`,
         });
-        // Small delay to ensure session is saved, then redirect
-        setTimeout(() => {
-          window.location.href = "/portal";
-        }, 500);
+        // Force hard navigation for iframe compatibility
+        window.location.replace("/portal");
       } else {
         const error = await response.json();
         toast({
