@@ -126,13 +126,6 @@ Primorpho is a full-stack web application built to showcase custom web developme
 
 ```
 Changelog:
-- July 12, 2025. ENHANCED MOBILE EXPERIENCE AND VISUAL REFINEMENTS - Improved mobile centering and cyberpunk aesthetics
-  * Fixed mobile layout centering across all pages by updating container padding (md:pr-20 instead of pr-20)
-  * Added mobile-specific CSS utilities for better responsive design and content centering
-  * Updated chatbot icon from generic MessageCircle to lightning bolt (Zap) for better cyberpunk theme alignment
-  * Lightning bolt icon symbolizes neural energy, instant AI responses, and futuristic technology
-  * Mobile layouts now display with balanced padding and proper centering on all devices
-  * Desktop maintains right sidebar functionality while mobile provides optimal viewing experience
 - July 12, 2025. COMPLETED FULL CLIENT PORTAL INTEGRATION - Professional project management system fully operational
   * Successfully integrated Client Portal access into main navigation with purple-highlighted "Client Portal" link
   * Added portal access links in footer and clear navigation paths for existing clients

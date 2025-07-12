@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { MessageCircle, X, Send, Bot, User, Zap } from "lucide-react";
+import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -113,7 +113,7 @@ export default function Chatbot() {
           className="w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 shadow-lg hover:shadow-xl hover:shadow-cyan-400/30 transition-all duration-300 group relative"
           aria-label="Open AI Assistant Chat - Available 24/7"
         >
-          <Zap className="w-6 h-6 text-white" />
+          <MessageCircle className="w-6 h-6 text-white" />
         </Button>
         
         {/* Tooltip/hint on hover */}
