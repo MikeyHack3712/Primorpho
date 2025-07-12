@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useLocation } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import Neural3D from "@/components/ui/neural-3d";
+import AdminAuthWrapper from "@/components/admin/AdminAuthWrapper";
 import { 
   Mail, 
   Phone, 
@@ -82,53 +83,15 @@ interface MoodBoard {
   createdAt: string;
 }
 
-export default function Admin() {
+function AdminDashboardContent() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
-
-  // Check admin authentication status
-  useEffect(() => {
-    const checkAuth = async () => {
-      try {
-        const adminToken = localStorage.getItem('adminToken');
-        if (!adminToken) {
-          setLocation('/admin/login');
-          return;
-        }
-
-        const response = await fetch('/api/admin/status', {
-          headers: {
-            'X-Admin-Token': adminToken
-          }
-        });
-        
-        const data = await response.json();
-        if (!data.authenticated) {
-          localStorage.removeItem('adminToken');
-          setLocation('/admin/login');
-          return;
-        }
-        
-        setIsAuthenticated(true);
-        setIsCheckingAuth(false);
-      } catch (error) {
-        console.error('Auth check failed:', error);
-        localStorage.removeItem('adminToken');
-        setLocation('/admin/login');
-      }
-    };
-
-    checkAuth();
-  }, [setLocation]);
 
   // Fetch contact submissions
-  const { data: submissions = [], isLoading: submissionsLoading, error: submissionsError } = useQuery({
+  const { data: submissions = [], isLoading: submissionsLoading } = useQuery({
     queryKey: ["/api/admin/submissions"],
     retry: false,
-    enabled: isAuthenticated,
     queryFn: async () => {
       const adminToken = localStorage.getItem('adminToken');
       const response = await fetch('/api/admin/submissions', {
@@ -140,10 +103,9 @@ export default function Admin() {
   });
 
   // Fetch slot reservations
-  const { data: reservations = [], isLoading: reservationsLoading, error: reservationsError } = useQuery({
+  const { data: reservations = [], isLoading: reservationsLoading } = useQuery({
     queryKey: ["/api/admin/reservations"],
     retry: false,
-    enabled: isAuthenticated,
     queryFn: async () => {
       const adminToken = localStorage.getItem('adminToken');
       const response = await fetch('/api/admin/reservations', {
@@ -155,10 +117,9 @@ export default function Admin() {
   });
 
   // Fetch audit results
-  const { data: audits = [], isLoading: auditsLoading, error: auditsError } = useQuery({
+  const { data: audits = [], isLoading: auditsLoading } = useQuery({
     queryKey: ["/api/admin/audits"],
     retry: false,
-    enabled: isAuthenticated,
     queryFn: async () => {
       const adminToken = localStorage.getItem('adminToken');
       const response = await fetch('/api/admin/audits', {
@@ -170,10 +131,9 @@ export default function Admin() {
   });
 
   // Fetch mood boards
-  const { data: moodBoards = [], isLoading: moodBoardsLoading, error: moodBoardsError } = useQuery({
+  const { data: moodBoards = [], isLoading: moodBoardsLoading } = useQuery({
     queryKey: ["/api/admin/mood-boards"],
     retry: false,
-    enabled: isAuthenticated,
     queryFn: async () => {
       const adminToken = localStorage.getItem('adminToken');
       const response = await fetch('/api/admin/mood-boards', {
@@ -196,25 +156,6 @@ export default function Admin() {
       setLocation('/admin/login');
     }
   };
-
-  // Show loading while checking authentication
-  if (isCheckingAuth) {
-    return (
-      <div className="min-h-screen bg-background neural-bg relative pr-20">
-        <Neural3D intensity="normal" />
-        <div className="flex items-center justify-center min-h-screen">
-          <Card className="backdrop-blur-sm bg-gray-900/50 border border-gray-700/30">
-            <CardContent className="p-8">
-              <div className="flex items-center space-x-4">
-                <div className="animate-spin w-8 h-8 border-4 border-cyan-400 border-t-transparent rounded-full"></div>
-                <p className="text-gray-200">Verifying admin access...</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    );
-  }
 
   // Update submission status
   const updateSubmissionStatus = useMutation({
@@ -850,5 +791,13 @@ export default function Admin() {
         </div>
       </section>
     </div>
+  );
+}
+
+export default function Admin() {
+  return (
+    <AdminAuthWrapper>
+      <AdminDashboardContent />
+    </AdminAuthWrapper>
   );
 }
