@@ -11,10 +11,10 @@ export default function Pricing() {
       id: "full-payment",
       title: "Pay in Full",
       subtitle: "Best Value",
-      price: "$2,000", 
-      totalPrice: 2000,
+      price: "$3,200", 
+      totalPrice: 3200,
       description: "Pay upfront and save. This includes the full design, development, and launch of your website.",
-      badge: "SAVE $500",
+      badge: "SAVE $800",
       badgeColor: "bg-green-400/20 text-green-400 border-green-400/30",
       perks: [
         "Priority scheduling",
@@ -32,14 +32,14 @@ export default function Pricing() {
       id: "payment-plan",
       title: "Payment Plan", 
       subtitle: "More Flexible",
-      price: "$2,400",
-      totalPrice: 2400,
+      price: "$4,000",
+      totalPrice: 4000,
       description: "Spread the cost over time. Great for small businesses or new entrepreneurs.",
       badge: "FLEXIBLE",
       badgeColor: "bg-cyan-400/20 text-cyan-400 border-cyan-400/30",
       perks: [
-        "3 monthly payments of $800",
-        "OR 4 bi-weekly payments of $600",
+        "3 monthly payments of $1,333",
+        "OR 4 bi-weekly payments of $1,000",
         "Project starts after first payment",
         "Site launches after 80% paid",
         "Flexible scheduling"
@@ -183,11 +183,11 @@ export default function Pricing() {
                   <ul className="space-y-2 text-sm text-gray-300">
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-3 h-3 text-cyan-400 mt-1 flex-shrink-0" />
-                      3 monthly payments of $800
+                      3 monthly payments of $1,333
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-3 h-3 text-cyan-400 mt-1 flex-shrink-0" />
-                      4 bi-weekly payments of $600
+                      4 bi-weekly payments of $1,000
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-3 h-3 text-yellow-400 mt-1 flex-shrink-0" />
