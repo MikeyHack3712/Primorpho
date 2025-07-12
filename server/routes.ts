@@ -815,11 +815,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
       
       // Create a simple token for iframe usage
-      const token = Buffer.from(JSON.stringify({
+      const tokenData = {
         clientId: client.id,
         email: client.email,
+        firstName: client.firstName,
+        lastName: client.lastName,
         timestamp: Date.now()
-      })).toString('base64');
+      };
+      const token = Buffer.from(JSON.stringify(tokenData)).toString('base64');
       
       res.json({ 
         success: true, 
@@ -874,8 +877,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
           req.clientSession = {
             clientId: decoded.clientId,
             email: decoded.email,
-            firstName: '',
-            lastName: ''
+            firstName: decoded.firstName || '',
+            lastName: decoded.lastName || ''
           };
           return next();
         }

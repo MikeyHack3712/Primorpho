@@ -14,9 +14,21 @@ export async function apiRequest(
     body?: string;
   }
 ): Promise<any> {
+  // Get token for iframe compatibility
+  const token = localStorage.getItem('portalToken');
+  const headers: Record<string, string> = {};
+  
+  if (options?.body) {
+    headers['Content-Type'] = 'application/json';
+  }
+  
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+  
   const res = await fetch(url, {
     method: options?.method || "GET",
-    headers: options?.body ? { "Content-Type": "application/json" } : {},
+    headers,
     body: options?.body,
     credentials: "include",
   });
