@@ -48,11 +48,11 @@ export default function Portfolio() {
       color: "purple-300"
     },
     {
-      title: "CRYPTO EXCHANGE",
-      category: "BLOCKCHAIN",
-      description: "Secure cryptocurrency trading platform",
-      metrics: { trades: "+400%", security: "100%", speed: "0.4s" },
-      tech: ["Next.js", "Solidity", "Web3"],
+      title: "HENRICH LIQUOR",
+      category: "SPIRITS & BEVERAGE",
+      description: "Premium Caribbean liquor brand with e-commerce and distributor portal",
+      metrics: { sales: "+185%", distributors: "+67%", speed: "0.6s" },
+      tech: ["React", "Shopify", "Stripe"],
       color: "yellow-400"
     }
   ];
