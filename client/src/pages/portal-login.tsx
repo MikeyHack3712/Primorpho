@@ -34,6 +34,12 @@ export default function PortalLogin() {
       
       if (response.ok) {
         const result = await response.json();
+        
+        // Store token in localStorage for iframe compatibility
+        if (result.token) {
+          localStorage.setItem('portalToken', result.token);
+        }
+        
         toast({
           title: "Welcome back!",
           description: `Successfully logged in as ${result.client.firstName}`,

@@ -119,6 +119,8 @@ export default function PortalDashboard() {
         method: "POST",
         credentials: "include",
       });
+      // Clear token
+      localStorage.removeItem('portalToken');
       window.location.href = "/portal/login";
     } catch (error) {
       console.error("Logout error:", error);

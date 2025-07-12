@@ -807,15 +807,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       (req.session as any).clientPortal = sessionData;
       
-      // Save session explicitly
+      // Save session explicitly and create simple token for iframe compatibility
       req.session.save((err) => {
         if (err) {
           console.error('Session save error:', err);
         }
       });
       
+      // Create a simple token for iframe usage
+      const token = Buffer.from(JSON.stringify({
+        clientId: client.id,
+        email: client.email,
+        timestamp: Date.now()
+      })).toString('base64');
+      
       res.json({ 
         success: true, 
+        token: token, // Add token for iframe compatibility
         client: {
           id: client.id,
           email: client.email,
@@ -847,12 +855,36 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   // Client Portal Protected Routes
   const requireClientAuth = (req: any, res: any, next: any) => {
+    // First try session-based auth
     const clientSession = req.session.clientPortal as ClientSession;
-    if (!clientSession) {
-      return res.status(401).json({ error: "Authentication required" });
+    if (clientSession) {
+      req.clientSession = clientSession;
+      return next();
     }
-    req.clientSession = clientSession;
-    next();
+    
+    // Fallback to token-based auth for iframe compatibility
+    const authHeader = req.headers.authorization;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      try {
+        const token = authHeader.substring(7);
+        const decoded = JSON.parse(Buffer.from(token, 'base64').toString());
+        
+        // Verify token is recent (within 24 hours)
+        if (Date.now() - decoded.timestamp < 24 * 60 * 60 * 1000) {
+          req.clientSession = {
+            clientId: decoded.clientId,
+            email: decoded.email,
+            firstName: '',
+            lastName: ''
+          };
+          return next();
+        }
+      } catch (e) {
+        // Invalid token, continue to unauthorized
+      }
+    }
+    
+    return res.status(401).json({ error: "Authentication required" });
   };
 
   app.get("/api/portal/projects", requireClientAuth, async (req: any, res) => {
