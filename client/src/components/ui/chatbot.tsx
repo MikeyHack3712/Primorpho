@@ -15,7 +15,7 @@ export default function Chatbot() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: "Hi! I'm Primorpho's AI assistant. I can help you with questions about our web development services, pricing, and packages. What would you like to know?",
+      content: "Hi! I'm Primorpho's AI assistant, available 24/7 to help you. 🚀\n\nI can assist with:\n• Pricing & package comparisons\n• Service details & timelines\n• Technical questions\n• Project planning guidance\n\nWhat would you like to know about your website project?",
       timestamp: new Date()
     }
   ]);
@@ -100,16 +100,33 @@ export default function Chatbot() {
 
   return (
     <>
-      {/* Chat Button */}
-      <Button
-        onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 shadow-lg transition-all duration-300 ${
-          isOpen ? 'scale-0' : 'scale-100'
-        }`}
-        aria-label="Open chat"
-      >
-        <MessageCircle className="w-6 h-6 text-white" />
-      </Button>
+      {/* Chat Button with Enhanced Visibility */}
+      <div className={`fixed bottom-6 right-6 z-50 transition-all duration-300 ${
+        isOpen ? 'scale-0' : 'scale-100'
+      }`}>
+        {/* Pulsing online indicator */}
+        <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full animate-pulse shadow-lg shadow-green-400/50"></div>
+        
+        {/* Main chat button */}
+        <Button
+          onClick={() => setIsOpen(true)}
+          className="w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 shadow-lg hover:shadow-xl hover:shadow-cyan-400/30 transition-all duration-300 group relative"
+          aria-label="Open AI Assistant Chat - Available 24/7"
+        >
+          <MessageCircle className="w-6 h-6 text-white" />
+        </Button>
+        
+        {/* Tooltip/hint on hover */}
+        <div className="absolute bottom-16 right-0 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+          <div className="bg-gray-900/95 text-white text-xs px-3 py-2 rounded-lg border border-cyan-400/30 whitespace-nowrap backdrop-blur-sm shadow-xl">
+            <div className="flex items-center gap-1 font-semibold">
+              <div className="w-2 h-2 bg-green-400 rounded-full"></div>
+              AI Assistant Available 24/7
+            </div>
+            <div className="text-gray-400 text-[10px] mt-1">Ask about pricing, services, or get help instantly</div>
+          </div>
+        </div>
+      </div>
 
       {/* Chat Window */}
       <div className={`fixed bottom-6 right-6 z-50 transition-all duration-300 ${
@@ -124,7 +141,7 @@ export default function Chatbot() {
               </div>
               <div>
                 <h3 className="font-semibold text-white">Primorpho Assistant</h3>
-                <p className="text-xs text-gray-400">AI-powered help</p>
+                <p className="text-xs text-gray-400">AI-powered help • Available 24/7</p>
               </div>
             </div>
             <Button

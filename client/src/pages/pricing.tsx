@@ -212,6 +212,17 @@ export default function Pricing() {
             </p>
           </div>
           
+          {/* AI Assistant Notice */}
+          <div className="backdrop-blur-sm bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-400/30 rounded-lg p-4 mb-8">
+            <div className="flex items-center justify-center gap-3 text-center">
+              <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+              <div>
+                <p className="text-white text-sm font-semibold">💬 Need help choosing? Our AI assistant is available 24/7</p>
+                <p className="text-gray-400 text-xs mt-1">Ask about pricing, compare packages, or get instant answers about our services</p>
+              </div>
+            </div>
+          </div>
+
           {/* Call to Action */}
           <div className="text-center mt-12">
             <h3 className="text-2xl font-bold text-white mb-4">Ready to Get Started?</h3>

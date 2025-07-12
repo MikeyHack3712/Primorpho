@@ -93,6 +93,21 @@ export default function Home() {
 
 
 
+      {/* AI Assistant Notice */}
+      <section className="py-8 px-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="backdrop-blur-sm bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-400/30 rounded-lg p-4">
+            <div className="flex items-center justify-center gap-3 text-center">
+              <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+              <div>
+                <p className="text-white text-sm font-semibold">💬 Questions? Our AI assistant is here to help 24/7</p>
+                <p className="text-gray-400 text-xs mt-1">Get instant answers about services, pricing, or project details</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Call to Action */}
       <section className="py-12 md:py-16 px-4 relative overflow-hidden">
         <div className="max-w-5xl mx-auto text-center relative">
