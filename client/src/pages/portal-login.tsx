@@ -25,7 +25,12 @@ export default function PortalLogin() {
   const onSubmit = async (data: any) => {
     setIsLoading(true);
     try {
-      const response = await apiRequest("POST", "/api/portal/login", data);
+      const response = await fetch("/api/portal/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+        credentials: "include",
+      });
       
       if (response.ok) {
         const result = await response.json();
@@ -44,6 +49,7 @@ export default function PortalLogin() {
         });
       }
     } catch (error) {
+      console.error("Login error:", error);
       toast({
         title: "Connection Error",
         description: "Unable to connect to the server. Please try again.",
