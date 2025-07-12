@@ -807,6 +807,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       (req.session as any).clientPortal = sessionData;
       
+      // Save session explicitly
+      req.session.save((err) => {
+        if (err) {
+          console.error('Session save error:', err);
+        }
+      });
+      
       res.json({ 
         success: true, 
         client: {
@@ -929,6 +936,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
         })));
       }
 
+      res.json({ invoices: allInvoices });
+    } catch (error) {
+      console.error("Get invoices error:", error);
+      res.status(500).json({ error: "Failed to fetch invoices" });
+    }
+  });
+
+  // Get client invoices
+  app.get("/api/portal/invoices", requireClientAuth, async (req: any, res) => {
+    try {
+      // Get all projects for this client
+      const projects = await storage.getProjectsByClientId(req.clientSession.clientId);
+      
+      // Get all invoices for these projects
+      const allInvoices = [];
+      for (const project of projects) {
+        const projectInvoices = await storage.getInvoicesByProjectId(project.id);
+        // Add project name to each invoice
+        const invoicesWithProject = projectInvoices.map(invoice => ({
+          ...invoice,
+          projectName: project.name,
+        }));
+        allInvoices.push(...invoicesWithProject);
+      }
+      
       res.json({ invoices: allInvoices });
     } catch (error) {
       console.error("Get invoices error:", error);

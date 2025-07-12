@@ -38,8 +38,10 @@ export default function PortalLogin() {
           title: "Welcome back!",
           description: `Successfully logged in as ${result.client.firstName}`,
         });
-        // Redirect to portal dashboard
-        window.location.href = "/portal";
+        // Small delay to ensure session is saved, then redirect
+        setTimeout(() => {
+          window.location.href = "/portal";
+        }, 500);
       } else {
         const error = await response.json();
         toast({

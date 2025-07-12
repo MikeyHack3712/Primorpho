@@ -115,7 +115,10 @@ export default function PortalDashboard() {
 
   const handleLogout = async () => {
     try {
-      await apiRequest("POST", "/api/portal/logout");
+      await fetch("/api/portal/logout", {
+        method: "POST",
+        credentials: "include",
+      });
       window.location.href = "/portal/login";
     } catch (error) {
       console.error("Logout error:", error);
