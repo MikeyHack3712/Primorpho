@@ -9,10 +9,14 @@ import {
   slotReservationFormSchema,
   auditFormSchema,
   moodBoardFormSchema,
+  clientLoginSchema,
+  createClientSchema,
+  projectNoteSchema,
 } from "@shared/schema";
 import { z } from "zod";
 import * as cheerio from "cheerio";
 import { getChatbotResponse } from "./openai";
+import { hashPassword, verifyPassword, generateInvoiceNumber, type ClientSession } from "./auth-helpers";
 // Lighthouse imports removed - using Google PageSpeed Insights API instead
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -774,6 +778,161 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(200).json({ 
         response: "I'm sorry, I'm having trouble responding right now. Please try again or contact our team directly through the contact form."
       });
+    }
+  });
+
+  // Client Portal Authentication Routes
+  app.post("/api/portal/login", async (req, res) => {
+    try {
+      const { email, password } = clientLoginSchema.parse(req.body);
+      
+      const client = await storage.getClientByEmail(email);
+      if (!client || !client.isActive) {
+        return res.status(401).json({ error: "Invalid email or password" });
+      }
+
+      // Extract salt and hash from stored password (format: hash:salt)
+      const [storedHash, salt] = client.password.split(':');
+      if (!salt || !verifyPassword(password, storedHash, salt)) {
+        return res.status(401).json({ error: "Invalid email or password" });
+      }
+
+      // Set session
+      const sessionData: ClientSession = {
+        clientId: client.id,
+        email: client.email,
+        firstName: client.firstName,
+        lastName: client.lastName,
+      };
+
+      (req.session as any).clientPortal = sessionData;
+      
+      res.json({ 
+        success: true, 
+        client: {
+          id: client.id,
+          email: client.email,
+          firstName: client.firstName,
+          lastName: client.lastName,
+          company: client.company,
+        }
+      });
+    } catch (error) {
+      console.error("Portal login error:", error);
+      res.status(500).json({ error: "Login failed" });
+    }
+  });
+
+  app.post("/api/portal/logout", (req, res) => {
+    if ((req.session as any).clientPortal) {
+      delete (req.session as any).clientPortal;
+    }
+    res.json({ success: true });
+  });
+
+  app.get("/api/portal/me", (req, res) => {
+    const clientSession = (req.session as any).clientPortal as ClientSession;
+    if (!clientSession) {
+      return res.status(401).json({ error: "Not authenticated" });
+    }
+    res.json({ client: clientSession });
+  });
+
+  // Client Portal Protected Routes
+  const requireClientAuth = (req: any, res: any, next: any) => {
+    const clientSession = req.session.clientPortal as ClientSession;
+    if (!clientSession) {
+      return res.status(401).json({ error: "Authentication required" });
+    }
+    req.clientSession = clientSession;
+    next();
+  };
+
+  app.get("/api/portal/projects", requireClientAuth, async (req: any, res) => {
+    try {
+      const projects = await storage.getProjectsByClientId(req.clientSession.clientId);
+      res.json({ projects });
+    } catch (error) {
+      console.error("Get projects error:", error);
+      res.status(500).json({ error: "Failed to fetch projects" });
+    }
+  });
+
+  app.get("/api/portal/projects/:id", requireClientAuth, async (req: any, res) => {
+    try {
+      const projectId = parseInt(req.params.id);
+      const project = await storage.getProjectById(projectId);
+      
+      if (!project || project.clientId !== req.clientSession.clientId) {
+        return res.status(404).json({ error: "Project not found" });
+      }
+
+      const [milestones, deliverables, invoices, notes] = await Promise.all([
+        storage.getMilestonesByProjectId(projectId),
+        storage.getDeliverablesByProjectId(projectId),
+        storage.getInvoicesByProjectId(projectId),
+        storage.getProjectNotesByProjectId(projectId),
+      ]);
+
+      // Filter out internal notes for clients
+      const clientNotes = notes.filter(note => !note.isInternal);
+
+      res.json({
+        project,
+        milestones,
+        deliverables: deliverables.filter(d => d.isPublic),
+        invoices,
+        notes: clientNotes,
+      });
+    } catch (error) {
+      console.error("Get project details error:", error);
+      res.status(500).json({ error: "Failed to fetch project details" });
+    }
+  });
+
+  app.post("/api/portal/projects/:id/notes", requireClientAuth, async (req: any, res) => {
+    try {
+      const projectId = parseInt(req.params.id);
+      const { content } = projectNoteSchema.parse(req.body);
+      
+      // Verify client owns this project
+      const project = await storage.getProjectById(projectId);
+      if (!project || project.clientId !== req.clientSession.clientId) {
+        return res.status(404).json({ error: "Project not found" });
+      }
+
+      const note = await storage.createProjectNote({
+        projectId,
+        authorId: req.clientSession.clientId,
+        authorType: "client",
+        content,
+        isInternal: false,
+      });
+
+      res.json({ note });
+    } catch (error) {
+      console.error("Create note error:", error);
+      res.status(500).json({ error: "Failed to create note" });
+    }
+  });
+
+  app.get("/api/portal/invoices", requireClientAuth, async (req: any, res) => {
+    try {
+      const projects = await storage.getProjectsByClientId(req.clientSession.clientId);
+      const allInvoices = [];
+      
+      for (const project of projects) {
+        const invoices = await storage.getInvoicesByProjectId(project.id);
+        allInvoices.push(...invoices.map(invoice => ({
+          ...invoice,
+          projectName: project.name,
+        })));
+      }
+
+      res.json({ invoices: allInvoices });
+    } catch (error) {
+      console.error("Get invoices error:", error);
+      res.status(500).json({ error: "Failed to fetch invoices" });
     }
   });
 

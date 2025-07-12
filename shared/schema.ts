@@ -8,6 +8,7 @@ import {
   serial,
   boolean,
   integer,
+  decimal,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -103,6 +104,79 @@ export const moodBoards = pgTable("mood_boards", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Client Portal Tables
+export const clients = pgTable("clients", {
+  id: serial("id").primaryKey(),
+  email: text("email").unique().notNull(),
+  password: text("password").notNull(), // hashed
+  firstName: text("first_name").notNull(),
+  lastName: text("last_name").notNull(),
+  company: text("company"),
+  phone: text("phone"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  isActive: boolean("is_active").default(true).notNull(),
+});
+
+export const projects = pgTable("projects", {
+  id: serial("id").primaryKey(),
+  clientId: integer("client_id").references(() => clients.id).notNull(),
+  name: text("name").notNull(),
+  description: text("description"),
+  status: text("status").notNull(), // "Discovery", "Design Phase", "Development", "Testing", "Complete", "On Hold"
+  packageType: text("package_type").notNull(), // "Essential Presence", "Business Engine", "Custom Enterprise"
+  totalAmount: decimal("total_amount", { precision: 10, scale: 2 }).notNull(),
+  startDate: timestamp("start_date").defaultNow().notNull(),
+  expectedCompletion: timestamp("expected_completion"),
+  actualCompletion: timestamp("actual_completion"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const projectMilestones = pgTable("project_milestones", {
+  id: serial("id").primaryKey(),
+  projectId: integer("project_id").references(() => projects.id).notNull(),
+  title: text("title").notNull(),
+  description: text("description"),
+  status: text("status").notNull(), // "pending", "in_progress", "completed", "blocked"
+  dueDate: timestamp("due_date"),
+  completedAt: timestamp("completed_at"),
+  order: integer("order").notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const deliverables = pgTable("deliverables", {
+  id: serial("id").primaryKey(),
+  projectId: integer("project_id").references(() => projects.id).notNull(),
+  title: text("title").notNull(),
+  description: text("description"),
+  fileUrl: text("file_url"),
+  fileName: text("file_name"),
+  fileType: text("file_type"), // "design", "document", "link", "image"
+  isPublic: boolean("is_public").default(false).notNull(), // whether client can see it
+  uploadedAt: timestamp("uploaded_at").defaultNow().notNull(),
+});
+
+export const invoices = pgTable("invoices", {
+  id: serial("id").primaryKey(),
+  projectId: integer("project_id").references(() => projects.id).notNull(),
+  invoiceNumber: text("invoice_number").unique().notNull(),
+  amount: decimal("amount", { precision: 10, scale: 2 }).notNull(),
+  description: text("description").notNull(),
+  status: text("status").notNull(), // "pending", "paid", "overdue", "cancelled"
+  dueDate: timestamp("due_date").notNull(),
+  paidAt: timestamp("paid_at"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+export const projectNotes = pgTable("project_notes", {
+  id: serial("id").primaryKey(),
+  projectId: integer("project_id").references(() => projects.id).notNull(),
+  authorId: integer("author_id"), // null for admin, client_id for client
+  authorType: text("author_type").notNull(), // "admin" or "client"
+  content: text("content").notNull(),
+  isInternal: boolean("is_internal").default(false).notNull(), // admin-only notes
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
 // Schema types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -127,6 +201,25 @@ export type AuditResult = typeof auditResults.$inferSelect & {
 
 export type InsertMoodBoard = typeof moodBoards.$inferInsert;
 export type MoodBoard = typeof moodBoards.$inferSelect;
+
+// Client Portal Types
+export type InsertClient = typeof clients.$inferInsert;
+export type Client = typeof clients.$inferSelect;
+
+export type InsertProject = typeof projects.$inferInsert;
+export type Project = typeof projects.$inferSelect;
+
+export type InsertProjectMilestone = typeof projectMilestones.$inferInsert;
+export type ProjectMilestone = typeof projectMilestones.$inferSelect;
+
+export type InsertDeliverable = typeof deliverables.$inferInsert;
+export type Deliverable = typeof deliverables.$inferSelect;
+
+export type InsertInvoice = typeof invoices.$inferInsert;
+export type Invoice = typeof invoices.$inferSelect;
+
+export type InsertProjectNote = typeof projectNotes.$inferInsert;
+export type ProjectNote = typeof projectNotes.$inferSelect;
 
 // Validation schemas
 export const insertContactSubmissionSchema = createInsertSchema(contactSubmissions);
@@ -171,4 +264,23 @@ export const moodBoardFormSchema = insertMoodBoardSchema.pick({
   stylePreferences: true,
   inspirationDescription: true,
   clientEmail: true,
+});
+
+// Client Portal Form Schemas
+export const clientLoginSchema = z.object({
+  email: z.string().email("Please enter a valid email"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
+});
+
+export const createClientSchema = z.object({
+  email: z.string().email("Please enter a valid email"),
+  password: z.string().min(8, "Password must be at least 8 characters"),
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  company: z.string().optional(),
+  phone: z.string().optional(),
+});
+
+export const projectNoteSchema = z.object({
+  content: z.string().min(1, "Note content is required"),
 });

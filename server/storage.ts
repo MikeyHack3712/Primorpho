@@ -4,6 +4,12 @@ import {
   slotReservations,
   auditResults,
   moodBoards,
+  clients,
+  projects,
+  projectMilestones,
+  deliverables,
+  invoices,
+  projectNotes,
   type User,
   type UpsertUser,
   type ContactSubmission,
@@ -14,6 +20,18 @@ import {
   type InsertAuditResult,
   type MoodBoard,
   type InsertMoodBoard,
+  type Client,
+  type InsertClient,
+  type Project,
+  type InsertProject,
+  type ProjectMilestone,
+  type InsertProjectMilestone,
+  type Deliverable,
+  type InsertDeliverable,
+  type Invoice,
+  type InsertInvoice,
+  type ProjectNote,
+  type InsertProjectNote,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -43,6 +61,38 @@ export interface IStorage {
   getMoodBoards(): Promise<MoodBoard[]>;
   getMoodBoardById(id: number): Promise<MoodBoard | undefined>;
   updateMoodBoard(id: number, updates: Partial<InsertMoodBoard>): Promise<void>;
+  
+  // Client Portal operations
+  // Client management
+  createClient(client: InsertClient): Promise<Client>;
+  getClientByEmail(email: string): Promise<Client | undefined>;
+  getClientById(id: number): Promise<Client | undefined>;
+  updateClient(id: number, updates: Partial<InsertClient>): Promise<void>;
+  
+  // Project management
+  createProject(project: InsertProject): Promise<Project>;
+  getProjectsByClientId(clientId: number): Promise<Project[]>;
+  getProjectById(id: number): Promise<Project | undefined>;
+  updateProject(id: number, updates: Partial<InsertProject>): Promise<void>;
+  
+  // Milestones
+  createMilestone(milestone: InsertProjectMilestone): Promise<ProjectMilestone>;
+  getMilestonesByProjectId(projectId: number): Promise<ProjectMilestone[]>;
+  updateMilestone(id: number, updates: Partial<InsertProjectMilestone>): Promise<void>;
+  
+  // Deliverables
+  createDeliverable(deliverable: InsertDeliverable): Promise<Deliverable>;
+  getDeliverablesByProjectId(projectId: number): Promise<Deliverable[]>;
+  updateDeliverable(id: number, updates: Partial<InsertDeliverable>): Promise<void>;
+  
+  // Invoices
+  createInvoice(invoice: InsertInvoice): Promise<Invoice>;
+  getInvoicesByProjectId(projectId: number): Promise<Invoice[]>;
+  updateInvoice(id: number, updates: Partial<InsertInvoice>): Promise<void>;
+  
+  // Project Notes
+  createProjectNote(note: InsertProjectNote): Promise<ProjectNote>;
+  getProjectNotesByProjectId(projectId: number): Promise<ProjectNote[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -168,6 +218,98 @@ export class DatabaseStorage implements IStorage {
       .update(moodBoards)
       .set(updates)
       .where(eq(moodBoards.id, id));
+  }
+
+  // Client Portal implementation
+  // Client management
+  async createClient(clientData: InsertClient): Promise<Client> {
+    const [client] = await db.insert(clients).values(clientData).returning();
+    return client;
+  }
+
+  async getClientByEmail(email: string): Promise<Client | undefined> {
+    const [client] = await db.select().from(clients).where(eq(clients.email, email));
+    return client;
+  }
+
+  async getClientById(id: number): Promise<Client | undefined> {
+    const [client] = await db.select().from(clients).where(eq(clients.id, id));
+    return client;
+  }
+
+  async updateClient(id: number, updates: Partial<InsertClient>): Promise<void> {
+    await db.update(clients).set(updates).where(eq(clients.id, id));
+  }
+
+  // Project management
+  async createProject(projectData: InsertProject): Promise<Project> {
+    const [project] = await db.insert(projects).values(projectData).returning();
+    return project;
+  }
+
+  async getProjectsByClientId(clientId: number): Promise<Project[]> {
+    return await db.select().from(projects).where(eq(projects.clientId, clientId)).orderBy(desc(projects.createdAt));
+  }
+
+  async getProjectById(id: number): Promise<Project | undefined> {
+    const [project] = await db.select().from(projects).where(eq(projects.id, id));
+    return project;
+  }
+
+  async updateProject(id: number, updates: Partial<InsertProject>): Promise<void> {
+    await db.update(projects).set(updates).where(eq(projects.id, id));
+  }
+
+  // Milestones
+  async createMilestone(milestoneData: InsertProjectMilestone): Promise<ProjectMilestone> {
+    const [milestone] = await db.insert(projectMilestones).values(milestoneData).returning();
+    return milestone;
+  }
+
+  async getMilestonesByProjectId(projectId: number): Promise<ProjectMilestone[]> {
+    return await db.select().from(projectMilestones).where(eq(projectMilestones.projectId, projectId)).orderBy(projectMilestones.order);
+  }
+
+  async updateMilestone(id: number, updates: Partial<InsertProjectMilestone>): Promise<void> {
+    await db.update(projectMilestones).set(updates).where(eq(projectMilestones.id, id));
+  }
+
+  // Deliverables
+  async createDeliverable(deliverableData: InsertDeliverable): Promise<Deliverable> {
+    const [deliverable] = await db.insert(deliverables).values(deliverableData).returning();
+    return deliverable;
+  }
+
+  async getDeliverablesByProjectId(projectId: number): Promise<Deliverable[]> {
+    return await db.select().from(deliverables).where(eq(deliverables.projectId, projectId)).orderBy(desc(deliverables.uploadedAt));
+  }
+
+  async updateDeliverable(id: number, updates: Partial<InsertDeliverable>): Promise<void> {
+    await db.update(deliverables).set(updates).where(eq(deliverables.id, id));
+  }
+
+  // Invoices
+  async createInvoice(invoiceData: InsertInvoice): Promise<Invoice> {
+    const [invoice] = await db.insert(invoices).values(invoiceData).returning();
+    return invoice;
+  }
+
+  async getInvoicesByProjectId(projectId: number): Promise<Invoice[]> {
+    return await db.select().from(invoices).where(eq(invoices.projectId, projectId)).orderBy(desc(invoices.createdAt));
+  }
+
+  async updateInvoice(id: number, updates: Partial<InsertInvoice>): Promise<void> {
+    await db.update(invoices).set(updates).where(eq(invoices.id, id));
+  }
+
+  // Project Notes
+  async createProjectNote(noteData: InsertProjectNote): Promise<ProjectNote> {
+    const [note] = await db.insert(projectNotes).values(noteData).returning();
+    return note;
+  }
+
+  async getProjectNotesByProjectId(projectId: number): Promise<ProjectNote[]> {
+    return await db.select().from(projectNotes).where(eq(projectNotes.projectId, projectId)).orderBy(desc(projectNotes.createdAt));
   }
 }
 
