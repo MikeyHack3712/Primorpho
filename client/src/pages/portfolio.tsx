@@ -8,36 +8,12 @@ import Neural3D from "@/components/ui/neural-3d";
 export default function Portfolio() {
   const projects = [
     {
-      title: "TECHCORP SOLUTIONS",
-      category: "E-COMMERCE",
-      description: "Complete digital transformation with 300% conversion increase",
-      metrics: { visitors: "+150%", sales: "+300%", speed: "0.8s" },
-      tech: ["React", "Node.js", "PostgreSQL"],
-      color: "cyan-300"
-    },
-    {
-      title: "NEXUS FINANCE",
-      category: "FINTECH",
-      description: "Secure financial platform with real-time analytics",
-      metrics: { users: "+250%", uptime: "99.9%", speed: "0.6s" },
-      tech: ["Vue.js", "Express", "MongoDB"],
-      color: "purple-300"
-    },
-    {
       title: "TROPI KREYOL FLAVORS",
       category: "RESTAURANT",
       description: "Caribbean restaurant website with online ordering and catering",
       metrics: { orders: "+220%", bookings: "+145%", speed: "0.8s" },
       tech: ["React", "Stripe", "Firebase"],
       color: "yellow-300"
-    },
-    {
-      title: "BIOTECH INNOVATIONS",
-      category: "HEALTHCARE",
-      description: "Medical research portal with advanced data visualization",
-      metrics: { research: "+200%", access: "+120%", speed: "0.7s" },
-      tech: ["React", "GraphQL", "AWS"],
-      color: "cyan-300"
     },
     {
       title: "KMBX WEST",
