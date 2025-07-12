@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X, Zap, Home, Package, Briefcase, GitBranch, User, MessageSquare, Star, DollarSign, Shield } from "lucide-react";
@@ -6,6 +6,32 @@ import { Menu, X, Zap, Home, Package, Briefcase, GitBranch, User, MessageSquare,
 export default function Navigation() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const [logoOpacity, setLogoOpacity] = useState(1);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      
+      if (currentScrollY > lastScrollY && currentScrollY > 100) {
+        // Scrolling down - fade out logo
+        setLogoOpacity(Math.max(0, 1 - (currentScrollY - 100) / 200));
+      } else if (currentScrollY < lastScrollY) {
+        // Scrolling up - fade in logo
+        setLogoOpacity(Math.min(1, 1 - (currentScrollY - 100) / 200));
+      }
+      
+      // Always show logo at top of page
+      if (currentScrollY <= 100) {
+        setLogoOpacity(1);
+      }
+      
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
 
   const navItems = [
     { href: "/home", label: "Home", icon: Home },
@@ -27,8 +53,11 @@ export default function Navigation() {
 
   return (
     <>
-      {/* Logo - Fixed top left */}
-      <div className="fixed top-6 left-6 z-50">
+      {/* Logo - Fixed top left with scroll-responsive opacity */}
+      <div 
+        className="fixed top-6 left-6 z-50 transition-opacity duration-500 ease-out"
+        style={{ opacity: logoOpacity }}
+      >
         <Link href="/">
           <div className="text-lg md:text-2xl font-bold tracking-wider transition-colors duration-300 font-cyber-clean hover:text-cyan-200">
             PRIMORPHO
