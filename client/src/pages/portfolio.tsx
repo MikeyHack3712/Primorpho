@@ -24,11 +24,11 @@ export default function Portfolio() {
       color: "purple-300"
     },
     {
-      title: "QUANTUM LOGISTICS",
-      category: "LOGISTICS",
-      description: "AI-powered supply chain management system",
-      metrics: { efficiency: "+180%", costs: "-40%", speed: "0.9s" },
-      tech: ["Angular", "Python", "Redis"],
+      title: "TROPI KREYOL FLAVORS",
+      category: "RESTAURANT",
+      description: "Caribbean restaurant website with online ordering and catering",
+      metrics: { orders: "+220%", bookings: "+145%", speed: "0.8s" },
+      tech: ["React", "Stripe", "Firebase"],
       color: "yellow-300"
     },
     {
@@ -40,11 +40,11 @@ export default function Portfolio() {
       color: "cyan-300"
     },
     {
-      title: "NEURAL NETWORKS",
-      category: "AI/ML",
-      description: "Machine learning platform for predictive analytics",
-      metrics: { accuracy: "+95%", speed: "+300%", load: "0.5s" },
-      tech: ["Python", "TensorFlow", "Docker"],
+      title: "KMBX WEST",
+      category: "CONSTRUCTION",
+      description: "Modular homes project management platform with client portal",
+      metrics: { efficiency: "+165%", delivery: "+89%", speed: "0.7s" },
+      tech: ["Next.js", "PostgreSQL", "AWS"],
       color: "purple-300"
     },
     {
