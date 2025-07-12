@@ -14,24 +14,28 @@ export default function PortalDebug() {
         });
         
         // Try token-based auth
+        const tokenHeaders = token ? { 'Authorization': `Bearer ${token}` } : {};
         const tokenResponse = await fetch("/api/portal/me", {
           credentials: "include",
-          headers: {
-            'Authorization': `Bearer ${token}`
-          }
+          headers: tokenHeaders
         });
 
+        const sessionData = sessionResponse.ok ? await sessionResponse.json() : await sessionResponse.text();
+        const tokenData = tokenResponse.ok ? await tokenResponse.json() : await tokenResponse.text();
+        
         setDebugInfo({
           token: token ? 'Present' : 'Missing',
-          tokenValue: token ? token.substring(0, 20) + '...' : 'None',
+          tokenValue: token ? token.substring(0, 30) + '...' : 'None',
           sessionAuth: sessionResponse.status,
           tokenAuth: tokenResponse.status,
-          sessionData: sessionResponse.ok ? await sessionResponse.json() : null,
-          tokenData: tokenResponse.ok ? await tokenResponse.json() : null,
+          sessionData: sessionData,
+          tokenData: tokenData,
           userAgent: navigator.userAgent,
           location: window.location.href,
           referrer: document.referrer,
           inIframe: window !== window.parent,
+          authHeaderSent: !!token,
+          currentTime: new Date().toISOString(),
         });
       } catch (error) {
         setDebugInfo({
