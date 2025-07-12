@@ -30,7 +30,7 @@ import BookConsultation from "@/pages/book-consultation";
 import CustomQuote from "@/pages/custom-quote";
 import Pricing from "@/pages/pricing";
 import Process from "@/pages/process";
-import Testimonials from "@/pages/testimonials";
+
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsOfService from "@/pages/terms-of-service";
 import Admin from "@/pages/admin";
@@ -71,7 +71,7 @@ function Router() {
       <Route path="/custom-quote" component={CustomQuote} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/process" component={Process} />
-      <Route path="/testimonials" component={Testimonials} />
+
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/admin/login" component={AdminLogin} />
