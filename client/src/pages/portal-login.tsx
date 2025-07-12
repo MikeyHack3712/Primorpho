@@ -80,6 +80,11 @@ export default function PortalLogin() {
               New clients should <a href="/contact" className="text-cyan-400 hover:text-cyan-300 underline">contact us</a> to get started.
             </p>
           </div>
+          <div className="mt-3 p-3 bg-cyan-900/20 border border-cyan-400/30 rounded-lg">
+            <p className="text-xs text-cyan-200">
+              <strong>Demo Access:</strong> Use demo@example.com / demo1234 to explore the portal features.
+            </p>
+          </div>
         </CardHeader>
 
         <CardContent>
