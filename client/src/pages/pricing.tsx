@@ -52,7 +52,7 @@ export default function Pricing() {
   ];
 
   return (
-    <div className="min-h-screen bg-background relative pr-20">
+    <div className="min-h-screen bg-background relative md:pr-20">
       <Neural3D intensity="subtle" />
       
       {/* Header */}

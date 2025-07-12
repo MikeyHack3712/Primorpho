@@ -73,6 +73,25 @@
     max-width: 100%;
   }
 
+  /* Mobile Centering Utilities */
+  @media (max-width: 768px) {
+    .mobile-centered {
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+    
+    .mobile-text-center {
+      text-align: center;
+    }
+    
+    .mobile-balanced-padding {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
   /* Mobile Optimizations */
   @media (max-width: 768px) {
     .neural-bg {

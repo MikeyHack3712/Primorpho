@@ -7,10 +7,10 @@ import Neural3D from "@/components/ui/neural-3d";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background neural-bg relative pr-20">
+    <div className="min-h-screen bg-background neural-bg relative md:pr-20">
       <Neural3D />
       {/* Hero Section */}
-      <section className="relative pt-20 md:pt-24 pb-8 md:pb-16 px-4">
+      <section className="relative pt-20 md:pt-24 pb-8 md:pb-16 px-6 md:px-4">
         <div className="max-w-7xl mx-auto text-center relative">
 
           
@@ -32,7 +32,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center mb-8 md:mb-12 px-4">
+          <div className="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center mb-8 md:mb-12 px-2 md:px-4">
             <Button 
               size="lg" 
               className="relative bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-2 border-cyan-400/50 text-white hover:border-cyan-400/80 hover:shadow-[0_0_30px_rgba(103,232,249,0.4)] px-8 md:px-12 py-4 md:py-6 text-lg md:text-xl font-bold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto"
