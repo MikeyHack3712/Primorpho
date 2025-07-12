@@ -86,67 +86,8 @@ export default function Admin() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const queryClient = useQueryClient();
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
-
-  // Fetch contact submissions
-  const { data: submissions = [], isLoading: submissionsLoading, error: submissionsError } = useQuery({
-    queryKey: ["/api/admin/submissions"],
-    retry: false,
-    enabled: !isCheckingAuth,
-    queryFn: async () => {
-      const adminToken = localStorage.getItem('adminToken');
-      const response = await fetch('/api/admin/submissions', {
-        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
-      });
-      if (!response.ok) throw new Error('Failed to fetch');
-      return response.json();
-    }
-  });
-
-  // Fetch slot reservations
-  const { data: reservations = [], isLoading: reservationsLoading, error: reservationsError } = useQuery({
-    queryKey: ["/api/admin/reservations"],
-    retry: false,
-    enabled: !isCheckingAuth,
-    queryFn: async () => {
-      const adminToken = localStorage.getItem('adminToken');
-      const response = await fetch('/api/admin/reservations', {
-        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
-      });
-      if (!response.ok) throw new Error('Failed to fetch');
-      return response.json();
-    }
-  });
-
-  // Fetch audit results
-  const { data: audits = [], isLoading: auditsLoading, error: auditsError } = useQuery({
-    queryKey: ["/api/admin/audits"],
-    retry: false,
-    enabled: !isCheckingAuth,
-    queryFn: async () => {
-      const adminToken = localStorage.getItem('adminToken');
-      const response = await fetch('/api/admin/audits', {
-        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
-      });
-      if (!response.ok) throw new Error('Failed to fetch');
-      return response.json();
-    }
-  });
-
-  // Fetch mood boards
-  const { data: moodBoards = [], isLoading: moodBoardsLoading, error: moodBoardsError } = useQuery({
-    queryKey: ["/api/admin/mood-boards"],
-    retry: false,
-    enabled: !isCheckingAuth,
-    queryFn: async () => {
-      const adminToken = localStorage.getItem('adminToken');
-      const response = await fetch('/api/admin/mood-boards', {
-        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
-      });
-      if (!response.ok) throw new Error('Failed to fetch');
-      return response.json();
-    }
-  });
 
   // Check admin authentication status
   useEffect(() => {
@@ -171,6 +112,7 @@ export default function Admin() {
           return;
         }
         
+        setIsAuthenticated(true);
         setIsCheckingAuth(false);
       } catch (error) {
         console.error('Auth check failed:', error);
@@ -181,6 +123,66 @@ export default function Admin() {
 
     checkAuth();
   }, [setLocation]);
+
+  // Fetch contact submissions
+  const { data: submissions = [], isLoading: submissionsLoading, error: submissionsError } = useQuery({
+    queryKey: ["/api/admin/submissions"],
+    retry: false,
+    enabled: isAuthenticated,
+    queryFn: async () => {
+      const adminToken = localStorage.getItem('adminToken');
+      const response = await fetch('/api/admin/submissions', {
+        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
+      });
+      if (!response.ok) throw new Error('Failed to fetch');
+      return response.json();
+    }
+  });
+
+  // Fetch slot reservations
+  const { data: reservations = [], isLoading: reservationsLoading, error: reservationsError } = useQuery({
+    queryKey: ["/api/admin/reservations"],
+    retry: false,
+    enabled: isAuthenticated,
+    queryFn: async () => {
+      const adminToken = localStorage.getItem('adminToken');
+      const response = await fetch('/api/admin/reservations', {
+        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
+      });
+      if (!response.ok) throw new Error('Failed to fetch');
+      return response.json();
+    }
+  });
+
+  // Fetch audit results
+  const { data: audits = [], isLoading: auditsLoading, error: auditsError } = useQuery({
+    queryKey: ["/api/admin/audits"],
+    retry: false,
+    enabled: isAuthenticated,
+    queryFn: async () => {
+      const adminToken = localStorage.getItem('adminToken');
+      const response = await fetch('/api/admin/audits', {
+        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
+      });
+      if (!response.ok) throw new Error('Failed to fetch');
+      return response.json();
+    }
+  });
+
+  // Fetch mood boards
+  const { data: moodBoards = [], isLoading: moodBoardsLoading, error: moodBoardsError } = useQuery({
+    queryKey: ["/api/admin/mood-boards"],
+    retry: false,
+    enabled: isAuthenticated,
+    queryFn: async () => {
+      const adminToken = localStorage.getItem('adminToken');
+      const response = await fetch('/api/admin/mood-boards', {
+        headers: adminToken ? { 'X-Admin-Token': adminToken } : {}
+      });
+      if (!response.ok) throw new Error('Failed to fetch');
+      return response.json();
+    }
+  });
 
   // Add logout functionality
   const handleLogout = async () => {
