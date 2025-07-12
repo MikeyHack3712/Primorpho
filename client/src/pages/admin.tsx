@@ -88,40 +88,6 @@ export default function Admin() {
   const queryClient = useQueryClient();
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
 
-  // Check admin authentication status
-  useEffect(() => {
-    const checkAuth = async () => {
-      try {
-        const adminToken = localStorage.getItem('adminToken');
-        if (!adminToken) {
-          setLocation('/admin/login');
-          return;
-        }
-
-        const response = await fetch('/api/admin/status', {
-          headers: {
-            'X-Admin-Token': adminToken
-          }
-        });
-        
-        const data = await response.json();
-        if (!data.authenticated) {
-          localStorage.removeItem('adminToken');
-          setLocation('/admin/login');
-          return;
-        }
-        
-        setIsCheckingAuth(false);
-      } catch (error) {
-        console.error('Auth check failed:', error);
-        localStorage.removeItem('adminToken');
-        setLocation('/admin/login');
-      }
-    };
-
-    checkAuth();
-  }, [setLocation]);
-
   // Fetch contact submissions
   const { data: submissions = [], isLoading: submissionsLoading, error: submissionsError } = useQuery({
     queryKey: ["/api/admin/submissions"],
@@ -181,6 +147,40 @@ export default function Admin() {
       return response.json();
     }
   });
+
+  // Check admin authentication status
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const adminToken = localStorage.getItem('adminToken');
+        if (!adminToken) {
+          setLocation('/admin/login');
+          return;
+        }
+
+        const response = await fetch('/api/admin/status', {
+          headers: {
+            'X-Admin-Token': adminToken
+          }
+        });
+        
+        const data = await response.json();
+        if (!data.authenticated) {
+          localStorage.removeItem('adminToken');
+          setLocation('/admin/login');
+          return;
+        }
+        
+        setIsCheckingAuth(false);
+      } catch (error) {
+        console.error('Auth check failed:', error);
+        localStorage.removeItem('adminToken');
+        setLocation('/admin/login');
+      }
+    };
+
+    checkAuth();
+  }, [setLocation]);
 
   // Add logout functionality
   const handleLogout = async () => {
