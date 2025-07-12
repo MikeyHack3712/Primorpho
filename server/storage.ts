@@ -10,6 +10,8 @@ import {
   deliverables,
   invoices,
   projectNotes,
+  projectUpdates,
+  projectStatusHistory,
   type User,
   type UpsertUser,
   type ContactSubmission,
@@ -32,6 +34,10 @@ import {
   type InsertInvoice,
   type ProjectNote,
   type InsertProjectNote,
+  type ProjectUpdate,
+  type InsertProjectUpdate,
+  type ProjectStatusHistory,
+  type InsertProjectStatusHistory,
 } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
@@ -93,6 +99,20 @@ export interface IStorage {
   // Project Notes
   createProjectNote(note: InsertProjectNote): Promise<ProjectNote>;
   getProjectNotesByProjectId(projectId: number): Promise<ProjectNote[]>;
+  
+  // Project Updates
+  createProjectUpdate(update: InsertProjectUpdate): Promise<ProjectUpdate>;
+  getProjectUpdatesByProjectId(projectId: number): Promise<ProjectUpdate[]>;
+  getLatestProjectUpdate(projectId: number): Promise<ProjectUpdate | undefined>;
+  
+  // Project Status History
+  createProjectStatusHistory(statusHistory: InsertProjectStatusHistory): Promise<ProjectStatusHistory>;
+  getProjectStatusHistory(projectId: number): Promise<ProjectStatusHistory[]>;
+  
+  // Admin project management
+  updateProjectStatus(projectId: number, newStatus: string, notes?: string): Promise<void>;
+  updateProjectProgress(projectId: number, progressPercentage: number): Promise<void>;
+  getProjects(): Promise<Project[]>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -310,6 +330,96 @@ export class DatabaseStorage implements IStorage {
 
   async getProjectNotesByProjectId(projectId: number): Promise<ProjectNote[]> {
     return await db.select().from(projectNotes).where(eq(projectNotes.projectId, projectId)).orderBy(desc(projectNotes.createdAt));
+  }
+
+  // Project Updates
+  async createProjectUpdate(updateData: InsertProjectUpdate): Promise<ProjectUpdate> {
+    const [update] = await db.insert(projectUpdates).values(updateData).returning();
+    return update;
+  }
+
+  async getProjectUpdatesByProjectId(projectId: number): Promise<ProjectUpdate[]> {
+    return await db.select().from(projectUpdates).where(eq(projectUpdates.projectId, projectId)).orderBy(desc(projectUpdates.createdAt));
+  }
+
+  async getLatestProjectUpdate(projectId: number): Promise<ProjectUpdate | undefined> {
+    const [update] = await db.select().from(projectUpdates).where(eq(projectUpdates.projectId, projectId)).orderBy(desc(projectUpdates.createdAt)).limit(1);
+    return update;
+  }
+
+  // Project Status History
+  async createProjectStatusHistory(statusData: InsertProjectStatusHistory): Promise<ProjectStatusHistory> {
+    const [status] = await db.insert(projectStatusHistory).values(statusData).returning();
+    return status;
+  }
+
+  async getProjectStatusHistory(projectId: number): Promise<ProjectStatusHistory[]> {
+    return await db.select().from(projectStatusHistory).where(eq(projectStatusHistory.projectId, projectId)).orderBy(desc(projectStatusHistory.changedAt));
+  }
+
+  // Admin project management
+  async updateProjectStatus(projectId: number, newStatus: string, notes?: string): Promise<void> {
+    // Get current project status
+    const [currentProject] = await db.select().from(projects).where(eq(projects.id, projectId));
+    if (!currentProject) throw new Error("Project not found");
+
+    // Update project status
+    await db.update(projects).set({ status: newStatus }).where(eq(projects.id, projectId));
+
+    // Create status history entry
+    await this.createProjectStatusHistory({
+      projectId,
+      oldStatus: currentProject.status,
+      newStatus,
+      notes: notes || null,
+    });
+
+    // Create update notification for client
+    await this.createProjectUpdate({
+      projectId,
+      title: "Project Status Updated",
+      message: `Your project status has been updated to: ${newStatus}${notes ? ` - ${notes}` : ''}`,
+      updateType: "status_change",
+    });
+  }
+
+  async updateProjectProgress(projectId: number, progressPercentage: number): Promise<void> {
+    // Create progress update for client
+    await this.createProjectUpdate({
+      projectId,
+      title: "Progress Update",
+      message: `Your project is now ${progressPercentage}% complete!`,
+      updateType: "general",
+      progressPercentage,
+    });
+  }
+
+  async getProjects(): Promise<Project[]> {
+    // Get all projects with client information for admin dashboard
+    const projectsWithClients = await db
+      .select({
+        id: projects.id,
+        name: projects.name,
+        status: projects.status,
+        packageType: projects.packageType,
+        totalAmount: projects.totalAmount,
+        startDate: projects.startDate,
+        expectedCompletion: projects.expectedCompletion,
+        actualCompletion: projects.actualCompletion,
+        createdAt: projects.createdAt,
+        clientId: projects.clientId,
+        client: {
+          firstName: clients.firstName,
+          lastName: clients.lastName,
+          company: clients.company,
+          email: clients.email,
+        }
+      })
+      .from(projects)
+      .leftJoin(clients, eq(projects.clientId, clients.id))
+      .orderBy(desc(projects.createdAt));
+
+    return projectsWithClients as any[];
   }
 }
 

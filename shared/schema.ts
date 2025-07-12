@@ -177,6 +177,29 @@ export const projectNotes = pgTable("project_notes", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+// Project Updates - for developer-to-client communications
+export const projectUpdates = pgTable("project_updates", {
+  id: serial("id").primaryKey(),
+  projectId: integer("project_id").references(() => projects.id).notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
+  message: text("message").notNull(),
+  updateType: varchar("update_type", { length: 50 }).notNull().default("general"), // general, milestone, status_change
+  progressPercentage: integer("progress_percentage"),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+  createdBy: varchar("created_by", { length: 100 }).notNull().default("admin"),
+});
+
+// Project Status History - track status changes
+export const projectStatusHistory = pgTable("project_status_history", {
+  id: serial("id").primaryKey(),
+  projectId: integer("project_id").references(() => projects.id).notNull(),
+  oldStatus: varchar("old_status", { length: 50 }),
+  newStatus: varchar("new_status", { length: 50 }).notNull(),
+  changedAt: timestamp("changed_at").defaultNow().notNull(),
+  changedBy: varchar("changed_by", { length: 100 }).notNull().default("admin"),
+  notes: text("notes"),
+});
+
 // Schema types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -220,6 +243,12 @@ export type Invoice = typeof invoices.$inferSelect;
 
 export type InsertProjectNote = typeof projectNotes.$inferInsert;
 export type ProjectNote = typeof projectNotes.$inferSelect;
+
+export type InsertProjectUpdate = typeof projectUpdates.$inferInsert;
+export type ProjectUpdate = typeof projectUpdates.$inferSelect;
+
+export type InsertProjectStatusHistory = typeof projectStatusHistory.$inferInsert;
+export type ProjectStatusHistory = typeof projectStatusHistory.$inferSelect;
 
 // Validation schemas
 export const insertContactSubmissionSchema = createInsertSchema(contactSubmissions);
@@ -283,4 +312,21 @@ export const createClientSchema = z.object({
 
 export const projectNoteSchema = z.object({
   content: z.string().min(1, "Note content is required"),
+});
+
+// Project update schemas
+export const projectUpdateSchema = z.object({
+  title: z.string().min(1, "Title is required").max(255, "Title is too long"),
+  message: z.string().min(1, "Message is required").max(10000, "Message is too long"),
+  updateType: z.enum(["general", "milestone", "status_change"]).default("general"),
+  progressPercentage: z.number().min(0).max(100).optional(),
+});
+
+export const projectStatusUpdateSchema = z.object({
+  status: z.string().min(1, "Status is required"),
+  notes: z.string().optional(),
+});
+
+export const projectProgressSchema = z.object({
+  progressPercentage: z.number().min(0).max(100),
 });

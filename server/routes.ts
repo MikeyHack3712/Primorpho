@@ -1003,6 +1003,125 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+
+
+  // Admin Routes for Project Management
+  app.get("/api/admin/projects", isAuthenticated, async (req: any, res) => {
+    try {
+      // Get all projects with client info for admin dashboard
+      const projects = await storage.getProjects(); // Implement this method
+      res.json({ projects });
+    } catch (error) {
+      console.error("Error fetching admin projects:", error);
+      res.status(500).json({ error: "Failed to fetch projects" });
+    }
+  });
+
+  app.get("/api/admin/projects/:id/updates", isAuthenticated, async (req: any, res) => {
+    try {
+      const projectId = parseInt(req.params.id);
+      const updates = await storage.getProjectUpdatesByProjectId(projectId);
+      res.json({ updates });
+    } catch (error) {
+      console.error("Error fetching project updates:", error);
+      res.status(500).json({ error: "Failed to fetch project updates" });
+    }
+  });
+
+  app.post("/api/admin/projects/:id/updates", isAuthenticated, async (req: any, res) => {
+    try {
+      const projectId = parseInt(req.params.id);
+      const { title, message, updateType, progressPercentage } = req.body;
+
+      if (!title || !message) {
+        return res.status(400).json({ error: "Title and message are required" });
+      }
+
+      const update = await storage.createProjectUpdate({
+        projectId,
+        title,
+        message,
+        updateType: updateType || "general",
+        progressPercentage: progressPercentage || null,
+      });
+
+      res.json({ success: true, update });
+    } catch (error) {
+      console.error("Error creating project update:", error);
+      res.status(500).json({ error: "Failed to create project update" });
+    }
+  });
+
+  app.put("/api/admin/projects/:id/status", isAuthenticated, async (req: any, res) => {
+    try {
+      const projectId = parseInt(req.params.id);
+      const { status, notes } = req.body;
+
+      if (!status) {
+        return res.status(400).json({ error: "Status is required" });
+      }
+
+      await storage.updateProjectStatus(projectId, status, notes);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error updating project status:", error);
+      res.status(500).json({ error: "Failed to update project status" });
+    }
+  });
+
+  app.post("/api/admin/projects/:id/progress", isAuthenticated, async (req: any, res) => {
+    try {
+      const projectId = parseInt(req.params.id);
+      const { progressPercentage } = req.body;
+
+      if (progressPercentage === undefined || progressPercentage < 0 || progressPercentage > 100) {
+        return res.status(400).json({ error: "Valid progress percentage (0-100) is required" });
+      }
+
+      await storage.updateProjectProgress(projectId, progressPercentage);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error updating project progress:", error);
+      res.status(500).json({ error: "Failed to update project progress" });
+    }
+  });
+
+  // Get project updates for client dashboard
+  app.get("/api/portal/projects/:id/updates", requireClientAuth, async (req: any, res) => {
+    try {
+      const projectId = parseInt(req.params.id);
+      const project = await storage.getProjectById(projectId);
+      
+      if (!project || project.clientId !== req.clientSession.clientId) {
+        return res.status(404).json({ error: "Project not found" });
+      }
+
+      const updates = await storage.getProjectUpdatesByProjectId(projectId);
+      res.json({ updates });
+    } catch (error) {
+      console.error("Error fetching project updates:", error);
+      res.status(500).json({ error: "Failed to fetch project updates" });
+    }
+  });
+
+  // Get latest update for dashboard display
+  app.get("/api/portal/projects/:id/latest-update", requireClientAuth, async (req: any, res) => {
+    try {
+      const projectId = parseInt(req.params.id);
+      const project = await storage.getProjectById(projectId);
+      
+      if (!project || project.clientId !== req.clientSession.clientId) {
+        return res.status(404).json({ error: "Project not found" });
+      }
+
+      const latestUpdate = await storage.getLatestProjectUpdate(projectId);
+      res.json({ latestUpdate });
+    } catch (error) {
+      console.error("Error fetching latest update:", error);
+      res.status(500).json({ error: "Failed to fetch latest update" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

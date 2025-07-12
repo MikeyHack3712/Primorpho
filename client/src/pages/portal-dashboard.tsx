@@ -98,6 +98,31 @@ export default function PortalDashboard() {
     enabled: !!authData,
   });
 
+  // Get latest updates for each project
+  const { data: latestUpdates } = useQuery({
+    queryKey: ['/api/portal/latest-updates'],
+    queryFn: async () => {
+      if (!projectsData?.projects) return {};
+      
+      const updatePromises = projectsData.projects.map(async (project: any) => {
+        try {
+          const response = await apiRequest('GET', `/api/portal/projects/${project.id}/latest-update`);
+          const data = await response.json();
+          return { projectId: project.id, update: data.latestUpdate };
+        } catch (error) {
+          return { projectId: project.id, update: null };
+        }
+      });
+      
+      const updates = await Promise.all(updatePromises);
+      return updates.reduce((acc: any, item) => {
+        acc[item.projectId] = item.update;
+        return acc;
+      }, {});
+    },
+    enabled: !!projectsData?.projects
+  });
+
   // Load invoices
   const { data: invoicesData, isLoading: invoicesLoading } = useQuery({
     queryKey: ["/api/portal/invoices"],
