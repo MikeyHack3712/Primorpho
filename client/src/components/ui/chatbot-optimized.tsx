@@ -129,7 +129,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
       <div className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 transition-all duration-200 ${
         isOpen ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
       }`}>
-        <Card className="w-[calc(100vw-2rem)] max-w-xs sm:max-w-sm md:w-80 h-[70vh] max-h-96 bg-gray-900/95 border-gray-700/50 backdrop-blur-sm shadow-2xl">
+        <Card className="w-[calc(100vw-3rem)] max-w-[280px] sm:max-w-sm md:w-80 h-[60vh] max-h-80 bg-gray-900/95 border-gray-700/50 backdrop-blur-sm shadow-2xl">
           {/* Header */}
           <div className="flex items-center justify-between p-3 sm:p-4 border-b border-gray-700/50">
             <div className="flex items-center gap-2">
@@ -152,7 +152,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 min-h-0">
+          <div className="flex-1 overflow-y-auto p-2 sm:p-4 space-y-2 sm:space-y-3 min-h-0">
             {messages.map((message, index) => (
               <div
                 key={index}
@@ -167,7 +167,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
                 )}
                 
                 <div
-                  className={`max-w-[75%] p-3 rounded-lg text-sm ${
+                  className={`max-w-[80%] p-2.5 sm:p-3 rounded-lg text-xs sm:text-sm ${
                     message.role === 'user'
                       ? 'bg-gradient-to-r from-cyan-500 to-purple-500 text-white'
                       : 'bg-gray-800/80 text-gray-100 border border-gray-700/50'
@@ -202,23 +202,23 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
           </div>
 
           {/* Input */}
-          <div className="p-3 sm:p-4 border-t border-gray-700/50">
-            <div className="flex gap-2">
+          <div className="p-2 sm:p-4 border-t border-gray-700/50">
+            <div className="flex gap-1.5 sm:gap-2">
               <Input
                 ref={inputRef}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Ask me anything..."
-                className="flex-1 bg-gray-800/50 border-gray-600/50 text-white placeholder-gray-400 focus:border-cyan-300/50"
+                className="flex-1 bg-gray-800/50 border-gray-600/50 text-white placeholder-gray-400 focus:border-cyan-300/50 text-sm h-9 sm:h-10"
                 disabled={isLoading}
               />
               <Button
                 onClick={sendMessage}
                 disabled={!inputValue.trim() || isLoading}
-                className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 text-white"
+                className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 text-white h-9 w-9 sm:h-10 sm:w-10 p-0"
               >
-                <Send className="w-4 h-4" />
+                <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </Button>
             </div>
           </div>
