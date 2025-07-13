@@ -67,7 +67,7 @@ export default function CustomQuote() {
       id: "premium-animations",
       category: "Design",
       name: "Premium Animations",
-      description: "Advanced CSS animations and interactive elements",
+      description: "Eye-catching moving effects that make your website come alive and grab attention",
       price: 750,
       badge: "Popular"
     },
@@ -75,21 +75,21 @@ export default function CustomQuote() {
       id: "custom-illustrations",
       category: "Design", 
       name: "Custom Illustrations",
-      description: "Unique hand-crafted illustrations for your brand",
+      description: "Original artwork made just for your business - no stock images, completely unique to you",
       price: 1200
     },
     {
       id: "logo-design",
       category: "Design",
       name: "Logo Design Package",
-      description: "Professional logo design with 3 concepts and revisions",
+      description: "A professional logo for your business with 3 different designs to choose from",
       price: 800
     },
     {
       id: "brand-guidelines",
       category: "Design",
       name: "Brand Guidelines",
-      description: "Complete brand style guide and asset library",
+      description: "A complete guide showing exactly how to use your colors, fonts, and logo everywhere",
       price: 950
     },
 
@@ -98,7 +98,7 @@ export default function CustomQuote() {
       id: "professional-copywriting",
       category: "Content",
       name: "Professional Copywriting",
-      description: "Expert copywriting for all website pages", 
+      description: "We write all the text for your website - clear, persuasive words that sell your business", 
       price: 400,
       badge: "Recommended"
     },
@@ -106,14 +106,14 @@ export default function CustomQuote() {
       id: "photography-package",
       category: "Content",
       name: "Professional Photography", 
-      description: "Custom photography session and image optimization",
+      description: "High-quality photos of your business, products, or team taken by a professional photographer",
       price: 800
     },
     {
       id: "video-production",
       category: "Content",
       name: "Video Production",
-      description: "Professional video content creation and editing",
+      description: "Professional videos showcasing your business - great for explaining what you do",
       price: 2500
     },
 
@@ -122,7 +122,7 @@ export default function CustomQuote() {
       id: "ecommerce-store",
       category: "Technical", 
       name: "E-commerce Store",
-      description: "Full online store with payment processing",
+      description: "Sell products online - customers can browse, buy, and pay directly on your website",
       price: 1500,
       badge: "Popular"
     },
@@ -130,21 +130,21 @@ export default function CustomQuote() {
       id: "booking-system",
       category: "Technical",
       name: "Booking System",
-      description: "Online appointment and reservation system",
+      description: "Let customers book appointments online 24/7 without calling - great for salons, doctors, consultants",
       price: 1300
     },
     {
       id: "membership-portal",
       category: "Technical",
       name: "Membership Portal",
-      description: "User accounts, login system, and member content",
+      description: "Give special customers their own login area with exclusive content or services",
       price: 1800
     },
     {
       id: "ai-chatbot",
       category: "Technical",
       name: "AI Chatbot Integration",
-      description: "Intelligent customer support chatbot",
+      description: "A smart assistant that answers customer questions instantly, even when you're sleeping",
       price: 750,
       badge: "Hot"
     },
@@ -152,7 +152,7 @@ export default function CustomQuote() {
       id: "multi-language",
       category: "Technical",
       name: "Multi-language Support",
-      description: "Website translation and language switching",
+      description: "Your website automatically speaks different languages to reach more customers worldwide",
       price: 1100
     },
 
@@ -161,7 +161,7 @@ export default function CustomQuote() {
       id: "advanced-seo",
       category: "Marketing",
       name: "Advanced SEO Package",
-      description: "Comprehensive SEO optimization and strategy",
+      description: "Help your website show up first on Google when people search for your type of business",
       price: 700,
       badge: "Recommended"
     },
@@ -169,21 +169,21 @@ export default function CustomQuote() {
       id: "social-media-integration",
       category: "Marketing",
       name: "Social Media Integration",
-      description: "Social feeds, sharing buttons, and automation",
+      description: "Connect your website to Facebook, Instagram, etc. - posts appear automatically on your site",
       price: 400
     },
     {
       id: "email-marketing",
       category: "Marketing",
       name: "Email Marketing Setup",
-      description: "Newsletter system and automated campaigns",
+      description: "Send newsletters and special offers to customers automatically - like having a marketing assistant",
       price: 650
     },
     {
       id: "analytics-dashboard",
       category: "Marketing",
       name: "Analytics Dashboard",
-      description: "Custom analytics and reporting system",
+      description: "See exactly how many people visit your website and what they do - like a report card for your site",
       price: 800
     }
   ];
