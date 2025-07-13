@@ -10,7 +10,7 @@ export default function LiveChatWidget() {
   const [messages, setMessages] = useState([
     {
       id: 1,
-      text: "Hello! I'm the Primorpho AI assistant. How can I help you with your website project today?",
+      text: "Hello! I'm Eleven, your AI assistant. How can I help you with your website project today?",
       isBot: true,
       timestamp: new Date(),
     },

@@ -167,7 +167,7 @@ Ready to start selling online? Let's build your digital storefront!`;
   }
   
   // Default helpful response
-  return `Thanks for your question! I'm here to help with information about Primorpho's web development services.
+  return `Thanks for your question! I'm Eleven, and I'm here to help with information about Primorpho's web development services.
 
 **I can help you with:**
 • Pricing and package information
