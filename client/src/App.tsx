@@ -6,6 +6,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import Navigation from "@/components/layout/navigation";
 import Footer from "@/components/layout/footer";
 import ChatbotOptimized from "@/components/ui/chatbot-optimized";
+import ScrollToTop from "@/components/ui/scroll-to-top";
 import { useEffect } from "react";
 
 // Pages
@@ -102,6 +103,7 @@ function App() {
           </main>
           {!isCoverPage && <Footer />}
           {!isCoverPage && <ChatbotOptimized />}
+          {!isCoverPage && <ScrollToTop />}
         </div>
         <Toaster />
       </TooltipProvider>
