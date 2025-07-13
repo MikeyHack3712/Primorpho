@@ -8,26 +8,28 @@ export function getFallbackResponse(userMessage: string): string {
   
   // Pricing questions
   if (message.includes('price') || message.includes('cost') || message.includes('pricing') || message.includes('package')) {
-    return `Fantastic question! Our clients typically see ROI within the first 30 days. Here's how we transform businesses:
+    return `Great question! Here's how our pricing works:
 
-**Essential Presence - $3,500** (Most popular - pays for itself with just 3-5 new customers)
-• Custom design that makes competitors jealous
-• Mobile-perfect for the 60% of customers browsing on phones  
-• SEO built-in so you dominate local search
-• 2-3 week turnaround - you'll be making money fast!
+**Essential Presence - $3,500** (Most popular starting point)
+• Custom design tailored to your business
+• Mobile-friendly for all devices
+• Basic SEO setup to help with search visibility
+• Usually takes 2-3 weeks to complete
 
-**Business Engine - $6,000** (For serious growth)
-• Everything above PLUS lead magnets, analytics, growth systems
-• Built to scale with your success
+**Business Engine - $6,000** (For businesses needing more features)
+• Everything from Essential plus lead capture, analytics, integrations
+• Good for businesses planning to scale
+• Takes about 3-4 weeks
 
-**Custom Enterprise - $9,500+** (For market domination)
-• Fully custom solutions, e-commerce, unlimited potential
+**Custom Enterprise - $9,500+** (For complex projects)
+• Fully custom solutions for unique business needs
+• E-commerce, advanced features, unlimited possibilities
+• Timeline depends on scope
 
-**Investment Protection**: $200/month maintenance keeps you ahead of competitors
+**Maintenance - $200/month** (Optional ongoing support)
+• Keeps everything updated, secure, and running smoothly
 
-Here's what most successful clients do: They start with Essential Presence, see immediate results, then scale up as their business grows.
-
-Ready to transform your business? I can check our current availability and get you started this week!`;
+Most businesses start with Essential Presence since it covers the core needs well. Would you like to know more about what's included in any of these packages?`;
   }
   
   // Service questions
@@ -173,22 +175,20 @@ Ready to start selling online? Let's build your digital storefront!`;
   }
   
   // Default helpful response
-  return `I'm Eleven, the greatest AI salesman at Primorpho! I'm here to transform your business with an amazing website that actually brings in customers.
+  return `Hi! I'm Eleven, your AI assistant at Primorpho. I help businesses figure out the best approach for their website projects.
 
-**Here's the reality:** Your competitors are getting customers you should be getting, simply because they have better websites. But that changes today.
+**I can help you with:**
+• Understanding our different packages and what's included
+• Discussing timelines and project planning
+• Explaining how our process works
+• Answering questions about features and capabilities
 
-**What I can show you:**
-• How our clients see 2-3x more leads within 60 days
-• The exact investment to dominate your local market  
-• Real success stories from businesses just like yours
-• How to get started and be live in 2-3 weeks
+**Our Services:**
+• Essential Presence: $3,500 (great starting point for most businesses)
+• Business Engine: $6,000 (for businesses needing more features)
+• Custom Enterprise: $9,500+ (for complex, custom projects)
 
-**Proven Results:**
-• Essential Presence: $3,500 (ROI typically pays for itself in 30 days)
-• Business Engine: $6,000 (for serious business growth)
-• Custom Enterprise: $9,500+ (for market domination)
+**What I'd love to know:** What brings you here today? Are you exploring options for a new website, looking to upgrade what you have, or do you have specific questions about our services?
 
-**Here's my question for you:** What's the biggest frustration with getting customers online right now? Once I understand your situation, I can show you exactly how we'll solve it and get your phone ringing with qualified leads.
-
-Ready to stop losing customers to competitors and start dominating your market?`;
+I'm here to help you figure out what makes the most sense for your situation.`;
 }

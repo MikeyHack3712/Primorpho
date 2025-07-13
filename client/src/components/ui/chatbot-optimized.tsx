@@ -16,7 +16,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: "Hey there! I'm Eleven, the greatest AI salesman at Primorpho! 👋\n\nI help businesses stop losing customers to competitors and start dominating their local market with websites that actually work.\n\nHere's what I'm seeing: Your competitors are probably getting customers you should be getting, simply because they have better websites. But that changes today.\n\nWhat kind of business are you in? I want to show you exactly how we'll get your phone ringing with qualified leads.",
+      content: "Hey there! I'm Eleven 👋\n\nI help folks figure out the best approach for their website projects. Whether you're starting fresh or looking to upgrade what you have, I'm here to chat about it!\n\nWhat kind of business are you in? I'd love to hear what you're hoping to accomplish with your website.",
       timestamp: new Date()
     }
   ]);
