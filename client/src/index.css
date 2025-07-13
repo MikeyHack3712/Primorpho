@@ -232,8 +232,18 @@
     }
     
     /* Ensure text doesn't overflow on mobile */
-    h1, h2, h3 {
+    h1, h2, h3, h4, h5, h6 {
       word-wrap: break-word;
+      overflow-wrap: break-word;
+      hyphens: auto;
+      word-break: break-word;
+      line-height: 1.2;
+    }
+    
+    /* Prevent text cutoff in all text elements */
+    p, span, div, a, button, label {
+      word-wrap: break-word;
+      overflow-wrap: break-word;
       hyphens: auto;
     }
     
@@ -247,6 +257,86 @@
     .container {
       padding-left: 1rem;
       padding-right: 1rem;
+    }
+
+    /* Mobile spacing optimizations */
+    .mobile-spacing-fix {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .mobile-spacing-fix > * + * {
+      margin-top: 0.75rem;
+    }
+    
+    /* Reduce excessive gaps */
+    .gap-6 {
+      gap: 1rem;
+    }
+    
+    .gap-8 {
+      gap: 1.25rem;
+    }
+    
+    .space-y-4 > * + * {
+      margin-top: 0.75rem;
+    }
+    
+    .space-y-6 > * + * {
+      margin-top: 1rem;
+    }
+    
+    .space-y-8 > * + * {
+      margin-top: 1.25rem;
+    }
+    
+    /* Section padding optimization */
+    .py-12 {
+      padding-top: 2rem;
+      padding-bottom: 2rem;
+    }
+    
+    .py-16 {
+      padding-top: 2.5rem;
+      padding-bottom: 2.5rem;
+    }
+    
+    .py-24 {
+      padding-top: 3rem;
+      padding-bottom: 3rem;
+    }
+    
+    .pb-12 {
+      padding-bottom: 2rem;
+    }
+    
+    .pb-16 {
+      padding-bottom: 2.5rem;
+    }
+    
+    .pb-24 {
+      padding-bottom: 3rem;
+    }
+    
+    .pt-20 {
+      padding-top: 4rem;
+    }
+    
+    .pt-24 {
+      padding-top: 5rem;
+    }
+    
+    .mb-12 {
+      margin-bottom: 2rem;
+    }
+    
+    .mb-16 {
+      margin-bottom: 2.5rem;
+    }
+    
+    .mb-24 {
+      margin-bottom: 3rem;
     }
   }
 
@@ -321,6 +411,12 @@
       word-wrap: break-word;
     }
     
+    /* Fix card containers */
+    .card {
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+    
     /* Ensure proper spacing in cards */
     .space-y-2 > * + * {
       margin-top: 0.5rem;
@@ -335,6 +431,29 @@
     .text-sm {
       font-size: 0.875rem;
       line-height: 1.4;
+    }
+    
+    /* Fix long text overflow */
+    .text-lg, .text-xl, .text-2xl {
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      hyphens: auto;
+    }
+    
+    /* Prevent button text cutoff */
+    button {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    /* Special handling for gradient text */
+    .bg-clip-text {
+      -webkit-background-clip: text;
+      background-clip: text;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      hyphens: auto;
     }
   }
 }
@@ -401,6 +520,44 @@ h1, h2, h3, h4, h5, h6, .heading {
   font-family: 'Rajdhani', 'Inter', sans-serif;
   font-weight: 600;
   letter-spacing: 0.025em;
+}
+
+/* Mobile-First Text Wrapping Utilities */
+.text-mobile-safe {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  word-break: break-word;
+  line-height: 1.4;
+}
+
+.text-mobile-safe h1, .text-mobile-safe h2, .text-mobile-safe h3,
+.text-mobile-safe h4, .text-mobile-safe h5, .text-mobile-safe h6 {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  word-break: break-word;
+  line-height: 1.2;
+}
+
+.text-mobile-safe p, .text-mobile-safe span, .text-mobile-safe div {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Card content safety */
+.card-mobile-safe {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  hyphens: auto;
+  min-width: 0;
+}
+
+.card-mobile-safe * {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 /* Better paragraph spacing and readability */

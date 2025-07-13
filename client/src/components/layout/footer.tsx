@@ -17,11 +17,11 @@ export default function Footer() {
         <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-cyan-400/30 via-transparent to-transparent animate-[scan_4s_ease-in-out_infinite]"></div>
       </div>
 
-      <div className="relative z-10 py-16 px-4">
+      <div className="relative z-10 py-8 md:py-12 px-4">
         <div className="max-w-7xl mx-auto">
           
           {/* Main Footer Content */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6 mb-6 md:mb-8">
             
             {/* Company Info */}
             <div className="lg:col-span-1">
@@ -29,7 +29,7 @@ export default function Footer() {
                 <div className="text-2xl font-bold mb-4 text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300 font-cyber-clean">
                   PRIMORPHO
                 </div>
-                <p className="text-gray-300 mb-4 text-sm leading-relaxed">
+                <p className="text-gray-300 mb-3 md:mb-4 text-sm leading-relaxed break-words">
                   <span className="text-cyan-400 font-semibold">Professional web development</span> that transforms businesses. 
                   Custom solutions designed for growth and measurable results.
                 </p>

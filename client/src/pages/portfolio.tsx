@@ -68,17 +68,17 @@ export default function Portfolio() {
     <div className="min-h-screen bg-background neural-bg relative md:pr-20">
       <Neural3DOptimized />
       {/* Header Section */}
-      <section className="pt-20 md:pt-24 pb-6 md:pb-12 px-4">
+      <section className="pt-20 md:pt-24 pb-4 md:pb-8 px-4">
         <div className="max-w-6xl mx-auto text-center">
 
           
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold mb-6 md:mb-8 leading-tight page-title">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title break-words">
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">OUR</span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">WORK</span>
           </h1>
           
-          <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-6 md:p-8 mb-12 md:mb-16">
-            <p className="text-lg md:text-xl text-gray-300 leading-relaxed">
+          <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-4 md:p-6 mb-4 md:mb-8">
+            <p className="text-lg md:text-xl text-gray-300 leading-relaxed break-words">
               See what we've built for <span className="text-cyan-300">other businesses</span>.
             </p>
           </div>
@@ -86,9 +86,9 @@ export default function Portfolio() {
       </section>
 
       {/* Projects Grid */}
-      <section className="pb-8 md:pb-12 px-4">
+      <section className="pb-6 md:pb-12 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {projects.map((project, index) => (
               <Card 
                 key={project.title} 

@@ -14,7 +14,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto text-center relative mobile-balanced-padding">
 
           
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-6 md:mb-8 leading-tight page-title px-2 break-words mobile-text-center">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title px-2 break-words mobile-text-center">
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">
               CUSTOM WEBSITES
             </span>
@@ -23,8 +23,8 @@ export default function Home() {
             </span>
           </h1>
           
-          <div className="max-w-4xl mx-auto mb-6 md:mb-8 px-4 mobile-centered">
-            <p className="text-xl md:text-2xl text-cyan-200 font-medium mb-4 leading-relaxed break-words">
+          <div className="max-w-4xl mx-auto mb-4 md:mb-8 px-4 mobile-centered">
+            <p className="text-lg md:text-2xl text-cyan-200 font-medium mb-3 leading-relaxed break-words">
               Professional web design & development for growing businesses
             </p>
             <p className="text-base md:text-lg text-readable leading-relaxed break-words">
@@ -32,7 +32,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-4 md:gap-6 justify-center mb-8 md:mb-12 px-2 md:px-4 mobile-centered">
+          <div className="flex flex-col sm:flex-row gap-3 md:gap-6 justify-center mb-6 md:mb-12 px-2 md:px-4 mobile-centered">
             <Button 
               size="lg" 
               className="relative bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-2 border-cyan-400/50 text-white hover:border-cyan-400/80 hover:shadow-[0_0_30px_rgba(103,232,249,0.4)] px-8 md:px-12 py-4 md:py-6 text-lg md:text-xl font-bold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto"

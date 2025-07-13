@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, memo, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { MessageCircle, X, Send, Bot, User, MessageSquare, HeadphonesIcon } from "lucide-react";
+import { MessageCircle, X, Send, Bot, User, MessageSquare, HeadphonesIcon, Brain } from "lucide-react";
 
 interface ChatMessage {
   role: 'user' | 'assistant';

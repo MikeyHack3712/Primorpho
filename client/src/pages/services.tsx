@@ -162,23 +162,23 @@ export default function Services() {
       <Neural3DOptimized intensity="normal" />
       
       {/* Header */}
-      <section className="relative pt-20 md:pt-24 pb-12 px-4">
+      <section className="relative pt-20 md:pt-24 pb-6 md:pb-8 px-4">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 page-title">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 page-title break-words">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">
               OUR SERVICES
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto">
+          <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto break-words">
             Professional web design and development services to help your business grow online.
           </p>
         </div>
       </section>
 
       {/* Services Grid */}
-      <section className="py-12 px-4">
+      <section className="py-6 md:py-8 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {services.map((service) => (
               <Card key={service.id} className={`backdrop-blur-sm bg-gray-900/50 border-gray-700/50 hover:${getColorClasses(service.color).split(' ')[1]} transition-all duration-300 relative overflow-hidden`}>
                 <CardHeader>
@@ -216,13 +216,13 @@ export default function Services() {
       </section>
 
       {/* Pricing Tiers */}
-      <section className="py-12 px-4">
+      <section className="py-6 md:py-8 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-cyan-400">
+          <div className="text-center mb-6 md:mb-8">
+            <h2 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4 text-cyan-400 break-words">
               Service Packages
             </h2>
-            <p className="text-lg text-readable max-w-2xl mx-auto">
+            <p className="text-base md:text-lg text-readable max-w-2xl mx-auto break-words">
               Choose the package that best fits your needs. All quotes are customized based on your specific requirements.
             </p>
           </div>
