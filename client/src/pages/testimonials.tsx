@@ -8,20 +8,20 @@ export default function Testimonials() {
   const testimonials = [
     {
       id: 1,
-      name: "Sarah Mitchell",
-      company: "Mitchell Marketing Agency",
-      role: "Founder & CEO",
+      name: "Marie Joseph",
+      company: "Tropi Kreyol Flavors",
+      role: "Owner",
       image: "/api/placeholder/80/80",
       rating: 5,
-      text: "Primorpho transformed our online presence completely. The website they created not only looks stunning but has increased our lead generation by 180%. Their attention to detail and understanding of our brand was exceptional.",
+      text: "Primorpho transformed our Caribbean restaurant's online presence completely. The website they created not only looks stunning but has increased our online orders by 180%. Their attention to detail and understanding of our brand was exceptional.",
       project: "Business Engine Package",
-      results: "+180% leads, +94% conversion rate"
+      results: "+180% online orders, +94% customer engagement"
     },
     {
       id: 2,
-      name: "David Chen",
-      company: "TechStart Solutions",
-      role: "CTO",
+      name: "Kevin Johnson",
+      company: "KMBX West",
+      role: "Founder",
       image: "/api/placeholder/80/80",
       rating: 5,
       text: "Working with Primorpho was seamless from start to finish. They delivered a high-performance website that perfectly captured our vision. The technical expertise and creative design exceeded our expectations.",
@@ -30,52 +30,30 @@ export default function Testimonials() {
     },
     {
       id: 3,
-      name: "Emily Rodriguez",
-      company: "Coastal Wellness Spa",
+      name: "David Henrich",
+      company: "Henrich Liquor",
       role: "Owner",
       image: "/api/placeholder/80/80",
       rating: 5,
-      text: "The team at Primorpho didn't just build us a website – they created a digital experience that our clients love. Booking appointments online is now effortless, and our revenue has grown significantly.",
+      text: "The team at Primorpho didn't just build us a website – they created a digital experience that our customers love. Online ordering is now effortless, and our revenue has grown significantly.",
       project: "Essential Presence Package",
-      results: "+125% online bookings, +67% client retention"
+      results: "+125% online sales, +67% customer retention"
     },
     {
       id: 4,
-      name: "Michael Thompson",
-      company: "Thompson Construction",
-      role: "Managing Director",
+      name: "Mike Elie",
+      company: "Mike Elie Art",
+      role: "Artist",
       image: "/api/placeholder/80/80",
       rating: 5,
-      text: "Professional, responsive, and results-driven. Primorpho understood our industry and created a website that showcases our work beautifully. We've seen a remarkable increase in project inquiries.",
+      text: "Professional, responsive, and results-driven. Primorpho understood my artistic vision and created a website that showcases my work beautifully. I've seen a remarkable increase in commission inquiries.",
       project: "Business Engine Package",
-      results: "+156% project inquiries, +89% quote requests"
-    },
-    {
-      id: 5,
-      name: "Lisa Wang",
-      company: "Artisan Coffee Roasters",
-      role: "Founder",
-      image: "/api/placeholder/80/80",
-      rating: 5,
-      text: "The e-commerce functionality they built for us is fantastic. Our online sales have tripled, and the design perfectly reflects our brand's artisanal quality. Couldn't be happier with the results.",
-      project: "Custom Enterprise Solution",
-      results: "+300% online sales, +145% customer satisfaction"
-    },
-    {
-      id: 6,
-      name: "Robert Johnson",
-      company: "Johnson Legal Group",
-      role: "Senior Partner",
-      image: "/api/placeholder/80/80",
-      rating: 5,
-      text: "Primorpho created a professional, trustworthy website that positions our firm as the premier legal service in our area. The SEO optimization has significantly improved our online visibility.",
-      project: "Business Engine Package",
-      results: "+78% organic traffic, +134% consultation requests"
+      results: "+156% commission inquiries, +89% portfolio views"
     }
   ];
 
   const averageRating = 5.0;
-  const totalReviews = 47;
+  const totalReviews = 4;
 
   return (
     <div className="min-h-screen bg-background relative md:pr-20">

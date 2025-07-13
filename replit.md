@@ -131,6 +131,7 @@ Changelog:
   * Kept client portal functionality intact for existing client project management
   * Admin functionality can be re-enabled later if needed for business operations
   * Platform now focuses purely on client acquisition and service delivery
+  * Updated testimonials section to only feature 4 specific clients: Tropi Kreyol Flavors, KMBX West, Henrich Liquor, and Mike Elie Art
 - July 13, 2025. ACHIEVED PRODUCTION-GRADE SECURITY AND DEPLOYMENT READINESS - Platform is secure and ready for immediate client services
   * Upgraded password hashing system from SHA-256 to industry-standard bcrypt with cost factor 12
   * Implemented comprehensive rate limiting on all critical API endpoints (contact: 5/min, audit: 3/min, reservations: 3/min)
