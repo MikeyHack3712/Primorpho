@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, memo, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { MessageCircle, X, Send, Bot, User, Brain } from "lucide-react";
+import { MessageCircle, X, Send, Bot, User, MessageSquare, HeadphonesIcon } from "lucide-react";
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -16,7 +16,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: "Hey there! I'm Sarah 👋\n\nI help folks figure out the best approach for their website projects. Whether you're starting fresh or looking to upgrade what you have, I'm here to chat about it!\n\nWhat kind of business are you in? I'd love to hear what you're hoping to accomplish with your website.",
+      content: "Hi! I'm Sarah, your AI assistant at Primorpho! 🤖\n\nI'm available 24/7 to help you with any questions about:\n• Website design and development\n• Our service packages and pricing\n• Getting started with your project\n• Technical questions about your website\n\nWhat can I help you with today?",
       timestamp: new Date()
     }
   ]);
@@ -105,15 +105,21 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
       <div className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 transition-all duration-200 ${
         isOpen ? 'scale-0' : 'scale-100'
       }`}>
-        {/* Enhanced online indicator */}
+        {/* 24/7 Available indicator */}
         <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full animate-pulse shadow-lg shadow-green-400/50"></div>
         <div className="absolute -top-2 -right-2 w-6 h-6 border-2 border-green-400/30 rounded-full animate-ping"></div>
+        
+        {/* 24/7 Available badge */}
+        <div className="absolute -top-8 -right-2 bg-green-400 text-black text-[10px] px-2 py-1 rounded-full font-bold shadow-lg opacity-90 animate-pulse whitespace-nowrap">
+          AI • 24/7
+        </div>
         
         {/* Simplified main chat button */}
         <Button
           onClick={() => setIsOpen(true)}
           className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 shadow-lg hover:shadow-xl hover:shadow-cyan-500/25 transition-all duration-200 group relative transform hover:scale-105 active:scale-95"
-          aria-label="Open AI Assistant Chat - Available 24/7"
+          aria-label="Chat with Sarah - AI Assistant Available 24/7"
+          title="Chat with Sarah - AI Assistant Available 24/7"
         >
           {/* Simplified neural grid background */}
           <div className="absolute inset-0 opacity-10">
@@ -121,7 +127,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
           </div>
           
           {/* Main icon - simplified */}
-          <Brain className="w-4 h-4 sm:w-5 sm:h-5 text-white relative z-10" />
+          <MessageSquare className="w-4 h-4 sm:w-5 sm:h-5 text-white relative z-10" />
         </Button>
       </div>
 
@@ -137,8 +143,11 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
                 <Bot className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
               </div>
               <div>
-                <h3 className="font-semibold text-white text-sm sm:text-base">Sarah from Primorpho</h3>
-                <p className="text-xs text-gray-400">Project Coordinator • Online now</p>
+                <h3 className="font-semibold text-white text-sm sm:text-base">Sarah - AI Assistant</h3>
+                <p className="text-xs text-green-400 flex items-center gap-1">
+                  <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+                  Available 24/7
+                </p>
               </div>
             </div>
             <Button
@@ -209,7 +218,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Ask me anything..."
+                placeholder="Ask me anything about your website project..."
                 className="flex-1 bg-gray-800/50 border-gray-600/50 text-white placeholder-gray-400 focus:border-cyan-300/50 h-9 sm:h-10 text-sm"
                 disabled={isLoading}
               />
