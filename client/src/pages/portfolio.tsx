@@ -177,7 +177,7 @@ export default function Portfolio() {
                   <div className="flex gap-3 pt-2">
                     <Button 
                       size="sm" 
-                      className={`flex-1 bg-${project.color}/20 border border-${project.color}/40 text-${project.color} hover:bg-${project.color}/30 hover:border-${project.color}/60 text-xs font-semibold transition-all duration-300`}
+                      className={`glass-button flex-1 bg-${project.color}/20 border border-${project.color}/40 text-${project.color} hover:bg-${project.color}/30 hover:border-${project.color}/60 text-xs font-semibold transition-all duration-300`}
                       onClick={() => window.open(project.liveUrl, '_blank')}
                     >
                       <ExternalLink className="w-3 h-3 mr-1" />
@@ -186,7 +186,7 @@ export default function Portfolio() {
                     <Button 
                       size="sm" 
                       variant="outline"
-                      className={`border-${project.color}/50 text-${project.color} hover:bg-${project.color}/10 text-xs`}
+                      className={`glass-button border-${project.color}/50 text-${project.color} hover:bg-${project.color}/10 text-xs`}
                     >
                       <Code className="w-3 h-3" />
                     </Button>

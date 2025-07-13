@@ -250,7 +250,7 @@ export default function Services() {
                     ))}
                   </div>
                   <Button 
-                    className={`w-full ${tier.popular ? 'bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 hover:bg-cyan-400/20' : 'bg-gray-800/50 border border-gray-600/50 text-gray-300 hover:bg-gray-700/50'}`}
+                    className={`glass-button w-full ${tier.popular ? 'bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 hover:bg-cyan-400/20' : 'bg-gray-800/50 border border-gray-600/50 text-gray-300 hover:bg-gray-700/50'}`}
                     asChild
                   >
                     <Link href={`/custom-quote?package=${tier.name === 'Essential Presence' ? 'essential' : tier.name === 'Business Engine' ? 'business' : 'enterprise'}`}>

@@ -173,7 +173,7 @@ export default function Tools() {
                     <Button
                       type="submit"
                       disabled={auditMutation.isPending}
-                      className="w-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white py-3 text-lg font-semibold"
+                      className="glass-button w-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white py-3 text-lg font-semibold"
                     >
                       {auditMutation.isPending ? "ANALYZING WEBSITE..." : "START INSTANT AUDIT"}
                     </Button>

@@ -131,7 +131,7 @@ export default function Home() {
             <div className="flex flex-col lg:flex-row gap-8 justify-center">
               <Button 
                 size="lg" 
-                className="cyber-button bg-cyan-400/20 border-cyan-400 text-cyan-400 hover:bg-cyan-400/30 font-cyber px-12 py-6 text-lg"
+                className="glass-button cyber-button bg-cyan-400/20 border-cyan-400 text-cyan-400 hover:bg-cyan-400/30 font-cyber px-12 py-6 text-lg"
                 asChild
               >
                 <Link href="/contact">
@@ -140,7 +140,7 @@ export default function Home() {
               </Button>
               <Button 
                 size="lg" 
-                className="cyber-button bg-yellow-400/20 border-yellow-400 text-yellow-400 hover:bg-yellow-400/30 font-cyber px-12 py-6 text-lg"
+                className="glass-button cyber-button bg-yellow-400/20 border-yellow-400 text-yellow-400 hover:bg-yellow-400/30 font-cyber px-12 py-6 text-lg"
                 asChild
               >
                 <Link href="/tools">

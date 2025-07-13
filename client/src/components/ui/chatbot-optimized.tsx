@@ -216,7 +216,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
               <Button
                 onClick={sendMessage}
                 disabled={!inputValue.trim() || isLoading}
-                className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 text-white h-9 w-9 sm:h-10 sm:w-10 p-0"
+                className="glass-button bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 text-white h-9 w-9 sm:h-10 sm:w-10 p-0"
               >
                 <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
               </Button>

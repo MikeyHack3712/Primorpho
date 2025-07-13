@@ -247,7 +247,7 @@ export default function Contact() {
                 <Button
                   type="submit"
                   disabled={contactMutation.isPending}
-                  className="w-full py-4 rounded-lg font-semibold text-lg bg-cyan-400/20 border border-cyan-400 text-cyan-400 hover:bg-cyan-400/30 transition-all duration-300"
+                  className="glass-button w-full py-4 rounded-lg font-semibold text-lg bg-cyan-400/20 border border-cyan-400 text-cyan-400 hover:bg-cyan-400/30 transition-all duration-300"
                 >
                   {contactMutation.isPending ? (
                     "TRANSMITTING..."

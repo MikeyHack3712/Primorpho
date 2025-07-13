@@ -137,7 +137,7 @@ export default function Pricing() {
                   </div>
                   
                   <Button 
-                    className={`w-full ${
+                    className={`glass-button w-full ${
                       option.popular 
                         ? 'bg-gradient-to-r from-green-500/20 to-emerald-500/20 border-2 border-green-400/50 text-green-400 hover:border-green-400/80 shadow-lg shadow-green-400/20 hover:shadow-green-400/40' 
                         : 'bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-2 border-cyan-400/50 text-cyan-400 hover:border-cyan-400/80 shadow-lg shadow-cyan-400/20 hover:shadow-cyan-400/40'
