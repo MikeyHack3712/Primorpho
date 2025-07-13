@@ -100,7 +100,7 @@ export default function BookConsultation() {
   };
 
   return (
-    <div className="min-h-screen bg-background neural-bg relative pt-16 pr-20">
+    <div className="min-h-screen bg-background neural-bg relative pt-16 md:pr-20">
       <Neural3DOptimized intensity="subtle" />
       
       {/* Hero Section */}

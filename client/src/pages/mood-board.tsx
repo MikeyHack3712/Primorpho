@@ -162,7 +162,7 @@ export default function MoodBoard() {
   };
 
   return (
-    <div className="min-h-screen bg-background neural-bg relative pr-20">
+    <div className="min-h-screen bg-background neural-bg relative md:pr-20">
       <Neural3DOptimized intensity="subtle" />
       
       {/* Header */}

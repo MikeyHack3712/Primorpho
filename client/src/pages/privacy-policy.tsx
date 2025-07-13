@@ -5,7 +5,7 @@ export default function PrivacyPolicy() {
   const lastUpdated = "July 11, 2025";
 
   return (
-    <div className="min-h-screen bg-background relative pr-20">
+    <div className="min-h-screen bg-background relative md:pr-20">
       <Neural3DOptimized intensity="subtle" />
       
       {/* Header */}

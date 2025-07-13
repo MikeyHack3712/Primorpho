@@ -219,7 +219,7 @@ export default function CustomQuote() {
   const selectedAddonsList = selectedAddons.map(id => addons.find(a => a.id === id)).filter(Boolean);
 
   return (
-    <div className="min-h-screen bg-background relative pr-20">
+    <div className="min-h-screen bg-background relative md:pr-20">
       <Neural3DOptimized intensity="subtle" />
       
       {/* Header */}
@@ -234,31 +234,31 @@ export default function CustomQuote() {
             </Button>
           </div>
           
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 page-title">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl font-bold mb-4 md:mb-6 page-title">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">
               CUSTOM QUOTE BUILDER
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-readable max-w-3xl">
+          <p className="text-base md:text-lg lg:text-xl text-readable max-w-3xl">
             Build your perfect website package by selecting your base plan and adding custom features.
           </p>
         </div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 pb-16">
-        <div className="grid lg:grid-cols-3 gap-8">
+        <div className="grid lg:grid-cols-3 gap-6 lg:gap-8">
           
           {/* Main Configuration */}
-          <div className="lg:col-span-2 space-y-8">
+          <div className="lg:col-span-2 space-y-6 lg:space-y-8">
             
             {/* Base Package Selection */}
-            <Card className="backdrop-blur-sm bg-gray-900/50 border-cyan-400/30 p-6">
-              <CardHeader className="pb-4">
-                <CardTitle className="text-2xl text-cyan-400 flex items-center gap-3">
-                  <div className="w-8 h-8 bg-cyan-400/20 rounded-full flex items-center justify-center">
-                    <span className="text-cyan-400 font-bold text-sm">1</span>
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-cyan-400/30 p-4 md:p-6">
+              <CardHeader className="pb-3 md:pb-4">
+                <CardTitle className="text-lg md:text-xl lg:text-2xl text-cyan-400 flex items-center gap-2 md:gap-3">
+                  <div className="w-6 h-6 md:w-8 md:h-8 bg-cyan-400/20 rounded-full flex items-center justify-center">
+                    <span className="text-cyan-400 font-bold text-xs md:text-sm">1</span>
                   </div>
-                  Choose Your Base Package
+                  <span className="break-words">Choose Your Base Package</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
@@ -286,11 +286,11 @@ export default function CustomQuote() {
                   <p className="text-gray-400 text-sm mb-3">
                     {packages[basePackage as keyof typeof packages].description}
                   </p>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1 md:gap-2">
                     {packages[basePackage as keyof typeof packages].features.map((feature, idx) => (
                       <div key={idx} className="flex items-center gap-2">
                         <CheckCircle className="w-3 h-3 text-green-400 flex-shrink-0" />
-                        <span className="text-xs text-gray-300">{feature}</span>
+                        <span className="text-xs sm:text-sm text-gray-300 break-words">{feature}</span>
                       </div>
                     ))}
                   </div>
@@ -299,46 +299,46 @@ export default function CustomQuote() {
             </Card>
 
             {/* Add-ons Selection */}
-            <Card className="backdrop-blur-sm bg-gray-900/50 border-purple-400/30 p-6">
-              <CardHeader className="pb-4">
-                <CardTitle className="text-2xl text-purple-400 flex items-center gap-3">
-                  <div className="w-8 h-8 bg-purple-400/20 rounded-full flex items-center justify-center">
-                    <span className="text-purple-400 font-bold text-sm">2</span>
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-purple-400/30 p-4 md:p-6">
+              <CardHeader className="pb-3 md:pb-4">
+                <CardTitle className="text-lg md:text-xl lg:text-2xl text-purple-400 flex items-center gap-2 md:gap-3">
+                  <div className="w-6 h-6 md:w-8 md:h-8 bg-purple-400/20 rounded-full flex items-center justify-center">
+                    <span className="text-purple-400 font-bold text-xs md:text-sm">2</span>
                   </div>
-                  Add Custom Features
+                  <span className="break-words">Add Custom Features</span>
                 </CardTitle>
               </CardHeader>
               <CardContent>
                 {categories.map(category => (
-                  <div key={category} className="mb-6">
-                    <h4 className="font-semibold text-gray-200 mb-3 text-lg">{category} Enhancements</h4>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div key={category} className="mb-4 md:mb-6">
+                    <h4 className="font-semibold text-gray-200 mb-2 md:mb-3 text-base md:text-lg break-words">{category} Enhancements</h4>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 md:gap-4">
                       {addons.filter(addon => addon.category === category).map(addon => (
                         <div 
                           key={addon.id}
-                          className={`backdrop-blur-sm border rounded-lg p-4 cursor-pointer transition-all duration-300 ${
+                          className={`backdrop-blur-sm border rounded-lg p-3 md:p-4 cursor-pointer transition-all duration-300 ${
                             selectedAddons.includes(addon.id) 
                               ? 'bg-gray-700/50 border-cyan-400/50' 
                               : 'bg-gray-800/30 border-gray-600/30 hover:border-gray-500/50'
                           }`}
                           onClick={() => toggleAddon(addon.id)}
                         >
-                          <div className="flex items-start justify-between mb-2">
-                            <div className="flex items-center gap-2">
+                          <div className="flex items-start justify-between mb-2 gap-2">
+                            <div className="flex items-center gap-2 min-w-0 flex-1">
                               <Checkbox 
                                 checked={selectedAddons.includes(addon.id)}
-                                className="border-gray-500"
+                                className="border-gray-500 flex-shrink-0"
                               />
-                              <h5 className="font-medium text-white text-sm">{addon.name}</h5>
+                              <h5 className="font-medium text-white text-xs md:text-sm break-words">{addon.name}</h5>
                             </div>
                             {addon.badge && (
-                              <Badge variant="outline" className={`text-xs ${getBadgeColor(addon.badge)}`}>
+                              <Badge variant="outline" className={`text-xs flex-shrink-0 ${getBadgeColor(addon.badge)}`}>
                                 {addon.badge}
                               </Badge>
                             )}
                           </div>
-                          <p className="text-gray-400 text-xs mb-2 leading-relaxed">{addon.description}</p>
-                          <div className="text-cyan-400 font-semibold text-sm">+${addon.price.toLocaleString()}</div>
+                          <p className="text-gray-400 text-xs mb-2 leading-relaxed break-words">{addon.description}</p>
+                          <div className="text-cyan-400 font-semibold text-xs md:text-sm">+${addon.price.toLocaleString()}</div>
                         </div>
                       ))}
                     </div>
@@ -350,47 +350,47 @@ export default function CustomQuote() {
 
           {/* Price Calculator Sidebar */}
           <div className="lg:col-span-1">
-            <div className="sticky top-24">
-              <Card className="backdrop-blur-sm bg-gray-900/50 border-yellow-400/30 p-6">
-                <CardHeader className="pb-4">
-                  <CardTitle className="text-2xl text-yellow-400 flex items-center gap-3">
-                    <Calculator className="w-6 h-6" />
-                    Quote Summary
+            <div className="sticky top-20 md:top-24">
+              <Card className="backdrop-blur-sm bg-gray-900/50 border-yellow-400/30 p-4 md:p-6">
+                <CardHeader className="pb-3 md:pb-4">
+                  <CardTitle className="text-lg md:text-xl lg:text-2xl text-yellow-400 flex items-center gap-2 md:gap-3">
+                    <Calculator className="w-5 h-5 md:w-6 md:h-6" />
+                    <span className="break-words">Quote Summary</span>
                   </CardTitle>
                 </CardHeader>
-                <CardContent className="space-y-4">
+                <CardContent className="space-y-3 md:space-y-4">
                   
                   {/* Base Package */}
-                  <div className="flex justify-between items-center pb-3 border-b border-gray-700/50">
-                    <div>
-                      <div className="font-medium text-white">
+                  <div className="flex justify-between items-center pb-2 md:pb-3 border-b border-gray-700/50 gap-2">
+                    <div className="min-w-0 flex-1">
+                      <div className="font-medium text-white text-sm md:text-base break-words">
                         {packages[basePackage as keyof typeof packages].name}
                       </div>
                       <div className="text-xs text-gray-400">Base package</div>
                     </div>
-                    <div className="text-white font-semibold">
+                    <div className="text-white font-semibold text-sm md:text-base flex-shrink-0">
                       ${packages[basePackage as keyof typeof packages].price.toLocaleString()}
                     </div>
                   </div>
 
                   {/* Selected Add-ons */}
                   {selectedAddonsList.length > 0 && (
-                    <div className="space-y-2">
-                      <div className="text-sm font-medium text-gray-300 mb-2">Selected Add-ons:</div>
+                    <div className="space-y-1 md:space-y-2">
+                      <div className="text-xs md:text-sm font-medium text-gray-300 mb-1 md:mb-2">Selected Add-ons:</div>
                       {selectedAddonsList.map(addon => (
-                        <div key={addon!.id} className="flex justify-between items-center text-sm">
-                          <div className="text-gray-300">{addon!.name}</div>
-                          <div className="text-cyan-400">+${addon!.price.toLocaleString()}</div>
+                        <div key={addon!.id} className="flex justify-between items-center text-xs md:text-sm gap-2">
+                          <div className="text-gray-300 break-words min-w-0 flex-1">{addon!.name}</div>
+                          <div className="text-cyan-400 flex-shrink-0">+${addon!.price.toLocaleString()}</div>
                         </div>
                       ))}
                     </div>
                   )}
 
                   {/* Total */}
-                  <div className="pt-4 border-t border-gray-700/50">
-                    <div className="flex justify-between items-center mb-4">
-                      <div className="text-lg font-bold text-white">Total Investment:</div>
-                      <div className="text-2xl font-bold text-yellow-400">
+                  <div className="pt-3 md:pt-4 border-t border-gray-700/50">
+                    <div className="flex justify-between items-center mb-3 md:mb-4 gap-2">
+                      <div className="text-base md:text-lg font-bold text-white break-words">Total Investment:</div>
+                      <div className="text-lg md:text-2xl font-bold text-yellow-400 flex-shrink-0">
                         ${totalPrice.toLocaleString()}
                       </div>
                     </div>
