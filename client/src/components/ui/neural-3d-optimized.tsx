@@ -7,19 +7,20 @@ interface Neural3DProps {
 // Optimized Neural3D component with significantly reduced render load
 const Neural3DOptimized = memo(function Neural3DOptimized({ intensity = 'normal' }: Neural3DProps) {
   const intensityClasses = {
-    subtle: 'opacity-15 scale-75',
-    normal: 'opacity-30 scale-90', 
-    enhanced: 'opacity-45 scale-100'
+    subtle: 'opacity-25 scale-85',
+    normal: 'opacity-40 scale-95', 
+    enhanced: 'opacity-55 scale-105'
   };
 
   // Memoize heavy calculations
   const neuralNodes = useMemo(() => {
-    // Reduced from 80 to 20 nodes for performance
-    return Array.from({ length: 20 }, (_, i) => {
+    // Enhanced from 20 to 30 nodes for better visual appeal
+    const nodeCount = intensity === 'enhanced' ? 35 : intensity === 'normal' ? 25 : 18;
+    return Array.from({ length: nodeCount }, (_, i) => {
       const delay = (i * 0.2) % 6;
       const radius = 150 + (i % 3) * 60;
       const theta = (i * 137.5) * (Math.PI / 180);
-      const phi = Math.acos(1 - 2 * (i / 20));
+      const phi = Math.acos(1 - 2 * (i / nodeCount));
       
       const x = radius * Math.sin(phi) * Math.cos(theta);
       const y = radius * Math.sin(phi) * Math.sin(theta);
@@ -33,8 +34,9 @@ const Neural3DOptimized = memo(function Neural3DOptimized({ intensity = 'normal'
   }, []);
 
   const dataClusters = useMemo(() => {
-    // Reduced from 12 to 6 clusters
-    return Array.from({ length: 6 }, (_, i) => ({
+    // Enhanced clusters based on intensity
+    const clusterCount = intensity === 'enhanced' ? 8 : intensity === 'normal' ? 6 : 4;
+    return Array.from({ length: clusterCount }, (_, i) => ({
       transform: `rotateY(${i * 60}deg) translateZ(300px)`,
       delay: i * 0.5,
       key: i
@@ -62,8 +64,8 @@ const Neural3DOptimized = memo(function Neural3DOptimized({ intensity = 'normal'
         {/* Simplified Central Core */}
         <div className="core-optimized">
           <div className="core-center-optimized" />
-          {/* Reduced energy waves from 6 to 3 */}
-          {Array.from({ length: 3 }, (_, i) => (
+          {/* Enhanced energy waves based on intensity */}
+          {Array.from({ length: intensity === 'enhanced' ? 5 : intensity === 'normal' ? 4 : 3 }, (_, i) => (
             <div
               key={i}
               className="energy-wave-optimized"

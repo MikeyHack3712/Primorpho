@@ -159,7 +159,7 @@ export default function Services() {
 
   return (
     <div className="min-h-screen bg-background relative md:pr-20">
-      <Neural3DOptimized intensity="subtle" />
+      <Neural3DOptimized intensity="normal" />
       
       {/* Header */}
       <section className="relative pt-20 md:pt-24 pb-12 px-4">

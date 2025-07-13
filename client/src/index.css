@@ -554,7 +554,7 @@ p {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  animation: sphereRotateOptimized 40s linear infinite;
+  animation: sphereRotateOptimized 25s linear infinite;
   will-change: transform;
   transform-style: preserve-3d;
 }
@@ -564,23 +564,23 @@ p {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  animation: nodePulseOptimized 6s ease-in-out infinite alternate;
+  animation: nodePulseOptimized 4s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
 
 .neural-node-cyan-optimized {
   background: #00ffff;
-  box-shadow: 0 0 15px #00ffff;
+  box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff;
 }
 
 .neural-node-purple-optimized {
   background: #a855f7;
-  box-shadow: 0 0 15px #a855f7;
+  box-shadow: 0 0 20px #a855f7, 0 0 40px #a855f7;
 }
 
 .neural-node-yellow-optimized {
   background: #fbbf24;
-  box-shadow: 0 0 15px #fbbf24;
+  box-shadow: 0 0 20px #fbbf24, 0 0 40px #fbbf24;
 }
 
 .core-optimized {

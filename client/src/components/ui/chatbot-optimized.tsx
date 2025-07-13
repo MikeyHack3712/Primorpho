@@ -105,13 +105,14 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
       <div className={`fixed bottom-6 right-6 z-50 transition-all duration-200 ${
         isOpen ? 'scale-0' : 'scale-100'
       }`}>
-        {/* Simple online indicator */}
-        <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full animate-pulse"></div>
+        {/* Enhanced online indicator */}
+        <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-400 rounded-full animate-pulse shadow-lg shadow-green-400/50"></div>
+        <div className="absolute -top-2 -right-2 w-6 h-6 border-2 border-green-400/30 rounded-full animate-ping"></div>
         
         {/* Simplified main chat button */}
         <Button
           onClick={() => setIsOpen(true)}
-          className="w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 shadow-lg hover:shadow-xl transition-all duration-200 group relative"
+          className="w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 shadow-lg hover:shadow-xl hover:shadow-cyan-500/25 transition-all duration-200 group relative transform hover:scale-105 active:scale-95"
           aria-label="Open AI Assistant Chat - Available 24/7"
         >
           {/* Simplified neural grid background */}
