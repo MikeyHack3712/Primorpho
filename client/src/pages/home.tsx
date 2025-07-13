@@ -283,16 +283,16 @@ export default function Home() {
                 results: "+220% Online Orders"
               },
               {
-                title: "WELLNESS CLINIC",
-                category: "Healthcare", 
-                image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=400&fit=crop",
-                results: "+189% Bookings"
+                title: "KMBX WEST",
+                category: "Construction", 
+                image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop",
+                results: "+165% Efficiency"
               },
               {
-                title: "TECH STARTUP",
-                category: "Technology",
-                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
-                results: "+312% Users"
+                title: "HENRICH LIQUOR",
+                category: "Spirits & Beverage",
+                image: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop",
+                results: "+185% Sales"
               }
             ].map((project, index) => (
               <Card key={project.title} className="group overflow-hidden backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 hover:border-cyan-400/50 transition-all duration-300">
@@ -348,16 +348,16 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {[
               {
-                name: "Sarah Mitchell",
-                company: "Mitchell Marketing Agency",
-                text: "Primorpho transformed our online presence completely. The website increased our lead generation by 180%. Their attention to detail was exceptional.",
-                results: "+180% leads, +94% conversion rate"
+                name: "Marie Joseph",
+                company: "Tropi Kreyol Flavors",
+                text: "Primorpho transformed our Caribbean restaurant's online presence completely. The website they created not only looks stunning but has increased our online orders by 180%.",
+                results: "+180% online orders, +94% customer engagement"
               },
               {
-                name: "David Chen", 
-                company: "TechStart Solutions",
-                text: "Working with Primorpho was seamless from start to finish. They delivered a high-performance website that perfectly captured our vision.",
-                results: "+250% user engagement, 50% faster load times"
+                name: "Mike Elie", 
+                company: "Mike Elie Art",
+                text: "Professional, responsive, and results-driven. Primorpho understood my artistic vision and created a website that showcases my work beautifully.",
+                results: "+156% commission inquiries, +89% portfolio views"
               }
             ].map((testimonial, index) => (
               <Card key={testimonial.name} className="backdrop-blur-sm bg-gray-900/50 border-gray-700/50 hover:border-cyan-400/50 transition-all duration-300 p-6">
