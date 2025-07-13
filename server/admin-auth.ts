@@ -1,9 +1,15 @@
 import { RequestHandler } from "express";
 import bcrypt from "bcryptjs";
 
-// Admin credentials - Set secure production credentials via environment variables
+// Admin credentials - MUST be set in production via environment variables
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "primorpho_admin";
-const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || bcrypt.hashSync("SecurePrimorpho2025!", 10);
+const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || "$2b$12$mD6i0L3a08euobN/pl0hE.iPJ0VPiH4OE1NTITvLF7ozwNIPYKtv2"; // bcrypt hash of "PrimorphoSecure2025!@#"
+
+// Validate that production credentials are set
+if (process.env.NODE_ENV === 'production' && !process.env.ADMIN_PASSWORD_HASH) {
+  console.error('CRITICAL: ADMIN_PASSWORD_HASH must be set in production environment');
+  process.exit(1);
+}
 
 // Simple admin session tracking
 const adminSessions = new Set<string>();

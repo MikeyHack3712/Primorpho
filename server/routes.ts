@@ -32,8 +32,39 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.json({ user: req.user });
   });
 
+  // Rate limiting for API endpoints
+  const requestCounts = new Map<string, { count: number; resetTime: number }>();
+  
+  const rateLimit = (maxRequests: number, windowMs: number) => (req: any, res: any, next: any) => {
+    const clientId = req.ip || req.connection.remoteAddress;
+    const now = Date.now();
+    const windowKey = `${clientId}-${Math.floor(now / windowMs)}`;
+    
+    const current = requestCounts.get(windowKey) || { count: 0, resetTime: now + windowMs };
+    
+    if (current.count >= maxRequests) {
+      return res.status(429).json({ 
+        error: "Too many requests. Please try again later.",
+        retryAfter: Math.ceil((current.resetTime - now) / 1000)
+      });
+    }
+    
+    requestCounts.set(windowKey, { ...current, count: current.count + 1 });
+    
+    // Clean up old entries
+    if (Math.random() < 0.1) {
+      for (const [key, data] of requestCounts.entries()) {
+        if (data.resetTime < now) {
+          requestCounts.delete(key);
+        }
+      }
+    }
+    
+    next();
+  };
+
   // Contact form submission
-  app.post("/api/contact", async (req, res) => {
+  app.post("/api/contact", rateLimit(5, 60000), async (req, res) => {
     try {
       const formData = contactFormSchema.parse(req.body);
       
@@ -287,7 +318,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Google Lighthouse API website analysis
-  app.post('/api/audit', async (req, res) => {
+  app.post('/api/audit', rateLimit(3, 60000), async (req, res) => {
     const { websiteUrl: rawUrl } = auditFormSchema.parse(req.body);
     
     // Normalize URL - add https:// if no protocol specified
@@ -552,7 +583,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Slot reservation endpoint
-  app.post("/api/reserve-slot", async (req, res) => {
+  app.post("/api/reserve-slot", rateLimit(3, 60000), async (req, res) => {
     try {
       const formData = slotReservationFormSchema.parse(req.body);
       
@@ -639,7 +670,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Mood board generation endpoint
-  app.post("/api/mood-board", async (req, res) => {
+  app.post("/api/mood-board", rateLimit(2, 60000), async (req, res) => {
     try {
       const formData = moodBoardFormSchema.parse(req.body);
       

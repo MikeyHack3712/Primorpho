@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from 'crypto';
+import bcrypt from 'bcryptjs';
 
 export interface ClientSession {
   clientId: number;
@@ -7,7 +8,17 @@ export interface ClientSession {
   lastName: string;
 }
 
-export function hashPassword(password: string, salt?: string): { hash: string; salt: string } {
+// Enhanced password hashing with bcrypt (industry standard)
+export function hashPassword(password: string): string {
+  return bcrypt.hashSync(password, 12); // High cost factor for security
+}
+
+export function verifyPassword(password: string, hash: string): boolean {
+  return bcrypt.compareSync(password, hash);
+}
+
+// Legacy SHA-256 support for existing client passwords (will be migrated)
+export function hashPasswordLegacy(password: string, salt?: string): { hash: string; salt: string } {
   const passwordSalt = salt || randomBytes(32).toString('hex');
   const hash = createHash('sha256')
     .update(password + passwordSalt)
@@ -16,8 +27,8 @@ export function hashPassword(password: string, salt?: string): { hash: string; s
   return { hash, salt: passwordSalt };
 }
 
-export function verifyPassword(password: string, hash: string, salt: string): boolean {
-  const { hash: newHash } = hashPassword(password, salt);
+export function verifyPasswordLegacy(password: string, hash: string, salt: string): boolean {
+  const { hash: newHash } = hashPasswordLegacy(password, salt);
   return newHash === hash;
 }
 
