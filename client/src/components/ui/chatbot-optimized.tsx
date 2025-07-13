@@ -16,7 +16,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: "Hi! I'm Primorpho's AI assistant, available 24/7 to help you. 🚀\n\nI can assist with:\n• Pricing & package comparisons\n• Service details & timelines\n• Technical questions\n• Project planning guidance\n\nWhat would you like to know about your website project?",
+      content: "Hey there! I'm Sarah from Primorpho 👋\n\nI help folks figure out the best approach for their website projects. Whether you're starting from scratch or looking to upgrade what you have, I'm here to chat about it!\n\nWhat kind of business are you in? I'd love to hear what you're trying to accomplish with your website.",
       timestamp: new Date()
     }
   ]);
@@ -137,8 +137,8 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
                 <Bot className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
               </div>
               <div>
-                <h3 className="font-semibold text-white text-sm sm:text-base">Primorpho Assistant</h3>
-                <p className="text-xs text-gray-400">AI-powered help • Available 24/7</p>
+                <h3 className="font-semibold text-white text-sm sm:text-base">Sarah from Primorpho</h3>
+                <p className="text-xs text-gray-400">Project Coordinator • Online now</p>
               </div>
             </div>
             <Button
