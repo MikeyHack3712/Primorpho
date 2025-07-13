@@ -247,13 +247,13 @@ export default function Home() {
           <div className="text-center">
             <Button 
               size="lg" 
-              variant="outline"
-              className="border-2 border-purple-400/50 text-purple-400 hover:bg-purple-400/10 hover:border-purple-400/80 px-8 py-4 text-lg font-semibold"
+              className="relative bg-gradient-to-r from-purple-500/20 to-purple-600/20 border-2 border-purple-400/50 text-white hover:border-purple-400/80 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] px-8 py-4 text-lg font-semibold tracking-wide transition-all duration-300 group overflow-hidden"
               asChild
             >
               <Link href="/process">
-                Learn More About Our Process
-                <ArrowRight className="w-5 h-5 ml-2" />
+                <div className="absolute inset-0 bg-gradient-to-r from-purple-400/10 via-purple-300/20 to-purple-500/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                <span className="relative z-10">Learn More About Our Process</span>
+                <ArrowRight className="w-5 h-5 ml-2 relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
               </Link>
             </Button>
           </div>
