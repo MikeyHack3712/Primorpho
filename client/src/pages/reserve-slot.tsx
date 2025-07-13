@@ -14,7 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import { slotReservationFormSchema } from "@shared/schema";
 import { z } from "zod";
 import { Calendar, CheckCircle, Clock, Zap, ArrowRight, AlertTriangle } from "lucide-react";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
 type SlotReservationData = z.infer<typeof slotReservationFormSchema>;
 
@@ -103,7 +103,7 @@ export default function ReserveSlot() {
   if (currentStep === 4) {
     return (
       <div className="pt-16 min-h-screen flex items-center relative">
-        <Neural3D intensity="subtle" />
+        <Neural3DOptimized intensity="subtle" />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <div className="backdrop-blur-sm bg-gray-900/50 border border-gray-700/50 rounded-lg p-12">
             <div className="w-24 h-24 mx-auto mb-8 bg-gradient-to-br from-cyan-400 to-purple-400 rounded-full flex items-center justify-center">
@@ -144,7 +144,7 @@ export default function ReserveSlot() {
 
   return (
     <div className="pt-16 relative">
-      <Neural3D intensity="subtle" />
+      <Neural3DOptimized intensity="subtle" />
       
       {/* Hero Section */}
       <section className="py-20 relative z-10">

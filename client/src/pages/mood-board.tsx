@@ -32,7 +32,7 @@ import {
   Layout,
   Loader2
 } from "lucide-react";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
 type MoodBoardData = z.infer<typeof moodBoardFormSchema>;
 
@@ -163,7 +163,7 @@ export default function MoodBoard() {
 
   return (
     <div className="min-h-screen bg-background neural-bg relative pr-20">
-      <Neural3D intensity="subtle" />
+      <Neural3DOptimized intensity="subtle" />
       
       {/* Header */}
       <section className="pt-20 md:pt-24 pb-6 md:pb-12 px-4">

@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 import { CheckCircle, ArrowRight, DollarSign, Calendar, Shield, Clock } from "lucide-react";
 
 export default function Pricing() {
@@ -53,7 +53,7 @@ export default function Pricing() {
 
   return (
     <div className="min-h-screen bg-background relative md:pr-20">
-      <Neural3D intensity="subtle" />
+      <Neural3DOptimized intensity="subtle" />
       
       {/* Header */}
       <section className="relative pt-20 md:pt-24 pb-12 px-4">

@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
 import { Calendar, User, ArrowRight, Zap, Shield, Cpu } from "lucide-react";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
 
 export default function Blog() {
@@ -72,7 +72,7 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-background relative">
-      <Neural3D intensity="subtle" />
+      <Neural3DOptimized intensity="subtle" />
       
       {/* Hero Section */}
       <section className="pt-32 pb-16 px-4 relative z-10">

@@ -14,7 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import { contactFormSchema } from "@shared/schema";
 import { z } from "zod";
 import { Mail, Phone, Clock, Shield, Zap, ArrowRight } from "lucide-react";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
 
 type ContactFormData = z.infer<typeof contactFormSchema>;
@@ -68,7 +68,7 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen bg-background neural-bg relative md:pr-20">
-      <Neural3D intensity="subtle" />
+      <Neural3DOptimized intensity="subtle" />
       {/* Header Section */}
       <section className="pt-20 md:pt-24 pb-6 md:pb-12 px-4">
         <div className="max-w-6xl mx-auto text-center">

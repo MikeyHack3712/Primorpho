@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Navigation from "@/components/layout/navigation";
 import Footer from "@/components/layout/footer";
-import Chatbot from "@/components/ui/chatbot";
+import ChatbotOptimized from "@/components/ui/chatbot-optimized";
 import { useEffect } from "react";
 
 // Pages
@@ -99,7 +99,7 @@ function App() {
             <Router />
           </main>
           {!isCoverPage && <Footer />}
-          {!isCoverPage && <Chatbot />}
+          {!isCoverPage && <ChatbotOptimized />}
         </div>
         <Toaster />
       </TooltipProvider>

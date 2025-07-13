@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle, Code, Palette, Smartphone, Search, Wrench, ShoppingCart, Zap, Clock, Award } from "lucide-react";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
 export default function Services() {
   const services = [
@@ -159,7 +159,7 @@ export default function Services() {
 
   return (
     <div className="min-h-screen bg-background relative md:pr-20">
-      <Neural3D intensity="subtle" />
+      <Neural3DOptimized intensity="subtle" />
       
       {/* Header */}
       <section className="relative pt-20 md:pt-24 pb-12 px-4">

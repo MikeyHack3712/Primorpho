@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { Lock, Shield, Eye, EyeOff } from "lucide-react";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
 export default function AdminLogin() {
   const [, setLocation] = useLocation();
@@ -63,7 +63,7 @@ export default function AdminLogin() {
 
   return (
     <div className="min-h-screen bg-background neural-bg relative pr-20">
-      <Neural3D intensity="subtle" />
+      <Neural3DOptimized intensity="subtle" />
       
       <div className="flex items-center justify-center min-h-screen px-4">
         <Card className="backdrop-blur-sm bg-gray-900/50 border border-gray-700/30 w-full max-w-md">

@@ -2,12 +2,12 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle, Home } from "lucide-react";
 import { Link } from "wouter";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
 export default function NotFound() {
   return (
     <div className="min-h-screen bg-background relative overflow-hidden flex items-center justify-center">
-      <Neural3D intensity="subtle" />
+      <Neural3DOptimized intensity="subtle" />
       
       <div className="relative z-10 text-center px-4 sm:px-6 max-w-2xl mx-auto">
         <Card className="backdrop-blur-sm bg-black/30 border border-cyan-500/30">

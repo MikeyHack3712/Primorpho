@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Calendar, Clock, Video, Mail, CheckCircle, Zap } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
 export default function BookConsultation() {
   const [selectedTime, setSelectedTime] = useState<string>("");
@@ -101,7 +101,7 @@ export default function BookConsultation() {
 
   return (
     <div className="min-h-screen bg-background neural-bg relative pt-16 pr-20">
-      <Neural3D intensity="subtle" />
+      <Neural3DOptimized intensity="subtle" />
       
       {/* Hero Section */}
       <section className="py-20 relative z-10">

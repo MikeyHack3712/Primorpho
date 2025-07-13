@@ -11,7 +11,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { apiRequest } from "@/lib/queryClient";
 import { auditFormSchema } from "@shared/schema";
 import { z } from "zod";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 import { 
   Zap, 
   Search, 
@@ -114,7 +114,7 @@ export default function Tools() {
   };
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-black to-gray-900 relative overflow-hidden pr-20">
-      <Neural3D intensity="subtle" />
+      <Neural3DOptimized intensity="subtle" />
       
       {/* Header */}
       <section className="relative z-10 pt-20 md:pt-20 pb-6 md:pb-12 px-4">

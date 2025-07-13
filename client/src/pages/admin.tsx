@@ -7,7 +7,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 import AdminAuthWrapper from "@/components/admin/AdminAuthWrapper";
 import { 
   Mail, 
@@ -276,7 +276,7 @@ function AdminDashboardContent() {
 
   return (
     <div className="min-h-screen bg-background neural-bg relative pr-20">
-      <Neural3D intensity="normal" />
+      <Neural3DOptimized intensity="normal" />
       {/* Hero Section */}
       <section className="pt-20 md:pt-24 pb-6 md:pb-12 px-4">
         <div className="max-w-6xl mx-auto text-center">

@@ -2,13 +2,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ArrowRight, Clock, CheckCircle, Zap } from "lucide-react";
-import Neural3D from "@/components/ui/neural-3d";
+import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background neural-bg relative md:pr-20">
-      <Neural3D />
+      <Neural3DOptimized />
       {/* Hero Section */}
       <section className="relative pt-20 md:pt-24 pb-8 md:pb-16 px-6 md:px-4">
         <div className="max-w-7xl mx-auto text-center relative">
