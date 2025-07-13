@@ -19,6 +19,17 @@ export default function Portfolio() {
       features: ["Online Ordering", "Reservation System", "Menu Management", "Payment Integration"]
     },
     {
+      title: "PRIMORPHO",
+      category: "WEB DESIGN AGENCY",
+      description: "Advanced AI-powered client portal and project management platform",
+      metrics: { efficiency: "+300%", clients: "+250%", speed: "0.5s" },
+      tech: ["React", "TypeScript", "PostgreSQL", "OpenAI"],
+      color: "cyan-300",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&crop=center",
+      liveUrl: "#",
+      features: ["AI Assistant", "Client Portal", "Project Management", "Real-time Updates"]
+    },
+    {
       title: "KMBX WEST",
       category: "CONSTRUCTION",
       description: "Modular homes project management platform with client portal",
@@ -41,37 +52,15 @@ export default function Portfolio() {
       features: ["E-commerce Store", "Distributor Portal", "Inventory Management", "Brand Showcase"]
     },
     {
-      title: "WELLNESS CLINIC",
-      category: "HEALTHCARE",
-      description: "Modern medical practice with appointment booking and patient portal",
-      metrics: { bookings: "+189%", efficiency: "+134%", speed: "0.6s" },
-      tech: ["React", "Node.js", "PostgreSQL"],
-      color: "cyan-300",
-      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=400&fit=crop&crop=center",
-      liveUrl: "#",
-      features: ["Appointment Booking", "Patient Portal", "Medical Records", "Telehealth Integration"]
-    },
-    {
-      title: "TECH STARTUP",
-      category: "TECHNOLOGY",
-      description: "SaaS platform with dashboard, analytics, and subscription management",
-      metrics: { users: "+312%", revenue: "+245%", speed: "0.5s" },
-      tech: ["Next.js", "TypeScript", "Stripe"],
+      title: "MIKE ELIE ART",
+      category: "CREATIVE ARTS",
+      description: "Artist portfolio website with commission system and gallery showcase",
+      metrics: { commissions: "+156%", views: "+89%", speed: "0.6s" },
+      tech: ["React", "Stripe", "Firebase"],
       color: "purple-400",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&crop=center",
+      image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600&h=400&fit=crop&crop=center",
       liveUrl: "#",
-      features: ["SaaS Dashboard", "Analytics", "Subscription Management", "API Integration"]
-    },
-    {
-      title: "LAW FIRM",
-      category: "LEGAL",
-      description: "Professional law firm website with case management and client portal",
-      metrics: { leads: "+198%", consultations: "+156%", speed: "0.7s" },
-      tech: ["React", "Firebase", "Stripe"],
-      color: "yellow-300",
-      image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&h=400&fit=crop&crop=center",
-      liveUrl: "#",
-      features: ["Case Management", "Client Portal", "Document Library", "Consultation Booking"]
+      features: ["Portfolio Gallery", "Commission System", "Client Management", "Payment Processing"]
     }
   ];
 

@@ -49,11 +49,22 @@ export default function Testimonials() {
       text: "Professional, responsive, and results-driven. Primorpho understood my artistic vision and created a website that showcases my work beautifully. I've seen a remarkable increase in commission inquiries.",
       project: "Business Engine Package",
       results: "+156% commission inquiries, +89% portfolio views"
+    },
+    {
+      id: 5,
+      name: "Alex Rivera",
+      company: "Primorpho",
+      role: "CEO",
+      image: "/api/placeholder/80/80",
+      rating: 5,
+      text: "As the founder of Primorpho, I'm proud of how our platform has evolved to serve businesses of all sizes. Our focus on custom development and genuine partnerships has created lasting relationships with amazing clients.",
+      project: "Platform Development",
+      results: "Growing client base, 100% client satisfaction, industry recognition"
     }
   ];
 
   const averageRating = 5.0;
-  const totalReviews = 4;
+  const totalReviews = 5;
 
   return (
     <div className="min-h-screen bg-background relative md:pr-20">
