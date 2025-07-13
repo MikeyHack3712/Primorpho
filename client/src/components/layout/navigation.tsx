@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Zap, Home, Package, Briefcase, GitBranch, User, MessageSquare, DollarSign, Shield } from "lucide-react";
+import { Menu, X, Zap, Home, Package, Briefcase, GitBranch, User, MessageSquare, DollarSign, Shield, Star } from "lucide-react";
 
 export default function Navigation() {
   const [location] = useLocation();
@@ -35,9 +35,10 @@ export default function Navigation() {
 
   const navItems = [
     { href: "/home", label: "Home", icon: Home },
-    { href: "/services", label: "Services", icon: Package },
     { href: "/portfolio", label: "Portfolio", icon: Briefcase },
+    { href: "/services", label: "Services", icon: Package },
     { href: "/process", label: "Process", icon: GitBranch },
+    { href: "/testimonials", label: "Testimonials", icon: Star },
     { href: "/pricing", label: "Pricing", icon: DollarSign },
     { href: "/about", label: "About", icon: User },
     { href: "/contact", label: "Contact", icon: MessageSquare },

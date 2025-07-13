@@ -30,8 +30,8 @@ export default function Footer() {
                   PRIMORPHO
                 </div>
                 <p className="text-gray-300 mb-4 text-sm leading-relaxed">
-                  Custom websites built for <span className="text-cyan-400 font-semibold">impact</span>. 
-                  No templates, just results that drive your business forward.
+                  <span className="text-cyan-400 font-semibold">Professional web development</span> that transforms businesses. 
+                  Custom solutions designed for growth and measurable results.
                 </p>
                 
                 {/* Contact Info */}

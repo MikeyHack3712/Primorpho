@@ -1,0 +1,37 @@
+Update my existing website "primorpho.com" with the following enhancements while maintaining the current clean, minimalist design and strong visual identity:
+
+1. **Portfolio Section**:
+   - Ensure the portfolio is clearly accessible from the homepage and top navigation.
+   - Add at least 3 visually rich project previews (image + title + short description).
+   - Each project should be clickable to view more details or link to a live version.
+
+2. **Testimonials Section**:
+   - Add a new section for client testimonials (either a carousel or grid).
+   - Each testimonial should include a name, role (if available), and a short quote.
+   - Place this section either on the homepage or a dedicated “Testimonials” page.
+
+3. **Team & Process Overview**:
+   - Create a section titled “Our Process” or “How We Work.”
+   - Break down the workflow into 4–5 stages (e.g., Discovery → Design → Build → Launch → Support).
+   - Optionally include team member names, roles, or avatars to humanize the brand.
+
+4. **Pricing or Service Tiers (Optional)**:
+   - Add a section showcasing different service packages (Basic, Pro, Premium).
+   - Each package should list features and include a CTA button like “Get a Quote.”
+
+5. **Improve CTA Buttons Across Site**:
+   - Add clear call-to-action buttons:
+     - “See Our Work” → links to Portfolio
+     - “Schedule a Free Consultation” → links to Contact/Booking form
+     - “Get a Free Quote” → opens form or scrolls to pricing
+   - Ensure buttons are visually distinct and mobile responsive.
+
+6. **Navigation Update**:
+   - Make sure the top nav includes: Home, Portfolio, Services, About/Process, Testimonials, Contact
+   - Enable smooth scrolling or linking to internal sections on one-page layout if applicable.
+
+7. **Footer Enhancements**:
+   - Include social media icons (if available), copyright text, and quick links.
+   - Add a short sentence about Primorpho’s mission or identity in the footer.
+
+Keep all existing style choices—just integrate these upgrades naturally within the current structure and visual branding. Ensure everything is fully responsive and optimized for both desktop and mobile.

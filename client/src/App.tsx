@@ -30,6 +30,7 @@ import BookConsultation from "@/pages/book-consultation";
 import CustomQuote from "@/pages/custom-quote";
 import Pricing from "@/pages/pricing";
 import Process from "@/pages/process";
+import Testimonials from "@/pages/testimonials";
 
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsOfService from "@/pages/terms-of-service";
@@ -61,6 +62,7 @@ function Router() {
       <Route path="/about" component={isConservative ? AboutConservative : About} />
       <Route path="/services" component={isConservative ? ServicesConservative : Services} />
       <Route path="/portfolio" component={isConservative ? PortfolioConservative : Portfolio} />
+      <Route path="/testimonials" component={Testimonials} />
       <Route path="/tools" component={isConservative ? ToolsConservative : Tools} />
       <Route path="/contact" component={isConservative ? ContactConservative : Contact} />
       <Route path="/mood-board" component={MoodBoard} />

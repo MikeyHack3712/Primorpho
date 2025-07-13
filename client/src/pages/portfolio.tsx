@@ -10,10 +10,13 @@ export default function Portfolio() {
     {
       title: "TROPI KREYOL FLAVORS",
       category: "RESTAURANT",
-      description: "Caribbean restaurant website with online ordering and catering",
+      description: "Caribbean restaurant website with online ordering and catering system",
       metrics: { orders: "+220%", bookings: "+145%", speed: "0.8s" },
       tech: ["React", "Stripe", "Firebase"],
-      color: "yellow-300"
+      color: "yellow-300",
+      image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=600&h=400&fit=crop&crop=center",
+      liveUrl: "#",
+      features: ["Online Ordering", "Reservation System", "Menu Management", "Payment Integration"]
     },
     {
       title: "KMBX WEST",
@@ -21,7 +24,10 @@ export default function Portfolio() {
       description: "Modular homes project management platform with client portal",
       metrics: { efficiency: "+165%", delivery: "+89%", speed: "0.7s" },
       tech: ["Next.js", "PostgreSQL", "AWS"],
-      color: "purple-300"
+      color: "purple-300",
+      image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop&crop=center",
+      liveUrl: "#",
+      features: ["Project Management", "Client Portal", "Document Sharing", "Progress Tracking"]
     },
     {
       title: "HENRICH LIQUOR",
@@ -29,7 +35,43 @@ export default function Portfolio() {
       description: "Premium Caribbean liquor brand with e-commerce and distributor portal",
       metrics: { sales: "+185%", distributors: "+67%", speed: "0.6s" },
       tech: ["React", "Shopify", "Stripe"],
-      color: "yellow-400"
+      color: "yellow-400",
+      image: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop&crop=center",
+      liveUrl: "#",
+      features: ["E-commerce Store", "Distributor Portal", "Inventory Management", "Brand Showcase"]
+    },
+    {
+      title: "WELLNESS CLINIC",
+      category: "HEALTHCARE",
+      description: "Modern medical practice with appointment booking and patient portal",
+      metrics: { bookings: "+189%", efficiency: "+134%", speed: "0.6s" },
+      tech: ["React", "Node.js", "PostgreSQL"],
+      color: "cyan-300",
+      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=400&fit=crop&crop=center",
+      liveUrl: "#",
+      features: ["Appointment Booking", "Patient Portal", "Medical Records", "Telehealth Integration"]
+    },
+    {
+      title: "TECH STARTUP",
+      category: "TECHNOLOGY",
+      description: "SaaS platform with dashboard, analytics, and subscription management",
+      metrics: { users: "+312%", revenue: "+245%", speed: "0.5s" },
+      tech: ["Next.js", "TypeScript", "Stripe"],
+      color: "purple-400",
+      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&crop=center",
+      liveUrl: "#",
+      features: ["SaaS Dashboard", "Analytics", "Subscription Management", "API Integration"]
+    },
+    {
+      title: "LAW FIRM",
+      category: "LEGAL",
+      description: "Professional law firm website with case management and client portal",
+      metrics: { leads: "+198%", consultations: "+156%", speed: "0.7s" },
+      tech: ["React", "Firebase", "Stripe"],
+      color: "yellow-300",
+      image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?w=600&h=400&fit=crop&crop=center",
+      liveUrl: "#",
+      features: ["Case Management", "Client Portal", "Document Library", "Consultation Booking"]
     }
   ];
 
@@ -61,19 +103,45 @@ export default function Portfolio() {
             {projects.map((project, index) => (
               <Card 
                 key={project.title} 
-                className="backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg hover:bg-gray-900/40 transition-all duration-300 group"
+                className="backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg hover:bg-gray-900/40 transition-all duration-300 group overflow-hidden"
               >
-                <CardContent className="p-4 md:p-5 space-y-3 md:space-y-4">
-                  <div className="space-y-2">
-                    <div className={`text-xs text-${project.color} opacity-80 tracking-wider`}>
+                {/* Project Image */}
+                <div className="relative h-48 overflow-hidden">
+                  <div 
+                    className="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-105"
+                    style={{ backgroundImage: `url(${project.image})` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/30 to-transparent"></div>
+                  </div>
+                  <div className="absolute top-4 left-4">
+                    <span className={`text-xs px-2 py-1 bg-${project.color}/20 border border-${project.color}/40 text-${project.color} rounded-full font-semibold`}>
                       {project.category}
-                    </div>
+                    </span>
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4">
                     <h3 className={`text-xl font-bold text-${project.color} tracking-wide`}>
                       {project.title}
                     </h3>
-                    <p className="text-gray-300 text-sm">
-                      {project.description}
-                    </p>
+                  </div>
+                </div>
+
+                <CardContent className="p-4 md:p-5 space-y-3 md:space-y-4">
+                  {/* Description */}
+                  <p className="text-gray-300 text-sm leading-relaxed">
+                    {project.description}
+                  </p>
+
+                  {/* Key Features */}
+                  <div className="space-y-2">
+                    <div className="text-xs text-gray-400 tracking-wider font-semibold">KEY FEATURES</div>
+                    <div className="grid grid-cols-2 gap-1">
+                      {project.features.slice(0, 4).map((feature, featureIndex) => (
+                        <div key={feature} className="text-xs text-gray-300 flex items-center">
+                          <div className={`w-1.5 h-1.5 rounded-full bg-${project.color} mr-2 opacity-80`}></div>
+                          {feature}
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
                   {/* Metrics */}
@@ -92,7 +160,7 @@ export default function Portfolio() {
 
                   {/* Tech Stack */}
                   <div className="space-y-2">
-                    <div className="text-xs text-gray-400 tracking-wider">TECH STACK</div>
+                    <div className="text-xs text-gray-400 tracking-wider font-semibold">TECH STACK</div>
                     <div className="flex flex-wrap gap-2">
                       {project.tech.map((tech, techIndex) => (
                         <span 
@@ -106,10 +174,11 @@ export default function Portfolio() {
                   </div>
 
                   {/* Action Buttons */}
-                  <div className="flex gap-3">
+                  <div className="flex gap-3 pt-2">
                     <Button 
                       size="sm" 
-                      className={`flex-1 cyber-button bg-${project.color}/20 border-${project.color} text-${project.color} hover:bg-${project.color}/30 font-cyber text-xs`}
+                      className={`flex-1 bg-${project.color}/20 border border-${project.color}/40 text-${project.color} hover:bg-${project.color}/30 hover:border-${project.color}/60 text-xs font-semibold transition-all duration-300`}
+                      onClick={() => window.open(project.liveUrl, '_blank')}
                     >
                       <ExternalLink className="w-3 h-3 mr-1" />
                       VIEW LIVE
@@ -117,7 +186,7 @@ export default function Portfolio() {
                     <Button 
                       size="sm" 
                       variant="outline"
-                      className={`cyber-button border-${project.color}/50 text-${project.color} hover:bg-${project.color}/10 font-cyber text-xs`}
+                      className={`border-${project.color}/50 text-${project.color} hover:bg-${project.color}/10 text-xs`}
                     >
                       <Code className="w-3 h-3" />
                     </Button>

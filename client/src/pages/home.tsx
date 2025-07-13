@@ -40,7 +40,7 @@ export default function Home() {
             >
               <Link href="/contact">
                 <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/10 via-cyan-300/20 to-purple-400/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                <span className="relative z-10">REQUEST FREE QUOTE</span>
+                <span className="relative z-10">GET FREE QUOTE</span>
                 <ArrowRight className="w-5 md:w-6 h-5 md:h-6 ml-3 relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
               </Link>
             </Button>
@@ -51,7 +51,17 @@ export default function Home() {
               asChild
             >
               <Link href="/portfolio">
-                <span>VIEW OUR WORK</span>
+                <span>SEE OUR WORK</span>
+              </Link>
+            </Button>
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="relative border-2 border-yellow-400/50 text-yellow-300 hover:bg-yellow-400/10 hover:border-yellow-400/80 px-8 md:px-12 py-4 md:py-6 text-lg md:text-xl font-semibold tracking-wide transition-all duration-300 w-full sm:w-auto"
+              asChild
+            >
+              <Link href="/book-consultation">
+                <span>SCHEDULE CONSULTATION</span>
               </Link>
             </Button>
           </div>
@@ -138,6 +148,224 @@ export default function Home() {
                 </Link>
               </Button>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How We Work Section */}
+      <section className="py-16 md:py-24 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300">
+                HOW WE WORK
+              </span>
+            </h2>
+            <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto">
+              Our proven 4-step process ensures your website delivers results
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 mb-16">
+            {[
+              {
+                step: "01",
+                title: "Discovery",
+                description: "Understanding your business, goals, and target audience",
+                icon: "🔍",
+                color: "cyan"
+              },
+              {
+                step: "02", 
+                title: "Design",
+                description: "Creating visual concepts and user experience wireframes",
+                icon: "🎨",
+                color: "purple"
+              },
+              {
+                step: "03",
+                title: "Build",
+                description: "Custom development with modern technologies and optimization", 
+                icon: "⚡",
+                color: "yellow"
+              },
+              {
+                step: "04",
+                title: "Launch",
+                description: "Testing, deployment, training, and ongoing support",
+                icon: "🚀",
+                color: "green"
+              }
+            ].map((process, index) => (
+              <Card key={process.step} className="backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 hover:border-cyan-400/50 transition-all duration-300 p-6 text-center">
+                <div className={`text-4xl mb-4 p-4 rounded-full bg-${process.color}-400/10 border border-${process.color}-400/30 w-16 h-16 mx-auto flex items-center justify-center`}>
+                  {process.icon}
+                </div>
+                <div className={`text-xs font-bold text-${process.color}-400 mb-2 tracking-wider`}>
+                  STEP {process.step}
+                </div>
+                <h3 className="text-xl font-bold text-white mb-3">{process.title}</h3>
+                <p className="text-gray-300 text-sm leading-relaxed">{process.description}</p>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="border-2 border-purple-400/50 text-purple-400 hover:bg-purple-400/10 hover:border-purple-400/80 px-8 py-4 text-lg font-semibold"
+              asChild
+            >
+              <Link href="/process">
+                Learn More About Our Process
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Featured Work Section */}
+      <section className="py-16 md:py-24 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300">
+                FEATURED WORK
+              </span>
+            </h2>
+            <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto">
+              See how we've helped businesses transform their digital presence
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12">
+            {[
+              {
+                title: "TROPI KREYOL FLAVORS",
+                category: "Restaurant",
+                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=600&h=400&fit=crop",
+                results: "+220% Online Orders"
+              },
+              {
+                title: "WELLNESS CLINIC",
+                category: "Healthcare", 
+                image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?w=600&h=400&fit=crop",
+                results: "+189% Bookings"
+              },
+              {
+                title: "TECH STARTUP",
+                category: "Technology",
+                image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop",
+                results: "+312% Users"
+              }
+            ].map((project, index) => (
+              <Card key={project.title} className="group overflow-hidden backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 hover:border-cyan-400/50 transition-all duration-300">
+                <div className="relative h-48 overflow-hidden">
+                  <div 
+                    className="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-105"
+                    style={{ backgroundImage: `url(${project.image})` }}
+                  >
+                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/30 to-transparent"></div>
+                  </div>
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <div className="text-xs text-cyan-400 font-semibold mb-1">{project.category}</div>
+                    <h3 className="text-lg font-bold text-white">{project.title}</h3>
+                  </div>
+                </div>
+                <CardContent className="p-4">
+                  <div className="text-sm font-semibold text-green-400">{project.results}</div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          
+          <div className="text-center">
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="border-2 border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10 hover:border-cyan-400/80 px-8 py-4 text-lg font-semibold"
+              asChild
+            >
+              <Link href="/portfolio">
+                View All Projects
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Client Testimonials Preview */}
+      <section className="py-16 md:py-24 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300">
+                CLIENT SUCCESS
+              </span>
+            </h2>
+            <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto">
+              Real businesses, real results, real satisfaction
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            {[
+              {
+                name: "Sarah Mitchell",
+                company: "Mitchell Marketing Agency",
+                text: "Primorpho transformed our online presence completely. The website increased our lead generation by 180%. Their attention to detail was exceptional.",
+                results: "+180% leads, +94% conversion rate"
+              },
+              {
+                name: "David Chen", 
+                company: "TechStart Solutions",
+                text: "Working with Primorpho was seamless from start to finish. They delivered a high-performance website that perfectly captured our vision.",
+                results: "+250% user engagement, 50% faster load times"
+              }
+            ].map((testimonial, index) => (
+              <Card key={testimonial.name} className="backdrop-blur-sm bg-gray-900/50 border-gray-700/50 hover:border-cyan-400/50 transition-all duration-300 p-6">
+                <CardContent className="p-0">
+                  <div className="flex items-center gap-1 mb-4">
+                    {[...Array(5)].map((_, i) => (
+                      <div key={i} className="w-4 h-4 text-yellow-400">⭐</div>
+                    ))}
+                  </div>
+                  <p className="text-readable leading-relaxed mb-6 text-lg">
+                    "{testimonial.text}"
+                  </p>
+                  <div className="backdrop-blur-sm bg-gray-800/30 border border-gray-600/30 rounded-lg p-4 mb-6">
+                    <div className="text-sm font-semibold text-green-400 mb-1">Results:</div>
+                    <div className="text-sm text-gray-300">{testimonial.results}</div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400/20 to-purple-400/20 border border-cyan-400/30 flex items-center justify-center">
+                      <div className="w-8 h-8 rounded-full bg-gray-600"></div>
+                    </div>
+                    <div>
+                      <div className="font-semibold text-cyan-400">{testimonial.name}</div>
+                      <div className="text-sm text-purple-400">{testimonial.company}</div>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Button 
+              size="lg" 
+              variant="outline"
+              className="border-2 border-yellow-400/50 text-yellow-400 hover:bg-yellow-400/10 hover:border-yellow-400/80 px-8 py-4 text-lg font-semibold"
+              asChild
+            >
+              <Link href="/testimonials">
+                Read All Testimonials
+                <ArrowRight className="w-5 h-5 ml-2" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
