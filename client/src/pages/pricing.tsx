@@ -11,10 +11,10 @@ export default function Pricing() {
       id: "full-payment",
       title: "Pay in Full",
       subtitle: "Best Value",
-      price: "$3,200", 
-      totalPrice: 3200,
+      price: "$3,500", 
+      totalPrice: 3500,
       description: "Pay upfront and save. This includes the full design, development, and launch of your website.",
-      badge: "SAVE $800",
+      badge: "SAVE $500",
       badgeColor: "bg-green-400/20 text-green-400 border-green-400/30",
       perks: [
         "Priority scheduling",

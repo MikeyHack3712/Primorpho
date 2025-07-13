@@ -37,8 +37,8 @@ CURRENT PRICING (Always use these exact prices):
 • Custom Enterprise: $9,500+ (Complex business needs, unlimited pages, web applications, e-commerce, advanced integrations, database design, 1-year support)
 
 PAYMENT OPTIONS:
-• Pay in Full: $2,000 (saves $400, best value)
-• Payment Plan: $2,400 (3 monthly payments of $800 OR 4 bi-weekly payments of $600)
+• Pay in Full: $3,500 (saves $500, best value)
+• Payment Plan: $4,000 (3 monthly payments of $1,333 OR 4 bi-weekly payments of $1,000)
 
 KEY SERVICES:
 - Custom website design & development
