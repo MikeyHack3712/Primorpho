@@ -18,6 +18,7 @@ import { z } from "zod";
 import * as cheerio from "cheerio";
 import { getChatbotResponse } from "./openai";
 import { hashPassword, verifyPassword, generateInvoiceNumber, type ClientSession } from "./auth-helpers";
+import { analyzeConversation, generateFormHTML, generateConversationSummary, type ChatMessage } from "./form-generator";
 // Lighthouse imports removed - using Google PageSpeed Insights API instead
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -812,6 +813,96 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // This should rarely happen since getChatbotResponse handles errors internally
       res.status(200).json({ 
         response: "I'm sorry, I'm having trouble responding right now. Please try again or contact our team directly through the contact form."
+      });
+    }
+  });
+
+  // AI Form Generation API endpoint
+  app.post("/api/generate-form", rateLimit(5, 60000), async (req, res) => {
+    try {
+      const { messages, userEmail } = req.body;
+      
+      if (!messages || !Array.isArray(messages)) {
+        return res.status(400).json({ error: "Invalid messages format" });
+      }
+
+      // Analyze conversation and generate requirements form
+      const requirements = analyzeConversation(messages);
+      const conversationSummary = generateConversationSummary(messages);
+      const formHTML = generateFormHTML(requirements, conversationSummary);
+
+      // Save form data to database as a contact submission
+      const formData = await storage.createContactSubmission({
+        name: requirements.contactInfo.name || 'From AI Conversation',
+        email: requirements.contactInfo.email || userEmail || 'not-provided@chatbot.ai',
+        business: requirements.businessInfo.businessName || 'Not specified',
+        phone: requirements.contactInfo.phone || 'Not provided',
+        message: `AI-Generated Requirements Form\n\nBusiness: ${requirements.businessInfo.businessName || 'Not specified'}\nIndustry: ${requirements.businessInfo.industry || 'Not specified'}\nProject Type: ${requirements.projectDetails.projectType || 'Not specified'}\nBudget: ${requirements.projectDetails.budget || 'Not discussed'}\nTimeline: ${requirements.projectDetails.timeline || 'Not specified'}\n\nDesired Features: ${requirements.projectDetails.desiredFeatures?.join(', ') || 'None specified'}\n\nAdditional Notes: ${requirements.additionalNotes || 'Generated from chatbot conversation'}`,
+        websiteUrl: requirements.businessInfo.currentWebsite,
+        requestAudit: false,
+        source: 'ai_chatbot_form_generator'
+      });
+
+      // Email the generated form to Primorpho team
+      const emailSubject = `🤖 AI-Generated Client Requirements Form - ${requirements.businessInfo.businessName || 'Chatbot Lead'}`;
+      
+      const emailSuccess = await sendEmailViaGmail({
+        to: 'info@primorpho.com',
+        subject: emailSubject,
+        html: formHTML
+      });
+
+      // Also send a copy to the client if email was provided
+      let clientEmailSent = false;
+      if (requirements.contactInfo.email) {
+        const clientEmailSubject = `Your Project Requirements Summary - Primorpho`;
+        const clientEmailHTML = `
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
+            <div style="background: linear-gradient(135deg, #0ea5e9, #8b5cf6); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0;">
+              <h1 style="margin: 0; font-size: 28px;">PRIMORPHO</h1>
+              <p style="margin: 10px 0 0 0; opacity: 0.9;">Website Design & Development</p>
+            </div>
+            <div style="background: white; padding: 30px; border-radius: 0 0 8px 8px;">
+              <h2 style="color: #1e40af; margin-top: 0;">Thank you for your interest!</h2>
+              <p>Hi ${requirements.contactInfo.name || 'there'}!</p>
+              <p>Thank you for chatting with Eleven, our AI assistant. Based on our conversation, I've put together a summary of your project requirements and sent it to our team.</p>
+              <p><strong>What happens next:</strong></p>
+              <ul style="line-height: 1.8;">
+                <li>Our team will review your requirements within 24 hours</li>
+                <li>We'll prepare a custom proposal based on your specific needs</li>
+                <li>You'll receive a detailed quote with timeline and pricing</li>
+                <li>We can schedule a call to discuss your project in detail</li>
+              </ul>
+              <p>If you have any questions in the meantime, feel free to reach out to us directly at <a href="mailto:info@primorpho.com" style="color: #0ea5e9;">info@primorpho.com</a></p>
+              <p>Looking forward to working with you!</p>
+              <p style="margin-top: 30px;">
+                <strong>The Primorpho Team</strong><br>
+                <span style="color: #6b7280;">Custom websites that work</span>
+              </p>
+            </div>
+          </div>
+        `;
+        
+        clientEmailSent = await sendEmailViaGmail({
+          to: requirements.contactInfo.email,
+          subject: clientEmailSubject,
+          html: clientEmailHTML
+        });
+      }
+
+      res.json({ 
+        success: true, 
+        requirements,
+        formGenerated: true,
+        emailSent: emailSuccess,
+        clientEmailSent,
+        submissionId: formData.id
+      });
+    } catch (error) {
+      console.error('Form generation error:', error);
+      res.status(500).json({ 
+        success: false, 
+        error: "Failed to generate form from conversation" 
       });
     }
   });

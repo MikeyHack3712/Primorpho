@@ -22,6 +22,9 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
   ]);
   const [inputValue, setInputValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [userEmail, setUserEmail] = useState('');
+  const [showFormGeneration, setShowFormGeneration] = useState(false);
+  const [formGenerating, setFormGenerating] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -98,6 +101,57 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
       sendMessage();
     }
   }, [sendMessage]);
+
+  const generateForm = async () => {
+    if (messages.length < 3) {
+      alert('Please have a longer conversation before generating a form.');
+      return;
+    }
+
+    setFormGenerating(true);
+    
+    try {
+      const response = await fetch('/api/generate-form', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          messages: messages,
+          userEmail: userEmail
+        }),
+      });
+
+      const result = await response.json();
+      
+      if (result.success) {
+        const successMessage: ChatMessage = {
+          role: 'assistant',
+          content: `Perfect! I've generated a detailed requirements form based on our conversation and sent it to our team. ${result.clientEmailSent ? 'I\'ve also sent you a copy via email.' : userEmail ? 'Since I have your email, I\'ve sent you a confirmation as well.' : ''}\n\n**What happens next:**\n• Our team will review your requirements within 24 hours\n• You'll receive a custom proposal with pricing and timeline\n• We can schedule a call to discuss your project in detail\n\nThank you for chatting with me! Is there anything else you'd like to know about your project?`,
+          timestamp: new Date()
+        };
+        
+        setMessages(prev => [...prev, successMessage]);
+        setShowFormGeneration(false);
+      } else {
+        throw new Error(result.error || 'Failed to generate form');
+      }
+    } catch (error) {
+      console.error('Form generation error:', error);
+      const errorMessage: ChatMessage = {
+        role: 'assistant',
+        content: "I'm sorry, there was an issue generating your requirements form. Please try again, or feel free to contact our team directly through the contact form on our website.",
+        timestamp: new Date()
+      };
+      setMessages(prev => [...prev, errorMessage]);
+    } finally {
+      setFormGenerating(false);
+    }
+  };
+
+  // Show form generation option after a meaningful conversation
+  const shouldShowFormGeneration = messages.length >= 5 && !showFormGeneration && 
+    messages.some(msg => msg.role === 'user' && msg.content.length > 20);
 
   return (
     <>
@@ -200,6 +254,52 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
             )}
             <div ref={messagesEndRef} />
           </div>
+
+          {/* Form Generation Feature */}
+          {shouldShowFormGeneration && (
+            <div className="p-3 sm:p-4 border-t border-gray-700/50 bg-gradient-to-r from-cyan-900/20 to-purple-900/20 flex-shrink-0">
+              <div className="space-y-2 sm:space-y-3">
+                <div className="text-center">
+                  <h4 className="text-xs sm:text-sm font-semibold text-cyan-300 mb-1">🚀 Ready for Next Steps?</h4>
+                  <p className="text-xs text-gray-300">I can generate a detailed requirements form based on our conversation and send it to our team.</p>
+                </div>
+                
+                {!showFormGeneration ? (
+                  <Button
+                    onClick={() => setShowFormGeneration(true)}
+                    className="w-full bg-gradient-to-r from-cyan-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white text-xs sm:text-sm h-8 sm:h-9"
+                  >
+                    Generate Requirements Form
+                  </Button>
+                ) : (
+                  <div className="space-y-2">
+                    <Input
+                      value={userEmail}
+                      onChange={(e) => setUserEmail(e.target.value)}
+                      placeholder="Your email (optional but recommended)"
+                      className="bg-gray-800/50 border-gray-600/50 text-white placeholder-gray-400 focus:border-cyan-300/50 text-xs sm:text-sm h-8 sm:h-9"
+                    />
+                    <div className="flex gap-2">
+                      <Button
+                        onClick={generateForm}
+                        disabled={formGenerating}
+                        className="flex-1 bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-500 hover:to-blue-500 text-white text-xs sm:text-sm h-8 sm:h-9"
+                      >
+                        {formGenerating ? 'Generating...' : 'Send to Our Team'}
+                      </Button>
+                      <Button
+                        onClick={() => setShowFormGeneration(false)}
+                        variant="outline"
+                        className="text-gray-300 border-gray-600 hover:bg-gray-700 text-xs sm:text-sm h-8 sm:h-9"
+                      >
+                        Cancel
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* Input */}
           <div className="p-3 sm:p-4 border-t border-gray-700/50 bg-gray-900/50 flex-shrink-0">
