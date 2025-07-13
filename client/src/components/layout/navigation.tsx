@@ -42,8 +42,7 @@ export default function Navigation() {
     { href: "/pricing", label: "Pricing", icon: DollarSign },
     { href: "/about", label: "About", icon: User },
     { href: "/contact", label: "Contact", icon: MessageSquare },
-    { href: "/portal/login", label: "Client Portal", icon: User, special: true },
-    { href: "/admin/dashboard", label: "Admin", icon: Shield, special: true }
+    { href: "/portal/login", label: "Client Portal", icon: User, special: true }
   ];
 
   const isActive = (href: string) => {
