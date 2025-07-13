@@ -16,7 +16,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: "Hey there! I'm Eleven 👋\n\nI help folks figure out the best approach for their website projects. Whether you're starting fresh or looking to upgrade what you have, I'm here to chat about it!\n\nWhat kind of business are you in? I'd love to hear what you're hoping to accomplish with your website.",
+      content: "Hey there! I'm Sarah 👋\n\nI help folks figure out the best approach for their website projects. Whether you're starting fresh or looking to upgrade what you have, I'm here to chat about it!\n\nWhat kind of business are you in? I'd love to hear what you're hoping to accomplish with your website.",
       timestamp: new Date()
     }
   ]);

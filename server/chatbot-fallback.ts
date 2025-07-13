@@ -175,7 +175,7 @@ Ready to start selling online? Let's build your digital storefront!`;
   }
   
   // Default helpful response
-  return `Hi! I'm Eleven, your AI assistant at Primorpho. I help businesses figure out the best approach for their website projects.
+  return `Hi! I'm Sarah, your AI assistant at Primorpho. I help businesses figure out the best approach for their website projects.
 
 **I can help you with:**
 • Understanding our different packages and what's included

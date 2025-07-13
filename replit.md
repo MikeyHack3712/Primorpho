@@ -140,13 +140,13 @@ Changelog:
   * Added natural objection handling that addresses concerns through education rather than pressure
   * Chatbot now focuses on understanding business goals first, then naturally suggesting appropriate solutions
   * Perfect balance: genuinely helpful assistant personality with expert conversion psychology underneath
-- July 13, 2025. RENAMED AI ASSISTANT TO "ELEVEN" - Updated chatbot identity across entire platform
-  * Changed AI assistant name from "Sarah" to "Eleven" in all chatbot components
-  * Updated frontend chatbot greetings and introductions to use "Eleven" identity
-  * Modified server-side OpenAI system prompt to reflect "Eleven" as AI assistant name
-  * Updated fallback response system to introduce assistant as "Eleven"
-  * Consistent "Eleven" branding across chatbot-optimized.tsx, chatbot.tsx, and live-chat-widget.tsx
-  * All chatbot interactions now properly identify the AI assistant as "Eleven"
+- July 13, 2025. REVERTED AI ASSISTANT NAME TO "SARAH" - Updated chatbot identity back to original name across entire platform
+  * Changed AI assistant name from "Eleven" back to "Sarah" in all chatbot components
+  * Updated frontend chatbot greetings and introductions to use "Sarah" identity
+  * Modified server-side OpenAI system prompt to reflect "Sarah" as AI assistant name
+  * Updated fallback response system to introduce assistant as "Sarah"
+  * Consistent "Sarah" branding across chatbot-optimized.tsx, chatbot.tsx, and live-chat-widget.tsx
+  * All chatbot interactions now properly identify the AI assistant as "Sarah"
 - July 13, 2025. FIXED DEPLOYMENT ADMIN AUTHENTICATION ISSUES - Platform now ready for production deployment with secure admin access
   * Fixed missing ADMIN_PASSWORD_HASH environment variable causing deployment failures
   * Added comprehensive environment validation with clear error messages and setup instructions
