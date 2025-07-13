@@ -125,19 +125,25 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
         </Button>
       </div>
 
-      {/* Chat Window - Simplified */}
-      <div className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 transition-all duration-200 ${
+      {/* Chat Window - Mobile Optimized */}
+      <div className={`fixed inset-x-0 bottom-0 sm:bottom-6 sm:right-6 sm:inset-x-auto z-50 transition-all duration-200 ${
         isOpen ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
       }`}>
-        <Card className="w-[calc(100vw-3rem)] max-w-[280px] sm:max-w-sm md:w-80 h-[60vh] max-h-80 bg-gray-900/95 border-gray-700/50 backdrop-blur-sm shadow-2xl">
+        {/* Mobile: Full width bottom panel, Desktop: Fixed width card */}
+        <Card className="
+          w-full h-[85vh] sm:w-80 sm:h-96 md:w-96 md:h-[28rem]
+          bg-gray-900/95 border-gray-700/50 backdrop-blur-sm shadow-2xl
+          sm:rounded-lg rounded-t-lg sm:rounded-t-lg
+          border-t border-l border-r sm:border
+        ">
           {/* Header */}
-          <div className="flex items-center justify-between p-3 sm:p-4 border-b border-gray-700/50">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 flex items-center justify-center">
-                <Bot className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
+          <div className="flex items-center justify-between p-4 border-b border-gray-700/50 bg-gradient-to-r from-cyan-500/10 to-purple-500/10">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 flex items-center justify-center">
+                <Bot className="w-4 h-4 text-white" />
               </div>
               <div>
-                <h3 className="font-semibold text-white text-sm sm:text-base">Primorpho Assistant</h3>
+                <h3 className="font-semibold text-white">Primorpho Assistant</h3>
                 <p className="text-xs text-gray-400">AI-powered help • Available 24/7</p>
               </div>
             </div>
@@ -145,29 +151,29 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
               variant="ghost"
               size="sm"
               onClick={() => setIsOpen(false)}
-              className="text-gray-400 hover:text-white hover:bg-gray-700/50 h-7 w-7 sm:h-8 sm:w-8 p-0"
+              className="text-gray-400 hover:text-white hover:bg-gray-700/50 h-8 w-8 p-0"
             >
-              <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <X className="w-4 h-4" />
             </Button>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-2 sm:p-4 space-y-2 sm:space-y-3 min-h-0">
+          <div className="flex-1 overflow-y-auto p-4 space-y-3 min-h-0">
             {messages.map((message, index) => (
               <div
                 key={index}
-                className={`flex gap-2 ${
+                className={`flex gap-3 ${
                   message.role === 'user' ? 'justify-end' : 'justify-start'
                 }`}
               >
                 {message.role === 'assistant' && (
-                  <div className="w-6 h-6 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 flex items-center justify-center flex-shrink-0 mt-1">
-                    <Bot className="w-3 h-3 text-white" />
+                  <div className="w-7 h-7 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 flex items-center justify-center flex-shrink-0 mt-1">
+                    <Bot className="w-3.5 h-3.5 text-white" />
                   </div>
                 )}
                 
                 <div
-                  className={`max-w-[80%] p-2.5 sm:p-3 rounded-lg text-xs sm:text-sm ${
+                  className={`max-w-[75%] p-3 rounded-lg text-sm leading-relaxed ${
                     message.role === 'user'
                       ? 'bg-gradient-to-r from-cyan-500 to-purple-500 text-white'
                       : 'bg-gray-800/80 text-gray-100 border border-gray-700/50'
@@ -177,17 +183,17 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
                 </div>
 
                 {message.role === 'user' && (
-                  <div className="w-6 h-6 rounded-full bg-gray-600 flex items-center justify-center flex-shrink-0 mt-1">
-                    <User className="w-3 h-3 text-white" />
+                  <div className="w-7 h-7 rounded-full bg-gray-600 flex items-center justify-center flex-shrink-0 mt-1">
+                    <User className="w-3.5 h-3.5 text-white" />
                   </div>
                 )}
               </div>
             ))}
             
             {isLoading && (
-              <div className="flex gap-2 justify-start">
-                <div className="w-6 h-6 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 flex items-center justify-center flex-shrink-0 mt-1">
-                  <Bot className="w-3 h-3 text-white" />
+              <div className="flex gap-3 justify-start">
+                <div className="w-7 h-7 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 flex items-center justify-center flex-shrink-0 mt-1">
+                  <Bot className="w-3.5 h-3.5 text-white" />
                 </div>
                 <div className="bg-gray-800/80 text-gray-100 border border-gray-700/50 p-3 rounded-lg">
                   <div className="flex gap-1">
@@ -201,24 +207,24 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input */}
-          <div className="p-2 sm:p-4 border-t border-gray-700/50">
-            <div className="flex gap-1.5 sm:gap-2">
+          {/* Input - Enhanced for mobile */}
+          <div className="p-4 border-t border-gray-700/50 bg-gray-900/50">
+            <div className="flex gap-3">
               <Input
                 ref={inputRef}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyPress={handleKeyPress}
                 placeholder="Ask me anything..."
-                className="flex-1 bg-gray-800/50 border-gray-600/50 text-white placeholder-gray-400 focus:border-cyan-300/50 text-sm h-9 sm:h-10"
+                className="flex-1 bg-gray-800/50 border-gray-600/50 text-white placeholder-gray-400 focus:border-cyan-300/50 h-11 text-base"
                 disabled={isLoading}
               />
               <Button
                 onClick={sendMessage}
                 disabled={!inputValue.trim() || isLoading}
-                className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 text-white h-9 w-9 sm:h-10 sm:w-10 p-0"
+                className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 text-white h-11 w-11 p-0"
               >
-                <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <Send className="w-4 h-4" />
               </Button>
             </div>
           </div>
