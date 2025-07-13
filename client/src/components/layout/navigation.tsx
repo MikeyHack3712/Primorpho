@@ -82,12 +82,12 @@ export default function Navigation() {
           {navItems.map((item, index) => (
             <Link key={item.href} href={item.href}>
               <div
-                className={`nav-item relative overflow-hidden rounded-lg backdrop-blur-sm transition-all duration-500 hover:scale-105 ${
+                className={`nav-item relative overflow-hidden rounded-lg transition-all duration-500 hover:scale-105 hover:backdrop-blur-md ${
                   isActive(item.href) 
                     ? "bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 shadow-lg shadow-cyan-400/25 backdrop-blur-md" 
                     : item.special
-                    ? "bg-gradient-to-r from-purple-500/10 to-cyan-500/10 border border-purple-400/30 hover:border-purple-400/50 hover:bg-purple-500/20 backdrop-blur-md"
-                    : "bg-gray-900/40 border border-gray-700/50 hover:border-gray-600/70 hover:bg-gray-800/60 backdrop-blur-md"
+                    ? "bg-gradient-to-r from-purple-500/10 to-cyan-500/10 border border-purple-400/30 hover:border-purple-400/50 hover:bg-purple-500/20 hover:backdrop-blur-lg"
+                    : "bg-gray-900/40 border border-gray-700/50 hover:border-gray-600/70 hover:bg-gray-800/60 hover:backdrop-blur-lg"
                 }`}
                 style={{ animationDelay: `${index * 100}ms` }}
               >
@@ -157,7 +157,7 @@ export default function Navigation() {
             variant="ghost"
             size="sm"
             onClick={() => setIsOpen(!isOpen)}
-            className="text-gray-400 hover:text-gray-200 p-2 backdrop-blur-md bg-gray-900/50 border border-gray-700/50 hover:border-gray-600/70 hover:bg-gray-800/70"
+            className="text-gray-400 hover:text-gray-200 p-2 bg-gray-900/50 border border-gray-700/50 hover:border-gray-600/70 hover:bg-gray-800/70 hover:backdrop-blur-lg"
           >
             {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </Button>
@@ -178,12 +178,12 @@ export default function Navigation() {
                 {navItems.map((item, index) => (
                   <Link key={item.href} href={item.href}>
                     <div
-                      className={`group relative overflow-hidden rounded-lg backdrop-blur-md transition-all duration-500 ${
+                      className={`group relative overflow-hidden rounded-lg transition-all duration-500 hover:backdrop-blur-lg ${
                         isActive(item.href) 
                           ? "bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 shadow-lg shadow-cyan-400/25 backdrop-blur-md" 
                           : item.special
-                          ? "bg-gradient-to-r from-purple-500/10 to-cyan-500/10 border border-purple-400/30 hover:border-purple-400/50 hover:bg-purple-500/20 backdrop-blur-md"
-                          : "bg-gray-900/50 border border-gray-700/50 hover:border-gray-600/70 hover:bg-gray-800/70 backdrop-blur-md"
+                          ? "bg-gradient-to-r from-purple-500/10 to-cyan-500/10 border border-purple-400/30 hover:border-purple-400/50 hover:bg-purple-500/20 hover:backdrop-blur-lg"
+                          : "bg-gray-900/50 border border-gray-700/50 hover:border-gray-600/70 hover:bg-gray-800/70 hover:backdrop-blur-lg"
                       }`}
                       style={{ animationDelay: `${index * 100}ms` }}
                       onClick={() => setIsOpen(false)}
