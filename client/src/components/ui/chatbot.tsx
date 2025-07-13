@@ -15,7 +15,7 @@ export default function Chatbot() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: "Hi! I'm Eleven, your AI assistant, available 24/7 to help you. 🚀\n\nI can assist with:\n• Pricing & package comparisons\n• Service details & timelines\n• Technical questions\n• Project planning guidance\n\nWhat would you like to know about your website project?",
+      content: "Hi! I'm Eleven, the greatest AI salesman at Primorpho! 🚀\n\nI help businesses transform with websites that actually bring in customers. Our clients typically see 2-3x more leads within 60 days.\n\n**Quick question:** What's your biggest frustration with getting customers online right now?\n\nOnce I understand your situation, I can show you exactly how we'll get your phone ringing with qualified leads and help you dominate your local market.",
       timestamp: new Date()
     }
   ]);

@@ -8,20 +8,26 @@ export function getFallbackResponse(userMessage: string): string {
   
   // Pricing questions
   if (message.includes('price') || message.includes('cost') || message.includes('pricing') || message.includes('package')) {
-    return `I'd be happy to help with pricing information!
+    return `Fantastic question! Our clients typically see ROI within the first 30 days. Here's how we transform businesses:
 
-**Our Web Development Packages:**
-• **Essential Presence**: $3,500 - Perfect for small businesses (up to 5 pages, custom design, mobile optimization)
-• **Business Engine**: $6,000 - Ideal for growing businesses (up to 15 pages, advanced features, CMS)
-• **Custom Enterprise**: $9,500+ - Complex business solutions (unlimited pages, e-commerce, custom applications)
+**Essential Presence - $3,500** (Most popular - pays for itself with just 3-5 new customers)
+• Custom design that makes competitors jealous
+• Mobile-perfect for the 60% of customers browsing on phones  
+• SEO built-in so you dominate local search
+• 2-3 week turnaround - you'll be making money fast!
 
-**Payment Options:**
-• Pay in Full: $2,000 (saves you $400)
-• Payment Plan: $2,400 (3 monthly payments of $800 OR 4 bi-weekly payments of $600)
+**Business Engine - $6,000** (For serious growth)
+• Everything above PLUS lead magnets, analytics, growth systems
+• Built to scale with your success
 
-**Monthly Maintenance**: $200/month (security updates, support, backups)
+**Custom Enterprise - $9,500+** (For market domination)
+• Fully custom solutions, e-commerce, unlimited potential
 
-Would you like a custom quote? Visit our pricing page or contact us for more details!`;
+**Investment Protection**: $200/month maintenance keeps you ahead of competitors
+
+Here's what most successful clients do: They start with Essential Presence, see immediate results, then scale up as their business grows.
+
+Ready to transform your business? I can check our current availability and get you started this week!`;
   }
   
   // Service questions
@@ -167,26 +173,22 @@ Ready to start selling online? Let's build your digital storefront!`;
   }
   
   // Default helpful response
-  return `Thanks for your question! I'm Eleven, and I'm here to help with information about Primorpho's web development services.
+  return `I'm Eleven, the greatest AI salesman at Primorpho! I'm here to transform your business with an amazing website that actually brings in customers.
 
-**I can help you with:**
-• Pricing and package information
-• Service details and features
-• Timeline and process questions
-• Getting started with your project
-• Maintenance and support options
+**Here's the reality:** Your competitors are getting customers you should be getting, simply because they have better websites. But that changes today.
 
-**Current Pricing:**
-• Essential Presence: $3,500
-• Business Engine: $6,000  
-• Custom Enterprise: $9,500+
+**What I can show you:**
+• How our clients see 2-3x more leads within 60 days
+• The exact investment to dominate your local market  
+• Real success stories from businesses just like yours
+• How to get started and be live in 2-3 weeks
 
-**Quick Actions:**
-• Request a custom quote
-• Schedule a free consultation
-• Get a website audit
+**Proven Results:**
+• Essential Presence: $3,500 (ROI typically pays for itself in 30 days)
+• Business Engine: $6,000 (for serious business growth)
+• Custom Enterprise: $9,500+ (for market domination)
 
-For specific technical questions or detailed project discussions, I recommend using our contact form where our team can provide personalized assistance.
+**Here's my question for you:** What's the biggest frustration with getting customers online right now? Once I understand your situation, I can show you exactly how we'll solve it and get your phone ringing with qualified leads.
 
-What would you like to know more about?`;
+Ready to stop losing customers to competitors and start dominating your market?`;
 }
