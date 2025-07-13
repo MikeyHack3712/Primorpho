@@ -172,33 +172,67 @@ export default function Home() {
                 step: "01",
                 title: "Discovery",
                 description: "Understanding your business, goals, and target audience",
-                icon: "🔍",
+                icon: (
+                  <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none">
+                    <rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M8 10h8M8 14h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <circle cx="12" cy="12" r="6" stroke="currentColor" strokeWidth="1.5" opacity="0.3"/>
+                    <circle cx="12" cy="12" r="2" fill="currentColor"/>
+                  </svg>
+                ),
                 color: "cyan"
               },
               {
                 step: "02", 
                 title: "Design",
                 description: "Creating visual concepts and user experience wireframes",
-                icon: "🎨",
+                icon: (
+                  <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none">
+                    <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>
+                    <rect x="8" y="21" width="8" height="1" rx="0.5" fill="currentColor"/>
+                    <path d="M12 17v4" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M6 8h12M6 12h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                    <circle cx="18" cy="6" r="2" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                    <path d="M16.5 4.5L19.5 7.5" stroke="currentColor" strokeWidth="1.5"/>
+                  </svg>
+                ),
                 color: "purple"
               },
               {
                 step: "03",
                 title: "Build",
                 description: "Custom development with modern technologies and optimization", 
-                icon: "⚡",
+                icon: (
+                  <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none">
+                    <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>
+                    <rect x="8" y="21" width="8" height="1" rx="0.5" fill="currentColor"/>
+                    <path d="M12 17v4" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M8 9l2 2-2 2M14 13h3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="19" cy="6" r="1.5" fill="currentColor"/>
+                    <path d="M17 8l4-4M17 4l4 4" stroke="currentColor" strokeWidth="1.5" opacity="0.6"/>
+                  </svg>
+                ),
                 color: "yellow"
               },
               {
                 step: "04",
                 title: "Launch",
                 description: "Testing, deployment, training, and ongoing support",
-                icon: "🚀",
+                icon: (
+                  <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none">
+                    <rect x="3" y="3" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>
+                    <rect x="8" y="21" width="8" height="1" rx="0.5" fill="currentColor"/>
+                    <path d="M12 17v4" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M9 12l2-2 4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="19" cy="5" r="2" stroke="currentColor" strokeWidth="1.5" fill="none"/>
+                    <path d="M17.5 3.5L20.5 6.5" stroke="currentColor" strokeWidth="1.5"/>
+                  </svg>
+                ),
                 color: "green"
               }
             ].map((process, index) => (
               <Card key={process.step} className="backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 hover:border-cyan-400/50 transition-all duration-300 p-6 text-center">
-                <div className={`text-4xl mb-4 p-4 rounded-full bg-${process.color}-400/10 border border-${process.color}-400/30 w-16 h-16 mx-auto flex items-center justify-center`}>
+                <div className={`mb-4 p-4 rounded-full bg-${process.color}-400/10 border border-${process.color}-400/30 w-16 h-16 mx-auto flex items-center justify-center text-${process.color}-400`}>
                   {process.icon}
                 </div>
                 <div className={`text-xs font-bold text-${process.color}-400 mb-2 tracking-wider`}>
