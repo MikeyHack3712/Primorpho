@@ -102,7 +102,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
   return (
     <>
       {/* Simplified Chat Button */}
-      <div className={`fixed bottom-6 right-6 z-50 transition-all duration-200 ${
+      <div className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 transition-all duration-200 ${
         isOpen ? 'scale-0' : 'scale-100'
       }`}>
         {/* Enhanced online indicator */}
@@ -112,7 +112,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
         {/* Simplified main chat button */}
         <Button
           onClick={() => setIsOpen(true)}
-          className="w-14 h-14 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 shadow-lg hover:shadow-xl hover:shadow-cyan-500/25 transition-all duration-200 group relative transform hover:scale-105 active:scale-95"
+          className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 shadow-lg hover:shadow-xl hover:shadow-cyan-500/25 transition-all duration-200 group relative transform hover:scale-105 active:scale-95"
           aria-label="Open AI Assistant Chat - Available 24/7"
         >
           {/* Simplified neural grid background */}
@@ -121,23 +121,23 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
           </div>
           
           {/* Main icon - simplified */}
-          <Brain className="w-5 h-5 text-white relative z-10" />
+          <Brain className="w-4 h-4 sm:w-5 sm:h-5 text-white relative z-10" />
         </Button>
       </div>
 
       {/* Chat Window - Simplified */}
-      <div className={`fixed bottom-6 right-6 z-50 transition-all duration-200 ${
+      <div className={`fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-50 transition-all duration-200 ${
         isOpen ? 'scale-100 opacity-100' : 'scale-0 opacity-0'
       }`}>
-        <Card className="w-80 h-96 bg-gray-900/95 border-gray-700/50 backdrop-blur-sm shadow-2xl">
+        <Card className="w-[calc(100vw-2rem)] max-w-xs sm:max-w-sm md:w-80 h-[70vh] max-h-96 bg-gray-900/95 border-gray-700/50 backdrop-blur-sm shadow-2xl">
           {/* Header */}
-          <div className="flex items-center justify-between p-4 border-b border-gray-700/50">
+          <div className="flex items-center justify-between p-3 sm:p-4 border-b border-gray-700/50">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 flex items-center justify-center">
-                <Bot className="w-4 h-4 text-white" />
+              <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 flex items-center justify-center">
+                <Bot className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
               </div>
               <div>
-                <h3 className="font-semibold text-white">Primorpho Assistant</h3>
+                <h3 className="font-semibold text-white text-sm sm:text-base">Primorpho Assistant</h3>
                 <p className="text-xs text-gray-400">AI-powered help • Available 24/7</p>
               </div>
             </div>
@@ -145,14 +145,14 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
               variant="ghost"
               size="sm"
               onClick={() => setIsOpen(false)}
-              className="text-gray-400 hover:text-white hover:bg-gray-700/50"
+              className="text-gray-400 hover:text-white hover:bg-gray-700/50 h-7 w-7 sm:h-8 sm:w-8 p-0"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </Button>
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 h-64">
+          <div className="flex-1 overflow-y-auto p-3 sm:p-4 space-y-3 min-h-0">
             {messages.map((message, index) => (
               <div
                 key={index}
@@ -202,7 +202,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
           </div>
 
           {/* Input */}
-          <div className="p-4 border-t border-gray-700/50">
+          <div className="p-3 sm:p-4 border-t border-gray-700/50">
             <div className="flex gap-2">
               <Input
                 ref={inputRef}
