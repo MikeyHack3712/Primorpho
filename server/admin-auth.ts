@@ -3,10 +3,17 @@ import bcrypt from "bcryptjs";
 
 // Admin credentials - MUST be set in production via environment variables
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME || "primorpho_admin";
-const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || "$2b$12$mD6i0L3a08euobN/pl0hE.iPJ0VPiH4OE1NTITvLF7ozwNIPYKtv2"; // bcrypt hash of "PrimorphoSecure2025!@#"
+const ADMIN_PASSWORD_HASH = process.env.ADMIN_PASSWORD_HASH || "$2b$12$Z8cxRsmpYX407nddWpppPOvNyQsVMkkxl2rBjUDvytU.VIWx07ZsS"; // bcrypt hash of "PrimorphoSecure2025!@#$"
 
 // Validate that production credentials are set
 if (process.env.NODE_ENV === 'production' && !process.env.ADMIN_PASSWORD_HASH) {
+  console.error('⚠️  ADMIN_PASSWORD_HASH environment variable not set in production');
+  console.error('📋 Required environment variables for deployment:');
+  console.error('   ADMIN_USERNAME=primorpho_admin');
+  console.error('   ADMIN_PASSWORD_HASH=$2b$12$Z8cxRsmpYX407nddWpppPOvNyQsVMkkxl2rBjUDvytU.VIWx07ZsS');
+  console.error('🔐 Default password: PrimorphoSecure2025!@#$');
+  console.error('💡 Generate new hash: node generate-admin-hash.js');
+  console.error('');
   console.error('CRITICAL: ADMIN_PASSWORD_HASH must be set in production environment');
   process.exit(1);
 }
