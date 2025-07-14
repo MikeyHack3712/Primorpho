@@ -15,7 +15,7 @@ export default function Portfolio() {
       tech: ["React", "Stripe", "Firebase"],
       color: "yellow-300",
       image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=600&h=400&fit=crop&crop=center",
-      liveUrl: "#",
+      liveUrl: "https://tropikreyolflavors.com",
       features: ["Online Ordering", "Reservation System", "Menu Management", "Payment Integration"]
     },
     {
