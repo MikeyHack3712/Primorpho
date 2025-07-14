@@ -26,7 +26,7 @@ export default function Portfolio() {
       tech: ["React", "TypeScript", "PostgreSQL", "OpenAI"],
       color: "cyan-300",
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&crop=center",
-      liveUrl: "#",
+      liveUrl: "https://primorpho.com",
       features: ["AI Assistant", "Client Portal", "Project Management", "Real-time Updates"]
     },
     {
@@ -37,7 +37,7 @@ export default function Portfolio() {
       tech: ["Next.js", "PostgreSQL", "AWS"],
       color: "purple-300",
       image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop&crop=center",
-      liveUrl: "#",
+      liveUrl: "https://clientdemoapp.com",
       features: ["Project Management", "Client Portal", "Document Sharing", "Progress Tracking"]
     },
     {
@@ -48,7 +48,7 @@ export default function Portfolio() {
       tech: ["React", "Shopify", "Stripe"],
       color: "yellow-400",
       image: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop&crop=center",
-      liveUrl: "#",
+      liveUrl: "https://henrichliquor.com",
       features: ["E-commerce Store", "Distributor Portal", "Inventory Management", "Brand Showcase"]
     },
     {
