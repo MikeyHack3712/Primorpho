@@ -19,6 +19,7 @@ import * as cheerio from "cheerio";
 import { getChatbotResponse } from "./openai";
 import { hashPassword, verifyPassword, generateInvoiceNumber, type ClientSession } from "./auth-helpers";
 import { analyzeConversation, generateFormHTML, generateConversationSummary, type ChatMessage } from "./form-generator";
+import { calendarService } from "./calendar";
 // Lighthouse imports removed - using Google PageSpeed Insights API instead
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -714,6 +715,16 @@ export async function registerRoutes(app: Express): Promise<Server> {
         source: 'consultation_booking'
       });
 
+      // Create calendar event
+      const calendarResult = await calendarService.createConsultationEvent({
+        summary: `${consultationType} Consultation`,
+        description: `Primorpho consultation booking\nType: ${consultationType}\nBooking ID: ${booking.id}`,
+        startDateTime: new Date().toISOString(),
+        endDateTime: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+        consultationType,
+        timeSlot: selectedTime
+      });
+
       // Send email notification
       const emailSuccess = await sendEmailViaGmail({
         to: 'info@primorpho.com',
@@ -730,12 +741,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
               <p><strong>Selected Time:</strong> ${selectedTime}</p>
               <p><strong>Booking ID:</strong> ${booking.id}</p>
               <p><strong>Booked At:</strong> ${new Date().toLocaleString()}</p>
+              ${calendarResult.success ? `<p><strong>Calendar Event:</strong> ✅ Added to info@primorpho.com calendar</p>` : `<p><strong>Calendar Event:</strong> ⚠️ ${calendarResult.error}</p>`}
               
               <div style="background: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;">
                 <h3 style="color: #374151; margin-top: 0;">Next Steps</h3>
                 <ul style="color: #6b7280; line-height: 1.6;">
                   <li>Send confirmation email to client</li>
-                  <li>Add to calendar system</li>
+                  <li>${calendarResult.success ? '✅ Calendar event created' : '📅 Add to calendar manually'}</li>
                   <li>Prepare consultation materials</li>
                   <li>Send meeting link 24 hours before</li>
                 </ul>
@@ -749,7 +761,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         success: true, 
         message: "Consultation booked successfully!",
         bookingId: booking.id,
-        emailSent: emailSuccess
+        emailSent: emailSuccess,
+        calendarAdded: calendarResult.success,
+        calendarEventId: calendarResult.eventId,
+        calendarError: calendarResult.error
       });
     } catch (error: any) {
       console.error("Consultation booking error:", error);
