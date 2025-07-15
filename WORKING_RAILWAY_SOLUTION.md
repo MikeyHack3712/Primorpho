@@ -25,12 +25,14 @@ In Railway dashboard:
 - No build command needed
 - Start command: (automatic from Dockerfile)
 
-### 3. Environment Variables
+### 3. Environment Variables (Set in Railway/Vercel Dashboard)
+**SECURITY CRITICAL:** Only set these in platform environment variables, never in code.
+
 ```
-DATABASE_URL=(Railway provides automatically with PostgreSQL service)
-GMAIL_USER=mikeelie.me@gmail.com
-GMAIL_APP_PASSWORD=jauo cpvt agsy yude
-GOOGLE_PAGESPEED_API_KEY=AIzaSyBcZ8XkUcMGn0muainB-USELq9HMNl-Akk
+DATABASE_URL=(Railway/Vercel provides automatically with PostgreSQL service)
+GMAIL_USER=your-gmail-address
+GMAIL_APP_PASSWORD=your-16-char-app-password
+GOOGLE_PAGESPEED_API_KEY=your-google-api-key
 NODE_ENV=production
 ```
 

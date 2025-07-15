@@ -17,13 +17,16 @@ Set the start command to:
 node dist/index.js
 ```
 
-### 3. Environment Variables (from railway-secrets.txt)
+### 3. Environment Variables (Set in Railway Dashboard)
+**SECURITY NOTE:** Add these variables in Railway's environment section - NEVER commit credentials to code.
+
+Required variables:
 ```
-GMAIL_USER=mikeelie.me@gmail.com
-GMAIL_APP_PASSWORD=jauo cpvt agsy yude
-SENDGRID_API_KEY=MQ695D66N2CAJBAAJ3G2HU11
-GOOGLE_PAGESPEED_API_KEY=AIzaSyBcZ8XkUcMGn0muainB-USELq9HMNl-Akk
-SESSION_SECRET=primorpho-neural-web-solutions-2025-secure-session
+GMAIL_USER=your-gmail-address
+GMAIL_APP_PASSWORD=your-16-char-app-password
+SENDGRID_API_KEY=your-sendgrid-api-key
+GOOGLE_PAGESPEED_API_KEY=your-google-api-key
+SESSION_SECRET=secure-random-string-min-32-chars
 NODE_ENV=production
 PORT=5000
 ```
