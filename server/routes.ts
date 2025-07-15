@@ -670,6 +670,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Slot availability endpoint
+  app.get("/api/slot-availability", async (req, res) => {
+    try {
+      const reservations = await storage.getSlotReservations();
+      
+      // Return only the preferred slot data needed for availability checking
+      const slotData = reservations
+        .filter(reservation => reservation.status !== 'cancelled')
+        .map(reservation => ({
+          preferredSlot: reservation.preferredSlot,
+          status: reservation.status
+        }));
+      
+      res.json(slotData);
+    } catch (error: any) {
+      console.error("Slot availability error:", error);
+      res.status(500).json({ success: false, error: "Failed to fetch slot availability" });
+    }
+  });
+
   // Mood board generation endpoint
   app.post("/api/mood-board", rateLimit(2, 60000), async (req, res) => {
     try {

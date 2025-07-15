@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,12 +8,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Badge } from "@/components/ui/badge";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { slotReservationFormSchema } from "@shared/schema";
 import { z } from "zod";
-import { Calendar, CheckCircle, Clock, Zap, ArrowRight, AlertTriangle } from "lucide-react";
+import { Calendar, CheckCircle, Clock, Zap, ArrowRight, AlertTriangle, Users } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
 type SlotReservationData = z.infer<typeof slotReservationFormSchema>;
@@ -21,6 +21,12 @@ type SlotReservationData = z.infer<typeof slotReservationFormSchema>;
 export default function ReserveSlot() {
   const [currentStep, setCurrentStep] = useState(1);
   const { toast } = useToast();
+
+  // Fetch existing reservations to check real availability
+  const { data: existingReservations = [] } = useQuery({
+    queryKey: ["/api/slot-availability"],
+    queryFn: () => apiRequest("/api/slot-availability"),
+  });
 
   const form = useForm<SlotReservationData>({
     resolver: zodResolver(slotReservationFormSchema),
@@ -91,14 +97,59 @@ export default function ReserveSlot() {
     }
   };
 
-  const availableSlots = [
-    { id: "jan-early", label: "January Early (Jan 1-15)", available: false },
-    { id: "jan-mid", label: "January Mid (Jan 16-31)", available: true },
-    { id: "feb-early", label: "February Early (Feb 1-15)", available: true },
-    { id: "feb-mid", label: "February Mid (Feb 16-28)", available: true },
-    { id: "mar-early", label: "March Early (Mar 1-15)", available: true },
-    { id: "mar-mid", label: "March Mid (Mar 16-31)", available: true },
-  ];
+  // Generate dynamic available slots based on current date and existing reservations
+  const generateAvailableSlots = () => {
+    const currentDate = new Date();
+    const slots = [];
+    const reservedSlots = existingReservations.map((r: any) => r.preferredSlot);
+    
+    // Generate slots for next 3 months
+    for (let monthOffset = 0; monthOffset < 3; monthOffset++) {
+      const targetDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + monthOffset, 1);
+      const monthName = targetDate.toLocaleString('default', { month: 'long' });
+      const year = targetDate.getFullYear();
+      
+      // Early month slot (1st-15th)
+      const earlySlotDate = new Date(targetDate.getFullYear(), targetDate.getMonth(), 1);
+      const earlySlotId = `${monthName.toLowerCase()}-early-${year}`;
+      const isEarlyAvailable = (earlySlotDate > currentDate || 
+        (targetDate.getMonth() === currentDate.getMonth() && currentDate.getDate() <= 10)) &&
+        !reservedSlots.includes(earlySlotId);
+      
+      // Mid month slot (16th-31st)  
+      const midSlotDate = new Date(targetDate.getFullYear(), targetDate.getMonth(), 16);
+      const midSlotId = `${monthName.toLowerCase()}-mid-${year}`;
+      const isMidAvailable = (midSlotDate > currentDate || 
+        (targetDate.getMonth() === currentDate.getMonth() && currentDate.getDate() <= 25)) &&
+        !reservedSlots.includes(midSlotId);
+      
+      if (earlySlotDate >= currentDate) {
+        slots.push({
+          id: earlySlotId,
+          label: `${monthName} Early (${monthName} 1-15, ${year})`,
+          available: isEarlyAvailable,
+          startDate: earlySlotDate.toISOString().split('T')[0],
+          endDate: new Date(targetDate.getFullYear(), targetDate.getMonth(), 15).toISOString().split('T')[0],
+          reservationCount: reservedSlots.filter((slot: string) => slot === earlySlotId).length
+        });
+      }
+      
+      if (midSlotDate >= currentDate) {
+        slots.push({
+          id: midSlotId,
+          label: `${monthName} Mid (${monthName} 16-31, ${year})`,
+          available: isMidAvailable,
+          startDate: midSlotDate.toISOString().split('T')[0],
+          endDate: new Date(targetDate.getFullYear(), targetDate.getMonth() + 1, 0).toISOString().split('T')[0],
+          reservationCount: reservedSlots.filter((slot: string) => slot === midSlotId).length
+        });
+      }
+    }
+    
+    return slots;
+  };
+
+  const availableSlots = generateAvailableSlots();
 
   if (currentStep === 4) {
     return (
@@ -256,16 +307,30 @@ export default function ReserveSlot() {
                       </div>
                     </div>
 
-                    <div>
-                      <Label htmlFor="business" className="text-sm text-gray-300 mb-2 block">
-                        BUSINESS/ORGANIZATION
-                      </Label>
-                      <Input
-                        id="business"
-                        {...form.register("business")}
-                        placeholder="Your Business Name"
-                        className="bg-transparent border-gray-600/50 text-white focus:border-cyan-400"
-                      />
+                    <div className="grid md:grid-cols-2 gap-6">
+                      <div>
+                        <Label htmlFor="business" className="text-sm text-gray-300 mb-2 block">
+                          BUSINESS/ORGANIZATION
+                        </Label>
+                        <Input
+                          id="business"
+                          {...form.register("business")}
+                          placeholder="Your Business Name"
+                          className="bg-transparent border-gray-600/50 text-white focus:border-cyan-400"
+                        />
+                      </div>
+                      <div>
+                        <Label htmlFor="phone" className="text-sm text-gray-300 mb-2 block">
+                          PHONE NUMBER
+                        </Label>
+                        <Input
+                          id="phone"
+                          type="tel"
+                          {...form.register("phone")}
+                          placeholder="(555) 123-4567"
+                          className="bg-transparent border-gray-600/50 text-white focus:border-cyan-400"
+                        />
+                      </div>
                     </div>
                   </div>
                 )}
@@ -319,20 +384,64 @@ export default function ReserveSlot() {
                     </div>
 
                     <div className="backdrop-blur-sm bg-gray-900/50 border border-cyan-400/30 rounded-lg p-6">
-                      <h3 className="text-lg text-cyan-400 mb-4">DEVELOPMENT SCHEDULING</h3>
-                      <p className="text-gray-300 text-sm mb-4">Choose your preferred project timeline based on your strategic objectives and launch goals.</p>
-                      <div className="grid md:grid-cols-2 gap-4">
+                      <div className="flex items-center gap-3 mb-4">
+                        <Calendar className="w-5 h-5 text-cyan-400" />
+                        <h3 className="text-lg text-cyan-400">DEVELOPMENT SCHEDULING</h3>
+                      </div>
+                      <p className="text-gray-300 text-sm mb-6">Choose your preferred project timeline based on your strategic objectives and launch goals.</p>
+                      
+                      <div className="space-y-4">
                         {availableSlots.map((slot) => (
-                          <div key={slot.id} className="flex items-center justify-between">
-                            <span className="text-gray-300 text-sm">{slot.label}</span>
-                            <Badge className={slot.available 
-                              ? "bg-cyan-400/20 text-cyan-400 border-cyan-400/30" 
-                              : "bg-gray-500/20 text-gray-400 border-gray-500/30"
-                            }>
-                              {slot.available ? "OPEN" : "RESERVED"}
-                            </Badge>
+                          <div key={slot.id} className={`p-4 rounded-lg border transition-all duration-300 ${
+                            slot.available 
+                              ? "border-cyan-400/30 bg-cyan-400/5 hover:bg-cyan-400/10" 
+                              : "border-gray-600/30 bg-gray-600/5"
+                          }`}>
+                            <div className="flex items-center justify-between">
+                              <div className="flex items-center gap-3">
+                                {slot.available ? (
+                                  <CheckCircle className="w-5 h-5 text-cyan-400" />
+                                ) : (
+                                  <Users className="w-5 h-5 text-gray-400" />
+                                )}
+                                <div>
+                                  <span className={`font-medium ${slot.available ? "text-gray-200" : "text-gray-400"}`}>
+                                    {slot.label}
+                                  </span>
+                                  <div className="text-xs text-gray-500 mt-1">
+                                    {slot.startDate} to {slot.endDate}
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                {slot.reservationCount > 0 && (
+                                  <span className="text-xs text-gray-400">
+                                    {slot.reservationCount} reserved
+                                  </span>
+                                )}
+                                <Badge className={slot.available 
+                                  ? "bg-cyan-400/20 text-cyan-400 border-cyan-400/30" 
+                                  : "bg-gray-500/20 text-gray-400 border-gray-500/30"
+                                }>
+                                  {slot.available ? "AVAILABLE" : "RESERVED"}
+                                </Badge>
+                              </div>
+                            </div>
                           </div>
                         ))}
+                      </div>
+                      
+                      <div className="mt-6 p-4 bg-blue-500/10 border border-blue-400/30 rounded-lg">
+                        <div className="flex items-start gap-3">
+                          <Clock className="w-5 h-5 text-blue-400 mt-1" />
+                          <div>
+                            <h4 className="text-blue-400 font-medium text-sm">Timeline Information</h4>
+                            <p className="text-gray-300 text-sm mt-1">
+                              Project development begins immediately upon slot confirmation. 
+                              Each slot accommodates 1-2 concurrent projects based on package complexity.
+                            </p>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
