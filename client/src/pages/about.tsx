@@ -36,14 +36,27 @@ export default function About() {
               
               {/* Professional Photo */}
               <div className="lg:col-span-1 flex justify-center">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-300/20 to-purple-300/20 rounded-xl blur-xl"></div>
-                  <img 
-                    src={profileImage} 
-                    alt="Professional headshot" 
-                    className="relative w-64 h-64 md:w-72 md:h-72 object-cover rounded-xl border-2 border-cyan-300/50 shadow-2xl hover:scale-105 transition-transform duration-300"
-                  />
-                  <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-gradient-to-br from-cyan-300 to-purple-300 rounded-full animate-pulse"></div>
+                <div className="relative group">
+                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-300/20 to-purple-300/20 rounded-xl blur-lg opacity-75"></div>
+                  <div className="relative overflow-hidden rounded-xl border-2 border-cyan-300/50 shadow-2xl">
+                    <img 
+                      src={profileImage} 
+                      alt="Mike K.J. Elie - Professional headshot" 
+                      className="w-64 h-64 md:w-72 md:h-72 object-cover object-center transition-all duration-500 group-hover:scale-110"
+                      style={{ imageRendering: 'crisp-edges' }}
+                      loading="eager"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900/20 via-transparent to-transparent"></div>
+                  </div>
+                  <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-gradient-to-br from-cyan-300 to-purple-300 rounded-full shadow-lg">
+                    <div className="w-full h-full rounded-full bg-gradient-to-br from-cyan-400 to-purple-400 animate-pulse opacity-75"></div>
+                  </div>
+                  
+                  {/* Cyberpunk accent lines */}
+                  <div className="absolute top-4 left-4 w-8 h-0.5 bg-cyan-300/80"></div>
+                  <div className="absolute top-4 left-4 w-0.5 h-8 bg-cyan-300/80"></div>
+                  <div className="absolute bottom-4 right-4 w-8 h-0.5 bg-purple-300/80"></div>
+                  <div className="absolute bottom-4 right-4 w-0.5 h-8 bg-purple-300/80"></div>
                 </div>
               </div>
 
@@ -52,7 +65,7 @@ export default function About() {
                 <div>
                   <h2 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4">
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
-                      Meet The Developer
+                      Meet Mike K.J. Elie
                     </span>
                   </h2>
                   <div className="w-16 h-1 bg-gradient-to-r from-cyan-300 to-purple-300 rounded-full mb-4 md:mb-6"></div>
@@ -60,7 +73,7 @@ export default function About() {
 
                 <div className="space-y-4 text-gray-300 leading-relaxed">
                   <p className="text-base md:text-lg">
-                    As a <span className="text-cyan-300 font-semibold">full-stack engineer</span> with over 7 years of experience, 
+                    Hi, I'm <span className="text-cyan-300 font-semibold">Mike K.J. Elie</span>, a full-stack engineer with over 7 years of experience. 
                     I specialize in crafting digital solutions that bridge the gap between cutting-edge technology and real business results. 
                     My journey spans from <span className="text-purple-300 font-semibold">frontend user experiences</span> to 
                     <span className="text-yellow-300 font-semibold"> robust backend architectures</span>, ensuring every project 
@@ -78,6 +91,12 @@ export default function About() {
                     Beyond the code, I'm passionate about helping businesses transform their digital presence into their most powerful asset. 
                     Every website I build is designed not just to look impressive, but to 
                     <span className="text-yellow-300 font-semibold"> drive real growth and success</span> for my clients.
+                  </p>
+                  
+                  <p className="text-base md:text-lg">
+                    When you work with <span className="text-cyan-300 font-semibold">Primorpho</span>, you're working directly with me - 
+                    <span className="text-purple-300 font-semibold">Mike K.J. Elie</span>. I believe in building long-term partnerships, 
+                    providing personalized attention, and delivering solutions that truly make a difference for your business.
                   </p>
                 </div>
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Primorpho is a full-stack web application built to showcase custom web development services with a futuristic, neural-enhanced theme. The platform features client portfolio displays, service packages, contact forms, audit tools, and an admin dashboard for managing submissions and reservations.
+Primorpho is a full-stack web application built to showcase custom web development services by Mike K.J. Elie with a futuristic, neural-enhanced theme. The platform features client portfolio displays, service packages, contact forms, audit tools, and an admin dashboard for managing submissions and reservations.
 
 ## System Architecture
 
@@ -126,6 +126,13 @@ Primorpho is a full-stack web application built to showcase custom web developme
 
 ```
 Changelog:
+- July 15, 2025. ADDED PERSONAL BRANDING WITH MIKE K.J. ELIE NAME - Enhanced about page with professional identity and stable cyberpunk image styling
+  * Updated about page to prominently feature "Mike K.J. Elie" name in header and introduction
+  * Enhanced professional photo with stable cyberpunk styling including gradient backgrounds and accent lines
+  * Added improved image handling with crisp-edges rendering and proper loading optimization
+  * Included personal touch in content emphasizing direct client relationship with Mike K.J. Elie
+  * Added cyberpunk accent lines and enhanced hover effects for professional photo presentation
+  * Image now displays stably without glitches while maintaining futuristic aesthetic
 - July 15, 2025. FIXED MOBILE TEXT CUTOFF ISSUES ON IPHONE - Prevented awkward word breaks like "TESTI-MONIALS" on mobile devices
   * Enhanced mobile CSS with specific iPhone screen size handling (375px, 390px, 480px breakpoints)
   * Added word-break: keep-all and white-space controls to prevent compound word breaking
