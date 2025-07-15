@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
-import { CheckCircle, ArrowRight, DollarSign, Calendar, Shield, Clock } from "lucide-react";
+import { CheckCircle, ArrowRight, DollarSign, Calendar, Shield, Clock, RotateCcw, Edit, Lightbulb } from "lucide-react";
 
 export default function Pricing() {
   const paymentOptions = [
@@ -194,6 +194,91 @@ export default function Pricing() {
                       Late payments incur $25 fee
                     </li>
                   </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+          
+          {/* Revision Policy */}
+          <Card className="backdrop-blur-sm bg-gray-900/50 border-cyan-400/30 p-6 mb-8">
+            <CardHeader className="pb-4">
+              <CardTitle className="text-xl text-cyan-400 text-center flex items-center justify-center gap-2">
+                <RotateCcw className="w-5 h-5" />
+                Revision Policy
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-gray-300 text-center mb-6 leading-relaxed">
+                We want your website to feel exactly right — here's how our revision process works:
+              </p>
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                {/* What's Included */}
+                <div className="backdrop-blur-sm bg-cyan-400/5 border border-cyan-400/20 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Lightbulb className="w-4 h-4 text-cyan-400" />
+                    <h4 className="font-semibold text-cyan-400">What's Included:</h4>
+                  </div>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
+                      <span><strong>Starter Package</strong> → 1 round of revisions</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
+                      <span><strong>Growth Package</strong> → 2 rounds of revisions</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
+                      <span><strong>Premium Package</strong> → 3 rounds + 7-day window</span>
+                    </li>
+                  </ul>
+                  <div className="mt-3 p-2 bg-gray-800/50 rounded text-xs text-gray-400 italic">
+                    One "round" means we collect your feedback and apply all requested changes at once.
+                  </div>
+                </div>
+
+                {/* Boundaries */}
+                <div className="backdrop-blur-sm bg-purple-400/5 border border-purple-400/20 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Shield className="w-4 h-4 text-purple-400" />
+                    <h4 className="font-semibold text-purple-400">Boundaries:</h4>
+                  </div>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
+                      <span>Design tweaks & layout refinements</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
+                      <span>Copy edits & content updates</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <CheckCircle className="w-3 h-3 text-yellow-400 mt-1 flex-shrink-0" />
+                      <span>Major changes = <strong>new work</strong> (billed separately)</span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Additional Revisions */}
+                <div className="backdrop-blur-sm bg-yellow-400/5 border border-yellow-400/20 rounded-lg p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <Edit className="w-4 h-4 text-yellow-400" />
+                    <h4 className="font-semibold text-yellow-400">Need More Revisions?</h4>
+                  </div>
+                  <ul className="space-y-2 text-sm text-gray-300">
+                    <li className="flex items-start gap-2">
+                      <DollarSign className="w-3 h-3 text-yellow-400 mt-1 flex-shrink-0" />
+                      <span><strong>$100 per round</strong> for grouped changes</span>
+                    </li>
+                    <li className="flex items-start gap-2">
+                      <Clock className="w-3 h-3 text-yellow-400 mt-1 flex-shrink-0" />
+                      <span><strong>$75/hour</strong> for complex updates</span>
+                    </li>
+                  </ul>
+                  <div className="mt-3 p-2 bg-gray-800/50 rounded text-xs text-gray-400 italic">
+                    We encourage grouping feedback into rounds for efficiency.
+                  </div>
                 </div>
               </div>
             </CardContent>

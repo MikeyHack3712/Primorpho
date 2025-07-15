@@ -126,6 +126,13 @@ Primorpho is a full-stack web application built to showcase custom web developme
 
 ```
 Changelog:
+- July 15, 2025. ADDED COMPREHENSIVE REVISION POLICY TO PRICING PAGE - Enhanced client transparency with detailed revision guidelines and pricing structure
+  * Added new "Revision Policy" section to pricing page with cyberpunk styling matching site aesthetic
+  * Detailed revision allowances: Starter (1 round), Growth (2 rounds), Premium (3 rounds + 7-day window)
+  * Clear boundaries defining what's included (design tweaks, copy edits) vs. new work (major changes)
+  * Transparent additional revision pricing: $100 per round or $75/hour depending on complexity
+  * Organized content in three-column grid with color-coded sections (cyan, purple, yellow)
+  * Enhanced client understanding of revision process and efficient feedback grouping
 - July 15, 2025. ADDED PERSONAL BRANDING WITH MIKE K.J. ELIE'S STORY - Enhanced about page with compelling personal journey and stable cyberpunk image styling
   * Updated about page with Mike K.J. Elie's inspiring story from Haiti to Intel Corporation to entrepreneurship
   * Added personal narrative about overcoming limited technology access in Haiti and embracing opportunities in the U.S.

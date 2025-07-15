@@ -88,7 +88,7 @@ export default function About() {
                   <p className="text-base md:text-lg">
                     I spent 6 years at <span className="text-cyan-300 font-semibold">Intel Corporation</span>, where I worked my way up from 
                     entry-level to senior-level roles as a Graphics Software Engineer. While there, I contributed to developing 
-                    <span className="text-purple-300 font-semibold">performance-driven, visually complex software</span> that shipped globally, 
+                    <span className="text-purple-300 font-semibold"> performance-driven, visually complex software</span> that shipped globally, 
                     collaborating with some of the sharpest minds in tech. This experience sharpened my problem-solving skills and taught me 
                     what it means to <span className="text-yellow-300 font-semibold">build at scale</span>.
                   </p>
@@ -96,7 +96,7 @@ export default function About() {
                   <p className="text-base md:text-lg">
                     Now, I specialize in crafting digital solutions that bridge the gap between innovation and real business outcomes. 
                     My journey spans from <span className="text-purple-300 font-semibold">frontend user experiences</span> to 
-                    <span className="text-yellow-300 font-semibold">robust backend architectures</span>, ensuring every project 
+                    <span className="text-yellow-300 font-semibold"> robust backend architectures</span>, ensuring every project 
                     delivers both visual appeal and powerful functionality.
                   </p>
 
@@ -109,7 +109,7 @@ export default function About() {
                   <p className="text-base md:text-lg">
                     Beyond the code, I'm passionate about helping entrepreneurs and businesses transform their online presence into their 
                     greatest asset. Every website I create is designed not just to look good—but to 
-                    <span className="text-yellow-300 font-semibold">drive real growth and success</span>.
+                    <span className="text-yellow-300 font-semibold"> drive real growth and success</span>.
                   </p>
                   
                   <p className="text-base md:text-lg">
