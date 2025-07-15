@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight, User, Award, Globe } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
+import profileImage from "@assets/L1000238_1752546011593.jpg";
 
 
 export default function About() {
@@ -23,6 +24,77 @@ export default function About() {
             <p className="text-lg md:text-xl text-readable leading-relaxed break-words">
               We build websites that help your business <span className="text-cyan-300 font-semibold">grow</span>.
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Personal Introduction Section */}
+      <section className="pb-6 md:pb-12 px-4">
+        <div className="max-w-6xl mx-auto">
+          <div className="backdrop-blur-sm bg-gray-900/30 border border-cyan-300/30 rounded-lg p-6 md:p-8 mb-6 md:mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8 items-center">
+              
+              {/* Professional Photo */}
+              <div className="lg:col-span-1 flex justify-center">
+                <div className="relative">
+                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-300/20 to-purple-300/20 rounded-xl blur-xl"></div>
+                  <img 
+                    src={profileImage} 
+                    alt="Professional headshot" 
+                    className="relative w-64 h-64 md:w-72 md:h-72 object-cover rounded-xl border-2 border-cyan-300/50 shadow-2xl hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-gradient-to-br from-cyan-300 to-purple-300 rounded-full animate-pulse"></div>
+                </div>
+              </div>
+
+              {/* Professional Description */}
+              <div className="lg:col-span-2 space-y-4 md:space-y-6">
+                <div>
+                  <h2 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
+                      Meet The Developer
+                    </span>
+                  </h2>
+                  <div className="w-16 h-1 bg-gradient-to-r from-cyan-300 to-purple-300 rounded-full mb-4 md:mb-6"></div>
+                </div>
+
+                <div className="space-y-4 text-gray-300 leading-relaxed">
+                  <p className="text-base md:text-lg">
+                    As a <span className="text-cyan-300 font-semibold">full-stack engineer</span> with over 7 years of experience, 
+                    I specialize in crafting digital solutions that bridge the gap between cutting-edge technology and real business results. 
+                    My journey spans from <span className="text-purple-300 font-semibold">frontend user experiences</span> to 
+                    <span className="text-yellow-300 font-semibold"> robust backend architectures</span>, ensuring every project 
+                    delivers both visual appeal and powerful functionality.
+                  </p>
+                  
+                  <p className="text-base md:text-lg">
+                    I believe in the power of <span className="text-cyan-300 font-semibold">clean, scalable code</span> and 
+                    user-centered design. Whether building a restaurant's online ordering system, developing AI-powered platforms, 
+                    or creating complex project management tools, I approach every challenge with a commitment to 
+                    <span className="text-purple-300 font-semibold"> excellence and innovation</span>.
+                  </p>
+
+                  <p className="text-base md:text-lg">
+                    Beyond the code, I'm passionate about helping businesses transform their digital presence into their most powerful asset. 
+                    Every website I build is designed not just to look impressive, but to 
+                    <span className="text-yellow-300 font-semibold"> drive real growth and success</span> for my clients.
+                  </p>
+                </div>
+
+                {/* Tech Stack Highlights */}
+                <div className="flex flex-wrap gap-2 pt-4">
+                  {['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'AWS', 'AI Integration'].map((tech) => (
+                    <span 
+                      key={tech}
+                      className="px-3 py-1 text-xs md:text-sm bg-gradient-to-r from-cyan-400/20 to-purple-400/20 
+                               border border-cyan-400/30 rounded-full text-cyan-300 font-medium"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
