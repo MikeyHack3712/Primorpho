@@ -246,16 +246,20 @@
       word-break: keep-all;
       hyphens: none;
       line-height: 1.1;
+      overflow-wrap: normal;
+      text-wrap: nowrap;
     }
     
     /* Better mobile title handling for iPhone screens */
     @media (max-width: 480px) {
       .page-title {
-        font-size: clamp(1.75rem, 8vw, 2.5rem) !important;
-        word-spacing: 0.15em;
-        letter-spacing: 0.02em;
+        font-size: clamp(1.5rem, 7vw, 2.5rem) !important;
+        word-spacing: 0.1em;
+        letter-spacing: 0.01em;
         line-height: 1.2;
         text-align: center;
+        width: 100%;
+        box-sizing: border-box;
       }
       
       /* Prevent awkward breaks in compound words */
@@ -263,35 +267,42 @@
         display: inline-block;
         white-space: nowrap;
         max-width: 100%;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
       
-      /* Allow breaking only at appropriate points */
+      /* Allow breaking only at appropriate points - between words, not within words */
       .page-title .block {
         display: block !important;
         white-space: normal;
+        word-break: keep-all;
+        overflow-wrap: normal;
       }
     }
     
     /* Extra small screens - ensure readability */
     @media (max-width: 375px) {
       .page-title {
-        font-size: clamp(1.5rem, 7vw, 2rem) !important;
-        word-spacing: 0.1em;
+        font-size: clamp(1.25rem, 6vw, 1.75rem) !important;
+        word-spacing: 0.05em;
+        letter-spacing: 0;
       }
       
       .page-title span {
-        font-size: clamp(1.25rem, 6vw, 1.75rem) !important;
+        font-size: inherit !important;
       }
     }
     
     /* Specific handling for very narrow screens like iPhone in portrait */
-    @media (max-width: 390px) {
+    @media (max-width: 320px) {
+      .page-title {
+        font-size: clamp(1rem, 5vw, 1.5rem) !important;
+        word-spacing: 0;
+      }
+      
       .page-title span {
         word-break: keep-all;
         overflow-wrap: normal;
         hyphens: none;
+        white-space: nowrap;
       }
     }
     
