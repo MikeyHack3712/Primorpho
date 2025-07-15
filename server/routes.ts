@@ -690,6 +690,76 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Book consultation endpoint
+  app.post("/api/book-consultation", rateLimit(5, 60000), async (req, res) => {
+    try {
+      const { consultationType, selectedTime } = req.body;
+      
+      if (!consultationType || !selectedTime) {
+        return res.status(400).json({ 
+          success: false, 
+          error: "Consultation type and time slot are required" 
+        });
+      }
+
+      // Save consultation booking to database (using contact submissions table for now)
+      const booking = await storage.createContactSubmission({
+        name: 'Consultation Booking',
+        email: 'consultation@primorpho.com',
+        business: 'Consultation Request',
+        phone: 'Not provided',
+        message: `Consultation Booking:\nType: ${consultationType}\nTime: ${selectedTime}\nBooked at: ${new Date().toISOString()}`,
+        websiteUrl: null,
+        requestAudit: false,
+        source: 'consultation_booking'
+      });
+
+      // Send email notification
+      const emailSuccess = await sendEmailViaGmail({
+        to: 'info@primorpho.com',
+        subject: `📅 New Consultation Booking - ${consultationType}`,
+        html: `
+          <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; color: #333;">
+            <div style="background: linear-gradient(135deg, #0ea5e9, #8b5cf6); color: white; padding: 30px; text-align: center; border-radius: 8px 8px 0 0;">
+              <h1 style="margin: 0; font-size: 28px;">PRIMORPHO</h1>
+              <p style="margin: 10px 0 0 0; opacity: 0.9;">New Consultation Booking</p>
+            </div>
+            <div style="background: white; padding: 30px; border-radius: 0 0 8px 8px;">
+              <h2 style="color: #1e40af; margin-top: 0;">Consultation Details</h2>
+              <p><strong>Type:</strong> ${consultationType}</p>
+              <p><strong>Selected Time:</strong> ${selectedTime}</p>
+              <p><strong>Booking ID:</strong> ${booking.id}</p>
+              <p><strong>Booked At:</strong> ${new Date().toLocaleString()}</p>
+              
+              <div style="background: #f3f4f6; padding: 20px; border-radius: 8px; margin: 20px 0;">
+                <h3 style="color: #374151; margin-top: 0;">Next Steps</h3>
+                <ul style="color: #6b7280; line-height: 1.6;">
+                  <li>Send confirmation email to client</li>
+                  <li>Add to calendar system</li>
+                  <li>Prepare consultation materials</li>
+                  <li>Send meeting link 24 hours before</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `
+      });
+
+      res.json({ 
+        success: true, 
+        message: "Consultation booked successfully!",
+        bookingId: booking.id,
+        emailSent: emailSuccess
+      });
+    } catch (error: any) {
+      console.error("Consultation booking error:", error);
+      res.status(500).json({ 
+        success: false, 
+        error: "Failed to book consultation" 
+      });
+    }
+  });
+
   // Mood board generation endpoint
   app.post("/api/mood-board", rateLimit(2, 60000), async (req, res) => {
     try {

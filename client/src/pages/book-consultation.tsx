@@ -220,7 +220,11 @@ export default function BookConsultation() {
                 <CardHeader>
                   <CardTitle className="text-xl text-cyan-400 flex items-center">
                     <Calendar className="w-5 h-5 mr-2" />
-                    TODAY - JUNE 22, 2025
+                    TODAY - {new Date().toLocaleDateString('en-US', { 
+                      month: 'long', 
+                      day: 'numeric', 
+                      year: 'numeric' 
+                    }).toUpperCase()}
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
@@ -228,7 +232,18 @@ export default function BookConsultation() {
                     {timeSlots.map((slot) => (
                       <Button
                         key={slot.id}
-                        onClick={() => slot.available && setSelectedTime(slot.id)}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          console.log("Time slot clicked:", slot.id, slot.available);
+                          if (slot.available) {
+                            setSelectedTime(slot.id);
+                            toast({
+                              title: "Time Slot Selected",
+                              description: `Selected ${slot.label} for consultation`,
+                              className: "glass-card border-cyan-400/30 text-white",
+                            });
+                          }
+                        }}
                         disabled={!slot.available}
                         className={`p-4 rounded-lg transition-all duration-300 ${
                           selectedTime === slot.id
