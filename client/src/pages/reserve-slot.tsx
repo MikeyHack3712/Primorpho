@@ -110,38 +110,41 @@ export default function ReserveSlot() {
       const year = targetDate.getFullYear();
       
       // Early month slot (1st-15th)
-      const earlySlotDate = new Date(targetDate.getFullYear(), targetDate.getMonth(), 1);
       const earlySlotId = `${monthName.toLowerCase()}-early-${year}`;
-      const isEarlyAvailable = (earlySlotDate > currentDate || 
-        (targetDate.getMonth() === currentDate.getMonth() && currentDate.getDate() <= 10)) &&
-        !reservedSlots.includes(earlySlotId);
+      const earlyReservationCount = reservedSlots.filter((slot: string) => slot === earlySlotId).length;
+      const isEarlyAvailable = earlyReservationCount < 2; // Max 2 projects per slot
       
-      // Mid month slot (16th-31st)  
-      const midSlotDate = new Date(targetDate.getFullYear(), targetDate.getMonth(), 16);
-      const midSlotId = `${monthName.toLowerCase()}-mid-${year}`;
-      const isMidAvailable = (midSlotDate > currentDate || 
-        (targetDate.getMonth() === currentDate.getMonth() && currentDate.getDate() <= 25)) &&
-        !reservedSlots.includes(midSlotId);
+      // Late month slot (16th-end of month)
+      const lateSlotId = `${monthName.toLowerCase()}-late-${year}`;
+      const lateReservationCount = reservedSlots.filter((slot: string) => slot === lateSlotId).length;
+      const isLateAvailable = lateReservationCount < 2; // Max 2 projects per slot
       
-      if (earlySlotDate >= currentDate) {
+      // Get last day of month
+      const lastDayOfMonth = new Date(year, targetDate.getMonth() + 1, 0).getDate();
+      
+      // Only add future slots or current slots that haven't ended
+      const earlyEndDate = new Date(year, targetDate.getMonth(), 15);
+      const lateEndDate = new Date(year, targetDate.getMonth(), lastDayOfMonth);
+      
+      if (earlyEndDate >= currentDate) {
         slots.push({
           id: earlySlotId,
-          label: `${monthName} Early (${monthName} 1-15, ${year})`,
+          label: `${monthName} Early ${year}`,
           available: isEarlyAvailable,
-          startDate: earlySlotDate.toISOString().split('T')[0],
-          endDate: new Date(targetDate.getFullYear(), targetDate.getMonth(), 15).toISOString().split('T')[0],
-          reservationCount: reservedSlots.filter((slot: string) => slot === earlySlotId).length
+          startDate: `${monthName} 1, ${year}`,
+          endDate: `${monthName} 15, ${year}`,
+          reservationCount: earlyReservationCount
         });
       }
       
-      if (midSlotDate >= currentDate) {
+      if (lateEndDate >= currentDate) {
         slots.push({
-          id: midSlotId,
-          label: `${monthName} Mid (${monthName} 16-31, ${year})`,
-          available: isMidAvailable,
-          startDate: midSlotDate.toISOString().split('T')[0],
-          endDate: new Date(targetDate.getFullYear(), targetDate.getMonth() + 1, 0).toISOString().split('T')[0],
-          reservationCount: reservedSlots.filter((slot: string) => slot === midSlotId).length
+          id: lateSlotId,
+          label: `${monthName} Late ${year}`,
+          available: isLateAvailable,
+          startDate: `${monthName} 16, ${year}`,
+          endDate: `${monthName} ${lastDayOfMonth}, ${year}`,
+          reservationCount: lateReservationCount
         });
       }
     }
@@ -410,9 +413,11 @@ export default function ReserveSlot() {
                             key={slot.id}
                             type="button"
                             disabled={!slot.available}
-                            onClick={() => {
+                            onClick={(e) => {
+                              e.preventDefault();
                               if (slot.available) {
                                 form.setValue("preferredSlot", slot.id);
+                                form.trigger("preferredSlot");
                                 toast({
                                   title: "Slot Selected",
                                   description: `Selected ${slot.label} for your project`,
