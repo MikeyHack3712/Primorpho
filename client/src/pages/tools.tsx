@@ -121,8 +121,7 @@ export default function Tools() {
         <div className="max-w-4xl mx-auto text-center">
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 md:mb-8 page-title leading-tight">
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">WEBSITE</span>
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">CHECKER</span>
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">WEBSITE CHECKER</span>
           </h1>
           <p className="text-base md:text-xl text-gray-300 mb-8 md:mb-12 max-w-3xl mx-auto px-4">
             <span className="text-yellow-300 font-semibold">Already have a website?</span> Analyze your existing site's performance, SEO, and mobile optimization to identify improvement opportunities.

@@ -236,8 +236,63 @@
       word-wrap: break-word;
       overflow-wrap: break-word;
       hyphens: auto;
-      word-break: break-word;
+      word-break: keep-all;
       line-height: 1.2;
+      max-width: 100%;
+    }
+    
+    /* Specific handling for page titles to prevent awkward breaks */
+    .page-title {
+      word-break: keep-all;
+      hyphens: none;
+      line-height: 1.1;
+    }
+    
+    /* Better mobile title handling for iPhone screens */
+    @media (max-width: 480px) {
+      .page-title {
+        font-size: clamp(1.75rem, 8vw, 2.5rem) !important;
+        word-spacing: 0.15em;
+        letter-spacing: 0.02em;
+        line-height: 1.2;
+        text-align: center;
+      }
+      
+      /* Prevent awkward breaks in compound words */
+      .page-title span {
+        display: inline-block;
+        white-space: nowrap;
+        max-width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      
+      /* Allow breaking only at appropriate points */
+      .page-title .block {
+        display: block !important;
+        white-space: normal;
+      }
+    }
+    
+    /* Extra small screens - ensure readability */
+    @media (max-width: 375px) {
+      .page-title {
+        font-size: clamp(1.5rem, 7vw, 2rem) !important;
+        word-spacing: 0.1em;
+      }
+      
+      .page-title span {
+        font-size: clamp(1.25rem, 6vw, 1.75rem) !important;
+      }
+    }
+    
+    /* Specific handling for very narrow screens like iPhone in portrait */
+    @media (max-width: 390px) {
+      .page-title span {
+        word-break: keep-all;
+        overflow-wrap: normal;
+        hyphens: none;
+      }
     }
     
     /* Prevent text cutoff in all text elements */

@@ -126,6 +126,14 @@ Primorpho is a full-stack web application built to showcase custom web developme
 
 ```
 Changelog:
+- July 15, 2025. FIXED MOBILE TEXT CUTOFF ISSUES ON IPHONE - Prevented awkward word breaks like "TESTI-MONIALS" on mobile devices
+  * Enhanced mobile CSS with specific iPhone screen size handling (375px, 390px, 480px breakpoints)
+  * Added word-break: keep-all and white-space controls to prevent compound word breaking
+  * Implemented responsive font sizing with clamp() for better mobile scaling
+  * Updated page titles to use single-line spans where appropriate to prevent mid-word breaks
+  * Added specific handling for gradient text elements on mobile to maintain readability
+  * Improved word-spacing and letter-spacing for better mobile typography
+  * All page titles now display properly without awkward hyphenation on iPhone 16 and other mobile devices
 - July 15, 2025. IMPLEMENTED REAL GOOGLE CALENDAR INTEGRATION - Consultation bookings now automatically create calendar events
   * Added Google Calendar API integration with googleapis package for real calendar connectivity
   * Created comprehensive calendar service that connects to info@primorpho.com Google Calendar

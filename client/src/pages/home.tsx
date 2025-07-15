@@ -14,7 +14,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto text-center relative mobile-balanced-padding">
 
           
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title px-2 break-words mobile-text-center">
+          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title px-2 mobile-text-center">
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">
               CUSTOM WEBSITES
             </span>

@@ -74,7 +74,7 @@ export default function Testimonials() {
       <section className="relative pt-20 md:pt-24 pb-12 px-4">
         <div className="max-w-7xl mx-auto text-center">
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 page-title">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient block">
               CLIENT TESTIMONIALS
             </span>
           </h1>
