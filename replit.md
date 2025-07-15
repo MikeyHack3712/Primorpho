@@ -126,12 +126,13 @@ Primorpho is a full-stack web application built to showcase custom web developme
 
 ```
 Changelog:
-- July 15, 2025. ADDED PERSONAL BRANDING WITH MIKE K.J. ELIE NAME - Enhanced about page with professional identity and stable cyberpunk image styling
-  * Updated about page to prominently feature "Mike K.J. Elie" name in header and introduction
+- July 15, 2025. ADDED PERSONAL BRANDING WITH MIKE K.J. ELIE'S STORY - Enhanced about page with compelling personal journey and stable cyberpunk image styling
+  * Updated about page with Mike K.J. Elie's inspiring story from Haiti to Intel Corporation to entrepreneurship
+  * Added personal narrative about overcoming limited technology access in Haiti and embracing opportunities in the U.S.
+  * Highlighted 6-year Intel Corporation experience as Graphics Software Engineer with enterprise-level expertise
   * Enhanced professional photo with stable cyberpunk styling including gradient backgrounds and accent lines
   * Added improved image handling with crisp-edges rendering and proper loading optimization
-  * Included personal touch in content emphasizing direct client relationship with Mike K.J. Elie
-  * Added cyberpunk accent lines and enhanced hover effects for professional photo presentation
+  * Emphasized personal commitment to delivering enterprise-level experience with startup-style agility
   * Image now displays stably without glitches while maintaining futuristic aesthetic
 - July 15, 2025. FIXED MOBILE TEXT CUTOFF ISSUES ON IPHONE - Prevented awkward word breaks like "TESTI-MONIALS" on mobile devices
   * Enhanced mobile CSS with specific iPhone screen size handling (375px, 390px, 480px breakpoints)

@@ -74,29 +74,48 @@ export default function About() {
                 <div className="space-y-4 text-gray-300 leading-relaxed">
                   <p className="text-base md:text-lg">
                     Hi, I'm <span className="text-cyan-300 font-semibold">Mike K.J. Elie</span>, a full-stack engineer with over 7 years of experience. 
-                    I specialize in crafting digital solutions that bridge the gap between cutting-edge technology and real business results. 
-                    My journey spans from <span className="text-purple-300 font-semibold">frontend user experiences</span> to 
-                    <span className="text-yellow-300 font-semibold"> robust backend architectures</span>, ensuring every project 
-                    delivers both visual appeal and powerful functionality.
+                    I was born and raised in <span className="text-purple-300 font-semibold">Haiti</span>, where access to technology was limited, 
+                    electricity came and went, and the internet was almost non-existent.
                   </p>
                   
                   <p className="text-base md:text-lg">
-                    I believe in the power of <span className="text-cyan-300 font-semibold">clean, scalable code</span> and 
-                    user-centered design. Whether building a restaurant's online ordering system, developing AI-powered platforms, 
-                    or creating complex project management tools, I approach every challenge with a commitment to 
-                    <span className="text-purple-300 font-semibold"> excellence and innovation</span>.
+                    Everything changed when I moved to the <span className="text-cyan-300 font-semibold">U.S.</span>
+                    With access to stable electricity, high-speed internet, and a computer, I immersed myself in the digital world—teaching 
+                    myself to code and falling in love with the power of software. That hunger to build turned into a 
+                    <span className="text-yellow-300 font-semibold"> profession</span>.
                   </p>
 
                   <p className="text-base md:text-lg">
-                    Beyond the code, I'm passionate about helping businesses transform their digital presence into their most powerful asset. 
-                    Every website I build is designed not just to look impressive, but to 
-                    <span className="text-yellow-300 font-semibold"> drive real growth and success</span> for my clients.
+                    I spent 6 years at <span className="text-cyan-300 font-semibold">Intel Corporation</span>, where I worked my way up from 
+                    entry-level to senior-level roles as a Graphics Software Engineer. While there, I contributed to developing 
+                    <span className="text-purple-300 font-semibold">performance-driven, visually complex software</span> that shipped globally, 
+                    collaborating with some of the sharpest minds in tech. This experience sharpened my problem-solving skills and taught me 
+                    what it means to <span className="text-yellow-300 font-semibold">build at scale</span>.
                   </p>
                   
                   <p className="text-base md:text-lg">
-                    When you work with <span className="text-cyan-300 font-semibold">Primorpho</span>, you're working directly with me - 
-                    <span className="text-purple-300 font-semibold">Mike K.J. Elie</span>. I believe in building long-term partnerships, 
-                    providing personalized attention, and delivering solutions that truly make a difference for your business.
+                    Now, I specialize in crafting digital solutions that bridge the gap between innovation and real business outcomes. 
+                    My journey spans from <span className="text-purple-300 font-semibold">frontend user experiences</span> to 
+                    <span className="text-yellow-300 font-semibold">robust backend architectures</span>, ensuring every project 
+                    delivers both visual appeal and powerful functionality.
+                  </p>
+
+                  <p className="text-base md:text-lg">
+                    I believe in writing <span className="text-cyan-300 font-semibold">clean, scalable code</span> and building solutions 
+                    that put the user first. Whether I'm creating an AI-powered platform, a custom restaurant ordering system, or a project 
+                    management dashboard, I lead every build with <span className="text-purple-300 font-semibold">excellence and innovation</span>.
+                  </p>
+
+                  <p className="text-base md:text-lg">
+                    Beyond the code, I'm passionate about helping entrepreneurs and businesses transform their online presence into their 
+                    greatest asset. Every website I create is designed not just to look good—but to 
+                    <span className="text-yellow-300 font-semibold">drive real growth and success</span>.
+                  </p>
+                  
+                  <p className="text-base md:text-lg">
+                    When you work with <span className="text-cyan-300 font-semibold">Primorpho</span>, you're working directly with me — 
+                    <span className="text-purple-300 font-semibold">Mike K.J. Elie</span>. I bring enterprise-level experience, startup-style 
+                    agility, and the personal commitment to deliver something powerful and lasting.
                   </p>
                 </div>
 
