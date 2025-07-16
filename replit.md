@@ -126,6 +126,12 @@ Primorpho is a full-stack web application built to showcase custom web developme
 
 ```
 Changelog:
+- July 16, 2025. ENHANCED ABOUT PAGE STORY WITH COMPUTER SCIENCE DEGREE AND REFINED CAREER PROGRESSION - Integrated educational background smoothly into Mike's professional journey
+  * Added Bachelor's degree in Computer Science to Chapter 2 (Discovery in America) with natural storytelling flow
+  * Updated achievement cards to reflect CS degree as "solid theoretical foundation" alongside hands-on coding passion
+  * Enhanced Intel chapter transition showing how CS degree plus passion led naturally to Intel Corporation opportunity
+  * Maintained engaging narrative while adding crucial educational credibility to professional background
+  * Story now flows: Haiti origins → US education (CS degree + coding passion) → Intel career → Primorpho founding
 - July 15, 2025. ADDED COMPREHENSIVE REVISION POLICY TO PRICING PAGE - Enhanced client transparency with detailed revision guidelines and pricing structure
   * Added new "Revision Policy" section to pricing page with cyberpunk styling matching site aesthetic
   * Detailed revision allowances: Starter (1 round), Growth (2 rounds), Premium (3 rounds + 7-day window)

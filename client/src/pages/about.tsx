@@ -110,16 +110,17 @@ export default function About() {
                       <p className="text-base md:text-lg text-gray-300 leading-relaxed">
                         Everything changed when I moved to the <span className="text-cyan-300 font-semibold bg-cyan-300/10 px-2 py-1 rounded">United States</span>. 
                         Suddenly, I had access to stable electricity, high-speed internet, and my first real computer. 
-                        That's when I discovered my passion for <span className="text-yellow-300 font-semibold bg-yellow-300/10 px-2 py-1 rounded">coding</span>—spending countless hours 
-                        teaching myself to build software and falling in love with the power of technology to solve problems.
+                        I pursued a <span className="text-blue-300 font-semibold bg-blue-300/10 px-2 py-1 rounded">Bachelor's degree in Computer Science</span>, 
+                        which gave me the theoretical foundation, but my true passion ignited spending countless hours 
+                        beyond the classroom—teaching myself to build real software and falling in love with the power of technology to solve problems.
                       </p>
                       <div className="flex gap-4 mt-4">
-                        <div className="bg-cyan-500/10 border border-cyan-500/20 rounded-lg p-3 flex-1">
-                          <div className="text-cyan-300 font-semibold text-sm">First Computer</div>
-                          <div className="text-gray-400 text-xs">Gateway to infinite possibilities</div>
+                        <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 flex-1">
+                          <div className="text-blue-300 font-semibold text-sm">CS Degree</div>
+                          <div className="text-gray-400 text-xs">Solid theoretical foundation</div>
                         </div>
                         <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-3 flex-1">
-                          <div className="text-yellow-300 font-semibold text-sm">Self-Taught Coding</div>
+                          <div className="text-yellow-300 font-semibold text-sm">Hands-On Coding</div>
                           <div className="text-gray-400 text-xs">Passion-driven learning</div>
                         </div>
                       </div>
@@ -137,7 +138,8 @@ export default function About() {
                         <h3 className="text-xl font-semibold text-blue-300">Enterprise Excellence at Intel</h3>
                       </div>
                       <p className="text-base md:text-lg text-gray-300 leading-relaxed">
-                        That hunger to learn and build eventually led me to <span className="text-blue-300 font-semibold bg-blue-300/10 px-2 py-1 rounded">Intel Corporation</span>, 
+                        Armed with my Computer Science degree and that relentless hunger to learn and build, I landed at 
+                        <span className="text-blue-300 font-semibold bg-blue-300/10 px-2 py-1 rounded">Intel Corporation</span>, 
                         where I spent 6 incredible years working my way up from entry-level to senior Graphics Software Engineer. 
                         At Intel, I contributed to <span className="text-purple-300 font-semibold">performance-driven, visually complex software</span> 
                         that shipped globally, collaborating with some of the sharpest minds in tech and learning what it truly means to 
