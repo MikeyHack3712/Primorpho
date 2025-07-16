@@ -83,20 +83,37 @@
     touch-action: manipulation;
   }
 
-  /* Text Wrapping Utilities */
-  .text-wrap-safe {
+  /* Global text formatting to prevent word breaking and hyphenation */
+  p, h1, h2, h3, h4, h5, h6, a, span, div, button, li, td, th, label, input, textarea, select {
+    word-break: normal;
+    overflow-wrap: break-word;
     word-wrap: break-word;
-    overflow-wrap: anywhere;
-    hyphens: auto;
-    word-break: break-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+    -moz-hyphens: none;
+    -ms-hyphens: none;
   }
 
-  /* Audit Results Text Formatting */
-  .audit-text {
+  /* Text Wrapping Utilities - No Hyphenation */
+  .text-wrap-safe {
+    word-break: normal;
+    overflow-wrap: break-word;
     word-wrap: break-word;
-    overflow-wrap: anywhere;
-    hyphens: auto;
-    word-break: break-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+    -moz-hyphens: none;
+    -ms-hyphens: none;
+  }
+
+  /* Audit Results Text Formatting - No Hyphenation */
+  .audit-text {
+    word-break: normal;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+    -moz-hyphens: none;
+    -ms-hyphens: none;
   }
 
   /* Global Glass Button Effects */
@@ -231,23 +248,29 @@
       background-size: 100% auto;
     }
     
-    /* Ensure text doesn't overflow on mobile */
+    /* Ensure text doesn't overflow on mobile - No Hyphenation */
     h1, h2, h3, h4, h5, h6 {
-      word-wrap: break-word;
+      word-break: normal;
       overflow-wrap: break-word;
-      hyphens: auto;
-      word-break: keep-all;
+      word-wrap: break-word;
+      hyphens: none;
+      -webkit-hyphens: none;
+      -moz-hyphens: none;
+      -ms-hyphens: none;
       line-height: 1.2;
       max-width: 100%;
     }
     
     /* Specific handling for page titles to prevent awkward breaks */
     .page-title {
-      word-break: keep-all;
+      word-break: normal;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
       hyphens: none;
+      -webkit-hyphens: none;
+      -moz-hyphens: none;
+      -ms-hyphens: none;
       line-height: 1.1;
-      overflow-wrap: normal;
-      text-wrap: nowrap;
     }
     
     /* Better mobile title handling for iPhone screens */
@@ -267,14 +290,24 @@
         display: inline-block;
         white-space: nowrap;
         max-width: 100%;
+        word-break: normal;
+        overflow-wrap: break-word;
+        hyphens: none;
+        -webkit-hyphens: none;
+        -moz-hyphens: none;
+        -ms-hyphens: none;
       }
       
       /* Allow breaking only at appropriate points - between words, not within words */
       .page-title .block {
         display: block !important;
         white-space: normal;
-        word-break: keep-all;
-        overflow-wrap: normal;
+        word-break: normal;
+        overflow-wrap: break-word;
+        hyphens: none;
+        -webkit-hyphens: none;
+        -moz-hyphens: none;
+        -ms-hyphens: none;
       }
     }
     
@@ -299,9 +332,13 @@
       }
       
       .page-title span {
-        word-break: keep-all;
-        overflow-wrap: normal;
+        word-break: normal;
+        overflow-wrap: break-word;
+        word-wrap: break-word;
         hyphens: none;
+        -webkit-hyphens: none;
+        -moz-hyphens: none;
+        -ms-hyphens: none;
         white-space: nowrap;
       }
     }
@@ -588,42 +625,60 @@ h1, h2, h3, h4, h5, h6, .heading {
   letter-spacing: 0.025em;
 }
 
-/* Mobile-First Text Wrapping Utilities */
+/* Mobile-First Text Wrapping Utilities - No Hyphenation */
 .text-mobile-safe {
-  word-wrap: break-word;
+  word-break: normal;
   overflow-wrap: break-word;
-  hyphens: auto;
-  word-break: break-word;
+  word-wrap: break-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
   line-height: 1.4;
 }
 
 .text-mobile-safe h1, .text-mobile-safe h2, .text-mobile-safe h3,
 .text-mobile-safe h4, .text-mobile-safe h5, .text-mobile-safe h6 {
-  word-wrap: break-word;
+  word-break: normal;
   overflow-wrap: break-word;
-  hyphens: auto;
-  word-break: break-word;
+  word-wrap: break-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
   line-height: 1.2;
 }
 
 .text-mobile-safe p, .text-mobile-safe span, .text-mobile-safe div {
-  word-wrap: break-word;
+  word-break: normal;
   overflow-wrap: break-word;
-  hyphens: auto;
+  word-wrap: break-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
 }
 
-/* Card content safety */
+/* Card content safety - No Hyphenation */
 .card-mobile-safe {
+  word-break: normal;
   overflow-wrap: break-word;
   word-wrap: break-word;
-  hyphens: auto;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
   min-width: 0;
 }
 
 .card-mobile-safe * {
-  word-wrap: break-word;
+  word-break: normal;
   overflow-wrap: break-word;
-  hyphens: auto;
+  word-wrap: break-word;
+  hyphens: none;
+  -webkit-hyphens: none;
+  -moz-hyphens: none;
+  -ms-hyphens: none;
 }
 
 /* Better paragraph spacing and readability */
@@ -1481,4 +1536,58 @@ p {
 
 .subtle-glow:hover {
   box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
+}
+
+/* ======================================
+   NO HYPHENATION - SITE-WIDE UTILITY
+   ====================================== */
+
+/* Comprehensive no-hyphenation utility class */
+.no-hyphenation,
+.no-hyphenation *,
+.text-no-break,
+.text-no-break * {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  -moz-hyphens: none !important;
+  -ms-hyphens: none !important;
+}
+
+/* Apply no-hyphenation to all common text elements */
+.no-break-words p,
+.no-break-words h1,
+.no-break-words h2,
+.no-break-words h3,
+.no-break-words h4,
+.no-break-words h5,
+.no-break-words h6,
+.no-break-words span,
+.no-break-words div,
+.no-break-words a,
+.no-break-words button,
+.no-break-words li,
+.no-break-words td,
+.no-break-words th,
+.no-break-words label {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  -moz-hyphens: none !important;
+  -ms-hyphens: none !important;
+}
+
+/* Override any conflicting Tailwind utilities */
+.break-words {
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  -moz-hyphens: none !important;
+  -ms-hyphens: none !important;
 }
