@@ -60,7 +60,7 @@ export default function About() {
               </div>
 
               {/* Professional Description */}
-              <div className="lg:col-span-2 space-y-4 md:space-y-6">
+              <div className="lg:col-span-2 space-y-6 md:space-y-8">
                 <div>
                   <h2 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4">
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
@@ -68,69 +68,160 @@ export default function About() {
                     </span>
                   </h2>
                   <div className="w-16 h-1 bg-gradient-to-r from-cyan-300 to-purple-300 rounded-full mb-4 md:mb-6"></div>
+                  <p className="text-lg text-gray-400 italic leading-relaxed">
+                    From limited resources to limitless possibilities—this is the story of passion, persistence, and the pursuit of excellence.
+                  </p>
                 </div>
 
-                <div className="space-y-4 text-gray-300 leading-relaxed">
-                  <p className="text-base md:text-lg">
-                    I grew up in <span className="text-purple-300 font-semibold">Haiti</span>, where electricity was a luxury that came and went, 
-                    internet was almost non-existent, and technology felt like something from another world. While kids in other countries 
-                    were growing up with computers, I was learning to make the most of what little we had.
-                  </p>
+                {/* Story Chapter Cards */}
+                <div className="space-y-6">
                   
-                  <p className="text-base md:text-lg">
-                    Everything changed when I moved to the <span className="text-cyan-300 font-semibold">United States</span>. 
-                    Suddenly, I had access to stable electricity, high-speed internet, and my first real computer. 
-                    That's when I discovered my passion for <span className="text-yellow-300 font-semibold">coding</span>—spending countless hours 
-                    teaching myself to build software and falling in love with the power of technology to solve problems.
-                  </p>
+                  {/* Chapter 1: Haiti Origins */}
+                  <div className="relative group">
+                    <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-purple-400 to-transparent rounded-full opacity-60"></div>
+                    <div className="pl-8 space-y-3">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-sm font-bold text-white shadow-lg">
+                          01
+                        </div>
+                        <h3 className="text-xl font-semibold text-purple-300">Humble Beginnings in Haiti</h3>
+                      </div>
+                      <p className="text-base md:text-lg text-gray-300 leading-relaxed">
+                        I grew up in <span className="text-purple-300 font-semibold bg-purple-300/10 px-2 py-1 rounded">Haiti</span>, where electricity was a luxury that came and went, 
+                        internet was almost non-existent, and technology felt like something from another world. While kids in other countries 
+                        were growing up with computers, I was learning to make the most of what little we had.
+                      </p>
+                      <div className="text-sm text-purple-400/70 italic pl-4 border-l-2 border-purple-400/20">
+                        "Sometimes the greatest appreciation for abundance comes from experiencing scarcity."
+                      </div>
+                    </div>
+                  </div>
 
-                  <p className="text-base md:text-lg">
-                    That hunger to learn and build eventually led me to <span className="text-cyan-300 font-semibold">Intel Corporation</span>, 
-                    where I spent 6 incredible years working my way up from entry-level to senior Graphics Software Engineer. 
-                    At Intel, I contributed to <span className="text-purple-300 font-semibold">performance-driven, visually complex software</span> 
-                    that shipped globally, collaborating with some of the sharpest minds in tech and learning what it truly means to 
-                    <span className="text-yellow-300 font-semibold">build at scale</span>.
-                  </p>
-                  
-                  <p className="text-base md:text-lg">
-                    After years of building enterprise-level software for a Fortune 500 company, I realized I wanted to bring that same 
-                    level of expertise and quality to entrepreneurs and businesses who deserved more than template websites. 
-                    That's when <span className="text-cyan-300 font-semibold">Primorpho</span> was born—to create websites that are more than 
-                    just digital placeholders, but powerful tools that <span className="text-purple-300 font-semibold">convert, inspire, and reflect vision</span>.
-                  </p>
+                  {/* Chapter 2: American Dream */}
+                  <div className="relative group">
+                    <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-cyan-400 to-transparent rounded-full opacity-60"></div>
+                    <div className="pl-8 space-y-3">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center text-sm font-bold text-white shadow-lg">
+                          02
+                        </div>
+                        <h3 className="text-xl font-semibold text-cyan-300">Discovery in America</h3>
+                      </div>
+                      <p className="text-base md:text-lg text-gray-300 leading-relaxed">
+                        Everything changed when I moved to the <span className="text-cyan-300 font-semibold bg-cyan-300/10 px-2 py-1 rounded">United States</span>. 
+                        Suddenly, I had access to stable electricity, high-speed internet, and my first real computer. 
+                        That's when I discovered my passion for <span className="text-yellow-300 font-semibold bg-yellow-300/10 px-2 py-1 rounded">coding</span>—spending countless hours 
+                        teaching myself to build software and falling in love with the power of technology to solve problems.
+                      </p>
+                      <div className="flex gap-4 mt-4">
+                        <div className="bg-cyan-500/10 border border-cyan-500/20 rounded-lg p-3 flex-1">
+                          <div className="text-cyan-300 font-semibold text-sm">First Computer</div>
+                          <div className="text-gray-400 text-xs">Gateway to infinite possibilities</div>
+                        </div>
+                        <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-3 flex-1">
+                          <div className="text-yellow-300 font-semibold text-sm">Self-Taught Coding</div>
+                          <div className="text-gray-400 text-xs">Passion-driven learning</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-                  <p className="text-base md:text-lg">
-                    Today, I specialize in both <span className="text-purple-300 font-semibold">frontend user experiences</span> and 
-                    <span className="text-yellow-300 font-semibold">robust backend architectures</span>. Whether I'm building AI-powered platforms, 
-                    custom restaurant systems, or comprehensive project dashboards, I focus on 
-                    <span className="text-cyan-300 font-semibold">clean, scalable code</span> with user-first design that drives real business impact.
-                  </p>
+                  {/* Chapter 3: Intel Corporation */}
+                  <div className="relative group">
+                    <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-blue-400 to-transparent rounded-full opacity-60"></div>
+                    <div className="pl-8 space-y-3">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 flex items-center justify-center text-sm font-bold text-white shadow-lg">
+                          03
+                        </div>
+                        <h3 className="text-xl font-semibold text-blue-300">Enterprise Excellence at Intel</h3>
+                      </div>
+                      <p className="text-base md:text-lg text-gray-300 leading-relaxed">
+                        That hunger to learn and build eventually led me to <span className="text-blue-300 font-semibold bg-blue-300/10 px-2 py-1 rounded">Intel Corporation</span>, 
+                        where I spent 6 incredible years working my way up from entry-level to senior Graphics Software Engineer. 
+                        At Intel, I contributed to <span className="text-purple-300 font-semibold">performance-driven, visually complex software</span> 
+                        that shipped globally, collaborating with some of the sharpest minds in tech and learning what it truly means to 
+                        <span className="text-yellow-300 font-semibold">build at scale</span>.
+                      </p>
+                      <div className="grid grid-cols-2 gap-3 mt-4">
+                        <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 text-center">
+                          <div className="text-2xl font-bold text-blue-300">6</div>
+                          <div className="text-gray-400 text-xs">Years at Intel</div>
+                        </div>
+                        <div className="bg-purple-500/10 border border-purple-500/20 rounded-lg p-3 text-center">
+                          <div className="text-2xl font-bold text-purple-300">Global</div>
+                          <div className="text-gray-400 text-xs">Software Reach</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
 
-                  <p className="text-base md:text-lg">
-                    My approach is <span className="text-cyan-300 font-semibold">human-centered, tech-driven, and growth-focused</span>. 
-                    I believe in delivering quality-driven solutions that help entrepreneurs and businesses transform their online presence 
-                    into their greatest asset. Every project I take on is designed not just to look exceptional—but to 
-                    <span className="text-yellow-300 font-semibold">drive real growth</span> and create lasting success.
-                  </p>
-                  
-                  <p className="text-base md:text-lg">
-                    When you work with Primorpho, you're working directly with me—<span className="text-purple-300 font-semibold">Mike K.J. Elie</span>. 
-                    I bring enterprise-level experience with startup-style agility, and the personal commitment to deliver something 
-                    powerful, lasting, and uniquely yours.
-                  </p>
+                  {/* Chapter 4: Primorpho Birth */}
+                  <div className="relative group">
+                    <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-emerald-400 to-transparent rounded-full opacity-60"></div>
+                    <div className="pl-8 space-y-3">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center text-sm font-bold text-white shadow-lg">
+                          04
+                        </div>
+                        <h3 className="text-xl font-semibold text-emerald-300">Birth of Primorpho</h3>
+                      </div>
+                      <p className="text-base md:text-lg text-gray-300 leading-relaxed">
+                        After years of building enterprise-level software for a Fortune 500 company, I realized I wanted to bring that same 
+                        level of expertise and quality to entrepreneurs and businesses who deserved more than template websites. 
+                        That's when <span className="text-emerald-300 font-semibold bg-emerald-300/10 px-2 py-1 rounded">Primorpho</span> was born—to create websites that are more than 
+                        just digital placeholders, but powerful tools that <span className="text-purple-300 font-semibold">convert, inspire, and reflect vision</span>.
+                      </p>
+                      <div className="bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 border border-emerald-500/20 rounded-lg p-4 mt-4">
+                        <div className="text-emerald-300 font-semibold text-sm mb-1">Mission Statement</div>
+                        <div className="text-gray-300 text-sm italic">
+                          "Enterprise-level quality meets entrepreneurial vision—every website should be a business asset, not just a digital presence."
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Chapter 5: Today & Vision */}
+                  <div className="relative group">
+                    <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-yellow-400 to-transparent rounded-full opacity-60"></div>
+                    <div className="pl-8 space-y-3">
+                      <div className="flex items-center gap-3 mb-4">
+                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-yellow-400 to-yellow-600 flex items-center justify-center text-sm font-bold text-white shadow-lg">
+                          05
+                        </div>
+                        <h3 className="text-xl font-semibold text-yellow-300">Today & Beyond</h3>
+                      </div>
+                      <p className="text-base md:text-lg text-gray-300 leading-relaxed">
+                        Today, I specialize in both <span className="text-purple-300 font-semibold bg-purple-300/10 px-2 py-1 rounded">frontend user experiences</span> and 
+                        <span className="text-yellow-300 font-semibold bg-yellow-300/10 px-2 py-1 rounded">robust backend architectures</span>. Whether I'm building AI-powered platforms, 
+                        custom restaurant systems, or comprehensive project dashboards, I focus on 
+                        <span className="text-cyan-300 font-semibold">clean, scalable code</span> with user-first design that drives real business impact.
+                      </p>
+                      <p className="text-base md:text-lg text-gray-300 leading-relaxed">
+                        When you work with Primorpho, you're working directly with me—<span className="text-purple-300 font-semibold">Mike K.J. Elie</span>. 
+                        I bring enterprise-level experience with startup-style agility, and the personal commitment to deliver something 
+                        powerful, lasting, and uniquely yours.
+                      </p>
+                    </div>
+                  </div>
+
                 </div>
 
                 {/* Tech Stack Highlights */}
-                <div className="flex flex-wrap gap-2 pt-4">
-                  {['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'AWS', 'AI Integration'].map((tech) => (
-                    <span 
-                      key={tech}
-                      className="px-3 py-1 text-xs md:text-sm bg-gradient-to-r from-cyan-400/20 to-purple-400/20 
-                               border border-cyan-400/30 rounded-full text-cyan-300 font-medium"
-                    >
-                      {tech}
-                    </span>
-                  ))}
+                <div className="pt-6 border-t border-gray-700/30">
+                  <h4 className="text-sm font-semibold text-gray-400 mb-3">CORE TECHNOLOGIES</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {['React', 'TypeScript', 'Node.js', 'PostgreSQL', 'AWS', 'AI Integration'].map((tech) => (
+                      <span 
+                        key={tech}
+                        className="px-3 py-2 text-xs md:text-sm bg-gradient-to-r from-cyan-400/20 to-purple-400/20 
+                                 border border-cyan-400/30 rounded-full text-cyan-300 font-medium 
+                                 hover:from-cyan-400/30 hover:to-purple-400/30 transition-all duration-300"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
@@ -138,150 +229,187 @@ export default function About() {
         </div>
       </section>
 
-      {/* Main Content */}
-      <section className="pb-6 md:pb-12 px-4">
+      {/* Philosophy & Approach Section */}
+      <section className="pb-8 md:pb-16 px-4">
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6 mb-4 md:mb-8">
-            <div className="backdrop-blur-sm bg-gray-900/30 border border-cyan-300/20 rounded-lg p-4 md:p-6">
-              <h2 className="text-cyan-300 text-lg md:text-xl tracking-wide mb-3 md:mb-4 text-subheading break-words">WHAT WE DO</h2>
-              <p className="text-readable leading-relaxed text-sm md:text-base break-words">
-                We build beautiful websites that turn visitors into customers. 
-                Fast, easy to use, and designed to grow your business.
-              </p>
-            </div>
-
-            <div className="backdrop-blur-sm bg-gray-900/30 border border-purple-300/20 rounded-lg p-4 md:p-6">
-              <h2 className="text-purple-300 text-lg md:text-xl tracking-wide mb-3 md:mb-4 text-subheading break-words">HOW WE HELP</h2>
-              <p className="text-readable leading-relaxed text-sm md:text-base break-words">
-                We know how to build websites and get them found online. 
-                From start to finish - we take care of everything for you.
-              </p>
-            </div>
+          
+          {/* Section Header */}
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-emerald-300">
+                Philosophy & Approach
+              </span>
+            </h2>
+            <div className="w-24 h-1 bg-gradient-to-r from-cyan-300 via-purple-300 to-emerald-300 rounded-full mx-auto mb-6"></div>
+            <p className="text-lg text-gray-400 max-w-3xl mx-auto leading-relaxed">
+              Every project is a partnership. Every website is a story. Every line of code serves a purpose.
+            </p>
           </div>
 
-          {/* Stats Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6 md:mb-8">
-            {[
-              {
-                icon: <User className="w-8 h-8 text-cyan-300 opacity-80" />,
-                number: "7+",
-                label: "YEARS EXPERIENCE",
-                description: "Building websites",
-                color: "cyan-300"
-              },
-              {
-                icon: <Award className="w-8 h-8 text-yellow-300 opacity-80" />,
-                number: "100%",
-                label: "COMMITMENT",
-                description: "Quality guaranteed",
-                color: "yellow-300"
-              },
-              {
-                icon: <Globe className="w-8 h-8 text-purple-300 opacity-80" />,
-                number: "24H",
-                label: "RESPONSE TIME",
-                description: "Quick communication",
-                color: "purple-400"
-              }
-            ].map((stat, index) => (
-              <Card key={index} className={`glass-card bg-${stat.color}/10 border border-${stat.color}/30 p-6 text-center hover:scale-105 transition-transform duration-300`}>
-                <CardContent className="pt-6">
-                  <div className="flex justify-center mb-4">
-                    {stat.icon}
-                  </div>
-                  <div className={`text-4xl font-bold font-cyber text-${stat.color} mb-2`}>
-                    {stat.number}
-                  </div>
-                  <div className={`text-${stat.color}/80 font-cyber text-xs tracking-wider mb-1`}>
-                    {stat.label}
-                  </div>
-                  <div className="text-gray-300 text-xs">
-                    {stat.description}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
+          {/* Core Values Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+            
+            {/* Value 1: Quality */}
+            <div className="group relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 to-cyan-600/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="relative backdrop-blur-sm bg-gray-900/40 border border-cyan-300/30 rounded-xl p-6 h-full hover:border-cyan-300/50 transition-all duration-300">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center mb-4 mx-auto shadow-lg">
+                  <Award className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-cyan-300 text-center mb-3">Enterprise Quality</h3>
+                <p className="text-gray-300 text-center leading-relaxed text-sm">
+                  Every website is built with the same standards I used at Intel—performance, scalability, and reliability at the core.
+                </p>
+                <div className="mt-4 text-center">
+                  <span className="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-300 text-xs rounded-full font-medium">
+                    Fortune 500 Standards
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Value 2: Personal Touch */}
+            <div className="group relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/20 to-purple-600/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="relative backdrop-blur-sm bg-gray-900/40 border border-purple-300/30 rounded-xl p-6 h-full hover:border-purple-300/50 transition-all duration-300">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center mb-4 mx-auto shadow-lg">
+                  <User className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-purple-300 text-center mb-3">Personal Partnership</h3>
+                <p className="text-gray-300 text-center leading-relaxed text-sm">
+                  You work directly with me—no middlemen, no confusion. Your vision becomes my mission until it's perfectly realized.
+                </p>
+                <div className="mt-4 text-center">
+                  <span className="inline-block px-3 py-1 bg-purple-500/20 text-purple-300 text-xs rounded-full font-medium">
+                    Direct Collaboration
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            {/* Value 3: Growth Focus */}
+            <div className="group relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 rounded-xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="relative backdrop-blur-sm bg-gray-900/40 border border-emerald-300/30 rounded-xl p-6 h-full hover:border-emerald-300/50 transition-all duration-300 md:col-span-2 lg:col-span-1">
+                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center mb-4 mx-auto shadow-lg">
+                  <Globe className="w-6 h-6 text-white" />
+                </div>
+                <h3 className="text-xl font-bold text-emerald-300 text-center mb-3">Business Impact</h3>
+                <p className="text-gray-300 text-center leading-relaxed text-sm">
+                  Every design decision and every feature serves one goal—helping your business grow, convert better, and stand out online.
+                </p>
+                <div className="mt-4 text-center">
+                  <span className="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full font-medium">
+                    ROI Focused
+                  </span>
+                </div>
+              </div>
+            </div>
+
           </div>
 
-          {/* Skills Section */}
-          <div className="glass-card border border-cyan-400/30 p-6 mb-12">
-            <h2 className="font-cyber text-cyan-400 text-2xl tracking-wider mb-8 text-center">CORE CAPABILITIES</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Process Overview */}
+          <div className="backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-xl p-8">
+            <h3 className="text-2xl font-bold text-center mb-8">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 to-orange-300">
+                How We Work Together
+              </span>
+            </h3>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               {[
-                { title: "CUSTOM DEVELOPMENT", level: 95, color: "cyan-400" },
-                { title: "PERFORMANCE OPTIMIZATION", level: 90, color: "purple-400" },
-                { title: "SEO & MARKETING", level: 88, color: "yellow-400" },
-                { title: "MOBILE RESPONSIVE", level: 98, color: "cyan-400" },
-                { title: "SECURITY & MAINTENANCE", level: 92, color: "purple-400" },
-                { title: "USER EXPERIENCE", level: 94, color: "yellow-400" }
-              ].map((skill, index) => (
-                <div key={index} className={`glass-card bg-${skill.color}/10 border border-${skill.color}/30 p-4 text-center`}>
-                  <h3 className={`font-cyber text-${skill.color} text-sm tracking-wider mb-2`}>
-                    {skill.title}
-                  </h3>
-                  <div className={`text-2xl font-bold font-cyber text-${skill.color} mb-2`}>
-                    {skill.level}%
+                {
+                  step: "01",
+                  title: "Deep Discovery",
+                  description: "We start with understanding your business, goals, and vision. No assumptions—just thoughtful questions and careful listening.",
+                  color: "yellow-400",
+                  icon: "🎯"
+                },
+                {
+                  step: "02", 
+                  title: "Strategic Design",
+                  description: "Every element is designed with purpose—from user flow to visual hierarchy, ensuring your website works as hard as you do.",
+                  color: "orange-400",
+                  icon: "🎨"
+                },
+                {
+                  step: "03",
+                  title: "Powerful Launch",
+                  description: "We don't just launch and leave. You get ongoing support, optimization recommendations, and a partner in your success.",
+                  color: "red-400",
+                  icon: "🚀"
+                }
+              ].map((item, index) => (
+                <div key={index} className="text-center relative">
+                  <div className="relative mb-6">
+                    <div className={`w-16 h-16 rounded-full flex items-center justify-center mx-auto shadow-lg ${
+                      item.color === 'yellow-400' ? 'bg-gradient-to-br from-yellow-400 to-yellow-400/70' :
+                      item.color === 'orange-400' ? 'bg-gradient-to-br from-orange-400 to-orange-400/70' :
+                      'bg-gradient-to-br from-red-400 to-red-400/70'
+                    }`}>
+                      <span className="text-2xl">{item.icon}</span>
+                    </div>
+                    <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gray-800 border-2 border-gray-700 flex items-center justify-center">
+                      <span className={`text-xs font-bold ${
+                        item.color === 'yellow-400' ? 'text-yellow-400' :
+                        item.color === 'orange-400' ? 'text-orange-400' :
+                        'text-red-400'
+                      }`}>{item.step}</span>
+                    </div>
                   </div>
-                  <div className="w-full bg-gray-700 rounded-full h-1">
-                    <div 
-                      className={`bg-${skill.color} h-1 rounded-full transition-all duration-1000`}
-                      style={{ width: `${skill.level}%` }}
-                    ></div>
-                  </div>
+                  <h4 className={`text-lg font-bold mb-3 ${
+                    item.color === 'yellow-400' ? 'text-yellow-400' :
+                    item.color === 'orange-400' ? 'text-orange-400' :
+                    'text-red-400'
+                  }`}>{item.title}</h4>
+                  <p className="text-gray-300 text-sm leading-relaxed">{item.description}</p>
                 </div>
               ))}
-            </div>
-          </div>
-
-          {/* CTA Section */}
-          <div className="text-center glass-card border border-cyan-400/30 p-12">
-            <h2 className="text-4xl font-bold mb-6 font-cyber-clean">
-              READY TO GET STARTED?
-            </h2>
-            <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
-              Let's discuss your vision and create something <span className="text-cyan-400">exceptional</span> together.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
-              <Button size="lg" className="cyber-button glow-primary bg-cyan-400/20 border-cyan-400 text-cyan-400 hover:bg-cyan-400/30 font-cyber px-8 py-4" asChild>
-                <Link href="/book-consultation">
-                  <ArrowRight className="w-5 h-5 mr-2" />
-                  LET'S BUILD SOMETHING EXCEPTIONAL
-                </Link>
-              </Button>
-              <Button size="lg" className="cyber-button bg-purple-500/20 border-purple-500 text-purple-400 hover:bg-purple-500/30 font-cyber px-8 py-4" asChild>
-                <Link href="/portfolio">VIEW PORTFOLIO</Link>
-              </Button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Bottom Navigation */}
-      <section className="py-16 px-4">
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="glass-card border border-cyan-400/30 p-6">
-              <h3 className="font-cyber text-cyan-400 text-lg tracking-wider mb-4">Primorpho</h3>
-              <p className="text-gray-300 text-sm mb-4">Neural web solutions for the future</p>
+      {/* Call-to-Action Section */}
+      <section className="pb-12 md:pb-16 px-4">
+        <div className="max-w-4xl mx-auto">
+          <div className="backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-xl p-8 md:p-12 text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-6">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300">
+                Ready to Bring Your Vision to Life?
+              </span>
+            </h2>
+            <p className="text-lg text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+              Let's have a conversation about your project. No pressure, no sales pitch—just an honest discussion about how we can create something exceptional together.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button size="lg" className="backdrop-blur-sm bg-cyan-400/20 border border-cyan-400/30 text-cyan-300 hover:bg-cyan-400/30 hover:border-cyan-400/50 transition-all duration-300 px-8 py-4" asChild>
+                <Link href="/contact">
+                  <ArrowRight className="w-5 h-5 mr-2" />
+                  Start the Conversation
+                </Link>
+              </Button>
+              <Button size="lg" variant="outline" className="backdrop-blur-sm bg-purple-400/10 border border-purple-400/30 text-purple-300 hover:bg-purple-400/20 hover:border-purple-400/50 transition-all duration-300 px-8 py-4" asChild>
+                <Link href="/portfolio">
+                  See My Work
+                </Link>
+              </Button>
             </div>
             
-            <div className="glass-card border border-cyan-400/30 p-6">
-              <h3 className="font-cyber text-cyan-400 text-lg tracking-wider mb-4">Services</h3>
-              <ul className="space-y-2 text-gray-300 text-sm">
-                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Essential Presence - $3,500</Link></li>
-                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Business Engine - $6,000</Link></li>
-                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Custom Enterprise - $9,500+</Link></li>
-              </ul>
-            </div>
-            
-            <div className="glass-card border border-cyan-400/30 p-6">
-              <h3 className="font-cyber text-yellow-400 text-lg tracking-wider mb-4">Navigation</h3>
-              <ul className="space-y-2 text-gray-300 text-sm">
-                <li><Link href="/" className="hover:text-cyan-400 transition-colors">Home</Link></li>
-                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Services</Link></li>
-                <li><Link href="/portfolio" className="hover:text-cyan-400 transition-colors">Portfolio</Link></li>
-                <li><Link href="/contact" className="hover:text-cyan-400 transition-colors">Contact</Link></li>
-              </ul>
+            {/* Quick Stats */}
+            <div className="grid grid-cols-3 gap-8 mt-12 pt-8 border-t border-gray-700/30">
+              <div className="text-center">
+                <div className="text-2xl md:text-3xl font-bold text-cyan-300 mb-1">7+</div>
+                <div className="text-sm text-gray-400">Years Experience</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl md:text-3xl font-bold text-purple-300 mb-1">24H</div>
+                <div className="text-sm text-gray-400">Response Time</div>
+              </div>
+              <div className="text-center">
+                <div className="text-2xl md:text-3xl font-bold text-yellow-300 mb-1">100%</div>
+                <div className="text-sm text-gray-400">Commitment</div>
+              </div>
             </div>
           </div>
         </div>
