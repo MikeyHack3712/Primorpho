@@ -139,11 +139,11 @@ export default function About() {
                       </div>
                       <p className="text-base md:text-lg text-gray-300 leading-relaxed">
                         Armed with my Computer Science degree and that relentless hunger to learn and build, I landed at 
-                        <span className="text-blue-300 font-semibold bg-blue-300/10 px-2 py-1 rounded">Intel Corporation</span>, 
+                        <span className="text-blue-300 font-semibold bg-blue-300/10 px-2 py-1 rounded"> Intel Corporation</span>, 
                         where I spent 6 incredible years working my way up from entry-level to senior Graphics Software Engineer. 
-                        At Intel, I contributed to <span className="text-purple-300 font-semibold">performance-driven, visually complex software</span> 
+                        At Intel, I contributed to <span className="text-purple-300 font-semibold">performance-driven, visually complex software </span> 
                         that shipped globally, collaborating with some of the sharpest minds in tech and learning what it truly means to 
-                        <span className="text-yellow-300 font-semibold">build at scale</span>.
+                        <span className="text-yellow-300 font-semibold"> build at scale</span>.
                       </p>
                       <div className="grid grid-cols-2 gap-3 mt-4">
                         <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 text-center">
@@ -197,7 +197,7 @@ export default function About() {
                         Today, I specialize in both <span className="text-purple-300 font-semibold bg-purple-300/10 px-2 py-1 rounded">frontend user experiences</span> and 
                         <span className="text-yellow-300 font-semibold bg-yellow-300/10 px-2 py-1 rounded">robust backend architectures</span>. Whether I'm building AI-powered platforms, 
                         custom restaurant systems, or comprehensive project dashboards, I focus on 
-                        <span className="text-cyan-300 font-semibold">clean, scalable code</span> with user-first design that drives real business impact.
+                        <span className="text-cyan-300 font-semibold"> clean, scalable code</span> with user-first design that drives real business impact.
                       </p>
                       <p className="text-base md:text-lg text-gray-300 leading-relaxed">
                         When you work with Primorpho, you're working directly with me—<span className="text-purple-300 font-semibold">Mike K.J. Elie</span>. 
