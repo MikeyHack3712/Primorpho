@@ -48,6 +48,15 @@
     /* Prevent zoom on mobile input focus */
     -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
+    
+    /* ABSOLUTE NO HYPHENATION - UNIVERSAL RULE */
+    word-break: normal !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    -moz-hyphens: none !important;
+    -ms-hyphens: none !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
   }
   
   /* Prevent zoom on input focus for mobile */
@@ -81,6 +90,36 @@
     -webkit-touch-callout: none;
     -webkit-text-size-adjust: 100%;
     touch-action: manipulation;
+    
+    /* ABSOLUTE NO HYPHENATION - BODY LEVEL */
+    word-break: normal !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    -moz-hyphens: none !important;
+    -ms-hyphens: none !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+  }
+
+  /* COMPREHENSIVE NO-HYPHENATION FOR ALL TEXT ELEMENTS */
+  body *,
+  html *,
+  p, h1, h2, h3, h4, h5, h6, 
+  a, span, div, button, li, td, th, label, 
+  input, textarea, select, option,
+  .text-sm, .text-base, .text-lg, .text-xl, .text-2xl, .text-3xl, .text-4xl, .text-5xl, .text-6xl,
+  [class*="text-"], [class*="font-"], [class*="title"], [class*="heading"],
+  .cyber-button, .glass-button, .btn, button[type],
+  nav, nav *, header, header *, footer, footer *,
+  article, article *, section, section *, main, main *,
+  .card, .card *, .modal, .modal *, .tooltip, .tooltip * {
+    word-break: normal !important;
+    hyphens: none !important;
+    -webkit-hyphens: none !important;
+    -moz-hyphens: none !important;
+    -ms-hyphens: none !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
   }
 
   /* Global text formatting to prevent word breaking and hyphenation */
@@ -1582,7 +1621,10 @@ p {
 }
 
 /* Override any conflicting Tailwind utilities */
-.break-words {
+.break-words,
+.break-all,
+.break-normal,
+.text-break {
   word-break: normal !important;
   overflow-wrap: break-word !important;
   word-wrap: break-word !important;
@@ -1590,4 +1632,58 @@ p {
   -webkit-hyphens: none !important;
   -moz-hyphens: none !important;
   -ms-hyphens: none !important;
+}
+
+/* NUCLEAR OPTION - ABSOLUTE NO HYPHENATION EVERYWHERE */
+/* This rule supersedes ALL other CSS and ensures NO text is EVER hyphenated */
+body, body *, html *, 
+*::before, *::after,
+*[class], *[id],
+div, span, p, h1, h2, h3, h4, h5, h6,
+a, button, input, textarea, select, option, label,
+li, ul, ol, dl, dt, dd,
+table, tr, td, th, thead, tbody, tfoot,
+section, article, aside, header, footer, nav, main,
+.container, .row, .col, .card, .modal, .tooltip, .dropdown,
+[class*="text"], [class*="font"], [class*="title"], [class*="heading"], [class*="label"],
+[class*="btn"], [class*="button"], [class*="link"], [class*="nav"], [class*="menu"] {
+  word-break: normal !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  -moz-hyphens: none !important;
+  -ms-hyphens: none !important;
+  -o-hyphens: none !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+  -webkit-word-break: normal !important;
+  -moz-word-break: normal !important;
+  -ms-word-break: normal !important;
+}
+
+/* Force no hyphenation on pseudo-elements too */
+*::before, *::after {
+  word-break: normal !important;
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  -moz-hyphens: none !important;
+  -ms-hyphens: none !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
+}
+
+/* Ensure inherited styles don't override our rules */
+* {
+  hyphens: inherit !important;
+  word-break: inherit !important;
+  overflow-wrap: inherit !important;
+}
+
+html {
+  hyphens: none !important;
+  -webkit-hyphens: none !important;
+  -moz-hyphens: none !important;
+  -ms-hyphens: none !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  word-wrap: break-word !important;
 }
