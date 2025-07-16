@@ -1,7 +1,7 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
-import { ArrowRight, User, Award, Globe } from "lucide-react";
+import { ArrowRight, User, Award, Globe, Target, Palette, Rocket, Cpu, Code, Zap } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 import profileImage from "@assets/L1000238_1752546011593.jpg";
 
@@ -323,21 +323,21 @@ export default function About() {
                   title: "Deep Discovery",
                   description: "We start with understanding your business, goals, and vision. No assumptions—just thoughtful questions and careful listening.",
                   color: "yellow-400",
-                  icon: "🎯"
+                  icon: <Target className="w-6 h-6 text-white" />
                 },
                 {
                   step: "02", 
                   title: "Strategic Design",
                   description: "Every element is designed with purpose—from user flow to visual hierarchy, ensuring your website works as hard as you do.",
                   color: "orange-400",
-                  icon: "🎨"
+                  icon: <Palette className="w-6 h-6 text-white" />
                 },
                 {
                   step: "03",
                   title: "Powerful Launch",
                   description: "We don't just launch and leave. You get ongoing support, optimization recommendations, and a partner in your success.",
                   color: "red-400",
-                  icon: "🚀"
+                  icon: <Rocket className="w-6 h-6 text-white" />
                 }
               ].map((item, index) => (
                 <div key={index} className="text-center relative">
@@ -347,7 +347,7 @@ export default function About() {
                       item.color === 'orange-400' ? 'bg-gradient-to-br from-orange-400 to-orange-400/70' :
                       'bg-gradient-to-br from-red-400 to-red-400/70'
                     }`}>
-                      <span className="text-2xl">{item.icon}</span>
+                      {item.icon}
                     </div>
                     <div className="absolute -top-2 -right-2 w-8 h-8 rounded-full bg-gray-800 border-2 border-gray-700 flex items-center justify-center">
                       <span className={`text-xs font-bold ${

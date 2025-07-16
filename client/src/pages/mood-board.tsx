@@ -608,7 +608,7 @@ export default function MoodBoard() {
                     <Card className="glass-card border border-cyan-300/20">
                       <CardContent className="p-4 text-center">
                         <div className="w-12 h-12 bg-cyan-300/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                          <span className="text-2xl">🎯</span>
+                          <Target className="w-6 h-6 text-cyan-300" />
                         </div>
                         <h3 className="font-semibold text-cyan-300 mb-2">Strategy Session</h3>
                         <p className="text-sm text-readable">Discuss your vision and define project scope</p>
@@ -618,7 +618,7 @@ export default function MoodBoard() {
                     <Card className="glass-card border border-purple-300/20">
                       <CardContent className="p-4 text-center">
                         <div className="w-12 h-12 bg-purple-300/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                          <span className="text-2xl">⚡</span>
+                          <Zap className="w-6 h-6 text-purple-300" />
                         </div>
                         <h3 className="font-semibold text-purple-300 mb-2">Custom Development</h3>
                         <p className="text-sm text-readable">Handcrafted code tailored to your brand</p>
@@ -628,7 +628,7 @@ export default function MoodBoard() {
                     <Card className="glass-card border border-yellow-300/20">
                       <CardContent className="p-4 text-center">
                         <div className="w-12 h-12 bg-yellow-300/20 rounded-full flex items-center justify-center mx-auto mb-3">
-                          <span className="text-2xl">🚀</span>
+                          <Rocket className="w-6 h-6 text-yellow-300" />
                         </div>
                         <h3 className="font-semibold text-yellow-300 mb-2">Launch & Scale</h3>
                         <p className="text-sm text-readable">Deploy and optimize for growth</p>
