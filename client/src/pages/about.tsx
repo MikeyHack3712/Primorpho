@@ -111,7 +111,7 @@ export default function About() {
                         Everything changed when I moved to the <span className="text-cyan-300 font-semibold bg-cyan-300/10 px-2 py-1 rounded">United States</span>. 
                         Suddenly, I had access to stable electricity, high-speed internet, and my first real computer. 
                         I pursued a <span className="text-blue-300 font-semibold bg-blue-300/10 px-2 py-1 rounded">Bachelor's degree in Computer Science</span>, 
-                        which gave me the theoretical foundation, but my true passion ignited spending countless hours 
+                        which gave me the theoretical foundation, but my true passion ignited when spending countless hours 
                         beyond the classroom—teaching myself to build real software and falling in love with the power of technology to solve problems.
                       </p>
                       <div className="flex gap-4 mt-4">
