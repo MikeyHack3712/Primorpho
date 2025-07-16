@@ -13,16 +13,15 @@ export default function About() {
       {/* Header Section */}
       <section className="pt-20 md:pt-24 pb-4 md:pb-8 px-4">
         <div className="max-w-6xl mx-auto text-center">
-
           
           <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title break-words">
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">ABOUT</span>
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">PRIMORPHO</span>
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">MEET MIKE</span>
+            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">K.J. ELIE</span>
           </h1>
           
           <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-4 md:p-6 mb-4 md:mb-8">
             <p className="text-lg md:text-xl text-readable leading-relaxed break-words">
-              We build websites that help your business <span className="text-cyan-300 font-semibold">grow</span>.
+              Founder of Primorpho | Full-Stack Engineer | <span className="text-cyan-300 font-semibold">Creative Technologist</span>
             </p>
           </div>
         </div>
@@ -65,7 +64,7 @@ export default function About() {
                 <div>
                   <h2 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4">
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
-                      Meet Mike K.J. Elie
+                      The Journey Begins
                     </span>
                   </h2>
                   <div className="w-16 h-1 bg-gradient-to-r from-cyan-300 to-purple-300 rounded-full mb-4 md:mb-6"></div>
@@ -73,49 +72,51 @@ export default function About() {
 
                 <div className="space-y-4 text-gray-300 leading-relaxed">
                   <p className="text-base md:text-lg">
-                    Hi, I'm <span className="text-cyan-300 font-semibold">Mike K.J. Elie</span>, a full-stack engineer with over 7 years of experience. 
-                    I was born and raised in <span className="text-purple-300 font-semibold">Haiti</span>, where access to technology was limited, 
-                    electricity came and went, and the internet was almost non-existent.
+                    I grew up in <span className="text-purple-300 font-semibold">Haiti</span>, where electricity was a luxury that came and went, 
+                    internet was almost non-existent, and technology felt like something from another world. While kids in other countries 
+                    were growing up with computers, I was learning to make the most of what little we had.
                   </p>
                   
                   <p className="text-base md:text-lg">
-                    Everything changed when I moved to the <span className="text-cyan-300 font-semibold">U.S.</span>
-                    With access to stable electricity, high-speed internet, and a computer, I immersed myself in the digital world—teaching 
-                    myself to code and falling in love with the power of software. That hunger to build turned into a 
-                    <span className="text-yellow-300 font-semibold"> profession</span>.
+                    Everything changed when I moved to the <span className="text-cyan-300 font-semibold">United States</span>. 
+                    Suddenly, I had access to stable electricity, high-speed internet, and my first real computer. 
+                    That's when I discovered my passion for <span className="text-yellow-300 font-semibold">coding</span>—spending countless hours 
+                    teaching myself to build software and falling in love with the power of technology to solve problems.
                   </p>
 
                   <p className="text-base md:text-lg">
-                    I spent 6 years at <span className="text-cyan-300 font-semibold">Intel Corporation</span>, where I worked my way up from 
-                    entry-level to senior-level roles as a Graphics Software Engineer. While there, I contributed to developing 
-                    <span className="text-purple-300 font-semibold"> performance-driven, visually complex software</span> that shipped globally, 
-                    collaborating with some of the sharpest minds in tech. This experience sharpened my problem-solving skills and taught me 
-                    what it means to <span className="text-yellow-300 font-semibold">build at scale</span>.
+                    That hunger to learn and build eventually led me to <span className="text-cyan-300 font-semibold">Intel Corporation</span>, 
+                    where I spent 6 incredible years working my way up from entry-level to senior Graphics Software Engineer. 
+                    At Intel, I contributed to <span className="text-purple-300 font-semibold">performance-driven, visually complex software</span> 
+                    that shipped globally, collaborating with some of the sharpest minds in tech and learning what it truly means to 
+                    <span className="text-yellow-300 font-semibold">build at scale</span>.
                   </p>
                   
                   <p className="text-base md:text-lg">
-                    Now, I specialize in crafting digital solutions that bridge the gap between innovation and real business outcomes. 
-                    My journey spans from <span className="text-purple-300 font-semibold">frontend user experiences</span> to 
-                    <span className="text-yellow-300 font-semibold"> robust backend architectures</span>, ensuring every project 
-                    delivers both visual appeal and powerful functionality.
+                    After years of building enterprise-level software for a Fortune 500 company, I realized I wanted to bring that same 
+                    level of expertise and quality to entrepreneurs and businesses who deserved more than template websites. 
+                    That's when <span className="text-cyan-300 font-semibold">Primorpho</span> was born—to create websites that are more than 
+                    just digital placeholders, but powerful tools that <span className="text-purple-300 font-semibold">convert, inspire, and reflect vision</span>.
                   </p>
 
                   <p className="text-base md:text-lg">
-                    I believe in writing <span className="text-cyan-300 font-semibold">clean, scalable code</span> and building solutions 
-                    that put the user first. Whether I'm creating an AI-powered platform, a custom restaurant ordering system, or a project 
-                    management dashboard, I lead every build with <span className="text-purple-300 font-semibold">excellence and innovation</span>.
+                    Today, I specialize in both <span className="text-purple-300 font-semibold">frontend user experiences</span> and 
+                    <span className="text-yellow-300 font-semibold">robust backend architectures</span>. Whether I'm building AI-powered platforms, 
+                    custom restaurant systems, or comprehensive project dashboards, I focus on 
+                    <span className="text-cyan-300 font-semibold">clean, scalable code</span> with user-first design that drives real business impact.
                   </p>
 
                   <p className="text-base md:text-lg">
-                    Beyond the code, I'm passionate about helping entrepreneurs and businesses transform their online presence into their 
-                    greatest asset. Every website I create is designed not just to look good—but to 
-                    <span className="text-yellow-300 font-semibold"> drive real growth and success</span>.
+                    My approach is <span className="text-cyan-300 font-semibold">human-centered, tech-driven, and growth-focused</span>. 
+                    I believe in delivering quality-driven solutions that help entrepreneurs and businesses transform their online presence 
+                    into their greatest asset. Every project I take on is designed not just to look exceptional—but to 
+                    <span className="text-yellow-300 font-semibold">drive real growth</span> and create lasting success.
                   </p>
                   
                   <p className="text-base md:text-lg">
-                    When you work with <span className="text-cyan-300 font-semibold">Primorpho</span>, you're working directly with me — 
-                    <span className="text-purple-300 font-semibold">Mike K.J. Elie</span>. I bring enterprise-level experience, startup-style 
-                    agility, and the personal commitment to deliver something powerful and lasting.
+                    When you work with Primorpho, you're working directly with me—<span className="text-purple-300 font-semibold">Mike K.J. Elie</span>. 
+                    I bring enterprise-level experience with startup-style agility, and the personal commitment to deliver something 
+                    powerful, lasting, and uniquely yours.
                   </p>
                 </div>
 
@@ -235,16 +236,16 @@ export default function About() {
           {/* CTA Section */}
           <div className="text-center glass-card border border-cyan-400/30 p-12">
             <h2 className="text-4xl font-bold mb-6 font-cyber-clean">
-              READY TO COLLABORATE?
+              READY TO GET STARTED?
             </h2>
             <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
-              Let's discuss your project and create something <span className="text-cyan-400">extraordinary</span> together.
+              Let's discuss your vision and create something <span className="text-cyan-400">exceptional</span> together.
             </p>
             <div className="flex flex-col sm:flex-row gap-6 justify-center">
               <Button size="lg" className="cyber-button glow-primary bg-cyan-400/20 border-cyan-400 text-cyan-400 hover:bg-cyan-400/30 font-cyber px-8 py-4" asChild>
-                <Link href="/contact">
+                <Link href="/book-consultation">
                   <ArrowRight className="w-5 h-5 mr-2" />
-                  START PROJECT
+                  LET'S BUILD SOMETHING EXCEPTIONAL
                 </Link>
               </Button>
               <Button size="lg" className="cyber-button bg-purple-500/20 border-purple-500 text-purple-400 hover:bg-purple-500/30 font-cyber px-8 py-4" asChild>
