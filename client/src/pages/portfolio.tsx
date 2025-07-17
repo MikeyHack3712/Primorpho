@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowRight, ExternalLink, Code, TrendingUp, Zap } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
+import tropiKreyolImage from "../assets/tropi-kreyol-flavors.svg";
 
 
 export default function Portfolio() {
@@ -14,7 +15,7 @@ export default function Portfolio() {
       metrics: { orders: "+220%", bookings: "+145%", speed: "0.8s" },
       tech: ["React", "Stripe", "Firebase"],
       color: "yellow-300",
-      image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=600&h=400&fit=crop&crop=center",
+      image: tropiKreyolImage,
       liveUrl: "https://tropikreyolflavors.com",
       features: ["Online Ordering", "Reservation System", "Menu Management", "Payment Integration"]
     },

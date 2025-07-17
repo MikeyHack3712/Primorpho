@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ArrowRight, Clock, CheckCircle, Zap } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
+import tropiKreyolImage from "../assets/tropi-kreyol-flavors.svg";
 
 
 export default function Home() {
@@ -279,7 +280,7 @@ export default function Home() {
               {
                 title: "TROPI KREYOL FLAVORS",
                 category: "Restaurant",
-                image: "https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?w=600&h=400&fit=crop",
+                image: tropiKreyolImage,
                 results: "+220% Online Orders"
               },
               {
