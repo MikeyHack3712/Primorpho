@@ -10,6 +10,7 @@ import {
   slotReservationFormSchema,
   auditFormSchema,
   moodBoardFormSchema,
+  consultationFormSchema,
   clientLoginSchema,
   createClientSchema,
   projectNoteSchema,
@@ -251,6 +252,154 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(400).json({ 
         success: false, 
         error: error.message || "Failed to book consultation" 
+      });
+    }
+  });
+
+  // Consultation API routes
+  app.post('/api/consultations', rateLimit(5, 60000), async (req, res) => {
+    try {
+      const validatedData = consultationFormSchema.parse(req.body);
+      
+      // Convert preferredDate from string to Date object
+      const consultationData = {
+        ...validatedData,
+        preferredDate: validatedData.preferredDate ? new Date(validatedData.preferredDate) : null,
+      };
+      
+      const consultation = await storage.createConsultation(consultationData);
+      
+      // Send email notification
+      const emailSubject = `New Consultation Request - ${consultation.consultationType}`;
+      const emailContent = `
+        <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff; color: #1a1a1a;">
+          <div style="background: linear-gradient(135deg, #0ea5e9 0%, #8b5cf6 100%); padding: 40px; text-align: center;">
+            <h1 style="color: #ffffff; font-size: 28px; margin: 0; font-weight: 700;">New Consultation Request</h1>
+            <p style="color: #e0e7ff; margin: 10px 0 0 0; font-size: 16px;">Primorpho - Custom Web Development</p>
+          </div>
+          
+          <div style="padding: 40px;">
+            <div style="background: #dbeafe; border: 2px solid #3b82f6; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
+              <h3 style="color: #1e40af; font-size: 18px; margin: 0 0 15px 0; font-weight: 600;">📋 Client Information</h3>
+              <p style="color: #1e40af; margin: 0 0 5px 0;"><strong>Name:</strong> ${consultation.name}</p>
+              <p style="color: #1e40af; margin: 0 0 5px 0;"><strong>Email:</strong> ${consultation.email}</p>
+              <p style="color: #1e40af; margin: 0 0 5px 0;"><strong>Phone:</strong> ${consultation.phone || 'Not provided'}</p>
+              <p style="color: #1e40af; margin: 0;"><strong>Company:</strong> ${consultation.company || 'Not provided'}</p>
+            </div>
+
+            <div style="background: #fef3c7; border: 2px solid #f59e0b; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
+              <h3 style="color: #92400e; font-size: 18px; margin: 0 0 15px 0; font-weight: 600;">💼 Consultation Details</h3>
+              <p style="color: #92400e; margin: 0 0 5px 0;"><strong>Type:</strong> ${consultation.consultationType}</p>
+              <p style="color: #92400e; margin: 0 0 5px 0;"><strong>Preferred Date:</strong> ${consultation.preferredDate ? consultation.preferredDate.toDateString() : 'Not specified'}</p>
+              <p style="color: #92400e; margin: 0 0 5px 0;"><strong>Preferred Time:</strong> ${consultation.preferredTime || 'Not specified'}</p>
+              <p style="color: #92400e; margin: 0 0 5px 0;"><strong>Budget:</strong> ${consultation.budget || 'Not specified'}</p>
+              <p style="color: #92400e; margin: 0;"><strong>Timeline:</strong> ${consultation.timeline || 'Not specified'}</p>
+            </div>
+
+            ${consultation.projectDetails ? `
+            <div style="background: #f3e8ff; border: 2px solid #8b5cf6; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
+              <h3 style="color: #6b21a8; font-size: 18px; margin: 0 0 15px 0; font-weight: 600;">📝 Project Details</h3>
+              <p style="color: #6b21a8; margin: 0; white-space: pre-wrap;">${consultation.projectDetails}</p>
+            </div>
+            ` : ''}
+
+            ${consultation.currentWebsite ? `
+            <div style="background: #ecfdf5; border: 2px solid #10b981; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
+              <h3 style="color: #047857; font-size: 18px; margin: 0 0 15px 0; font-weight: 600;">🌐 Current Website</h3>
+              <p style="color: #047857; margin: 0;"><a href="${consultation.currentWebsite}" style="color: #047857; text-decoration: underline;">${consultation.currentWebsite}</a></p>
+            </div>
+            ` : ''}
+
+            ${consultation.goals ? `
+            <div style="background: #fef2f2; border: 2px solid #ef4444; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
+              <h3 style="color: #dc2626; font-size: 18px; margin: 0 0 15px 0; font-weight: 600;">🎯 Goals</h3>
+              <p style="color: #dc2626; margin: 0; white-space: pre-wrap;">${consultation.goals}</p>
+            </div>
+            ` : ''}
+
+            <div style="background: #fef3c7; border: 2px solid #f59e0b; border-radius: 8px; padding: 20px; margin-bottom: 30px;">
+              <h3 style="color: #92400e; font-size: 18px; margin: 0 0 10px 0; font-weight: 600;">⚡ Action Required</h3>
+              <p style="color: #92400e; margin: 0; font-weight: 500;">Schedule consultation call and send calendar invite to client.</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      await sendEmailViaGmail({
+        to: 'info@primorpho.com',
+        subject: emailSubject,
+        html: emailContent
+      });
+
+      res.json({ 
+        success: true, 
+        message: "Consultation request submitted successfully! We'll be in touch within 24 hours.",
+        consultation: consultation
+      });
+
+    } catch (error: any) {
+      console.error("Consultation creation error:", error);
+      res.status(400).json({ 
+        success: false, 
+        error: error.message || "Failed to create consultation request" 
+      });
+    }
+  });
+
+  // Get all consultations (admin only)
+  app.get('/api/consultations', requireAdminAuth, async (req, res) => {
+    try {
+      const consultations = await storage.getConsultations();
+      res.json({ success: true, consultations });
+    } catch (error: any) {
+      console.error("Get consultations error:", error);
+      res.status(500).json({ 
+        success: false, 
+        error: error.message || "Failed to fetch consultations" 
+      });
+    }
+  });
+
+  // Get consultation by ID
+  app.get('/api/consultations/:id', requireAdminAuth, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const consultation = await storage.getConsultationById(id);
+      
+      if (!consultation) {
+        return res.status(404).json({ 
+          success: false, 
+          error: "Consultation not found" 
+        });
+      }
+      
+      res.json({ success: true, consultation });
+    } catch (error: any) {
+      console.error("Get consultation error:", error);
+      res.status(500).json({ 
+        success: false, 
+        error: error.message || "Failed to fetch consultation" 
+      });
+    }
+  });
+
+  // Update consultation status/notes
+  app.patch('/api/consultations/:id', requireAdminAuth, async (req, res) => {
+    try {
+      const id = parseInt(req.params.id);
+      const updates = req.body;
+      
+      await storage.updateConsultation(id, updates);
+      
+      res.json({ 
+        success: true, 
+        message: "Consultation updated successfully" 
+      });
+    } catch (error: any) {
+      console.error("Update consultation error:", error);
+      res.status(500).json({ 
+        success: false, 
+        error: error.message || "Failed to update consultation" 
       });
     }
   });

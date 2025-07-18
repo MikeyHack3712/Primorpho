@@ -2,25 +2,43 @@ import { useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, Clock, Video, Mail, CheckCircle, Zap } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Calendar, Clock, Video, Mail, CheckCircle, Zap, User, Building, Phone, Globe, Target, DollarSign, CalendarDays } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { consultationFormSchema } from "@shared/schema";
+import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { z } from "zod";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
+type ConsultationFormData = z.infer<typeof consultationFormSchema>;
+
 export default function BookConsultation() {
-  const [selectedTime, setSelectedTime] = useState<string>("");
-  const [consultationType, setConsultationType] = useState<string>("");
-  const [isBooking, setIsBooking] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const timeSlots = [
-    { id: "9am", label: "9:00 AM EST", available: true },
-    { id: "10am", label: "10:00 AM EST", available: false },
-    { id: "11am", label: "11:00 AM EST", available: true },
-    { id: "2pm", label: "2:00 PM EST", available: true },
-    { id: "3pm", label: "3:00 PM EST", available: true },
-    { id: "4pm", label: "4:00 PM EST", available: false },
-  ];
+  const form = useForm<ConsultationFormData>({
+    resolver: zodResolver(consultationFormSchema),
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      company: "",
+      consultationType: "",
+      preferredDate: "",
+      preferredTime: "",
+      projectDetails: "",
+      budget: "",
+      timeline: "",
+      currentWebsite: "",
+      goals: "",
+    },
+  });
 
   const consultationTypes = [
     {
@@ -49,53 +67,66 @@ export default function BookConsultation() {
     },
   ];
 
-  const handleBooking = async () => {
-    if (!consultationType || !selectedTime) {
-      toast({
-        title: "Missing Information",
-        description: "Please select both a consultation type and time slot.",
-        variant: "destructive",
-      });
-      return;
-    }
+  const timeSlots = [
+    "9:00 AM EST",
+    "10:00 AM EST", 
+    "11:00 AM EST",
+    "1:00 PM EST",
+    "2:00 PM EST",
+    "3:00 PM EST",
+    "4:00 PM EST",
+  ];
 
-    setIsBooking(true);
+  const budgetRanges = [
+    "Under $5,000",
+    "$5,000 - $10,000",
+    "$10,000 - $25,000",
+    "$25,000 - $50,000",
+    "$50,000+",
+    "Let's discuss"
+  ];
+
+  const timelineOptions = [
+    "ASAP",
+    "Within 1 month",
+    "Within 3 months",
+    "Within 6 months",
+    "I'm flexible"
+  ];
+
+  const onSubmit = async (data: ConsultationFormData) => {
+    setIsSubmitting(true);
     
     try {
-      const selectedConsultation = consultationTypes.find(t => t.id === consultationType);
-      const selectedSlot = timeSlots.find(t => t.id === selectedTime);
-      
-      // Make API call to book the consultation
-      const result = await apiRequest("/api/book-consultation", {
+      const result = await apiRequest("/api/consultations", {
         method: "POST",
-        body: JSON.stringify({
-          consultationType,
-          selectedTime,
-        }),
+        body: JSON.stringify(data),
       });
-      
+
       if (result.success) {
         toast({
-          title: "Booking Confirmed!",
-          description: `Your ${selectedConsultation?.name} for ${selectedSlot?.label} has been booked. You'll receive a confirmation email shortly.`,
+          title: "Consultation Booked!",
+          description: result.message,
         });
         
-        // Reset the form
-        setConsultationType("");
-        setSelectedTime("");
+        // Reset form
+        form.reset();
       } else {
-        throw new Error(result.error || "Booking failed");
+        toast({
+          title: "Booking Failed",
+          description: result.error || "Failed to book consultation. Please try again.",
+          variant: "destructive",
+        });
       }
-      
     } catch (error: any) {
-      console.error("Booking error:", error);
+      console.error("Consultation booking error:", error);
       toast({
-        title: "Booking Failed",
-        description: error.message || "There was an error booking your consultation. Please try again or contact us directly.",
+        title: "Error",
+        description: "An unexpected error occurred. Please try again.",
         variant: "destructive",
       });
     } finally {
-      setIsBooking(false);
+      setIsSubmitting(false);
     }
   };
 
@@ -165,178 +196,339 @@ export default function BookConsultation() {
         </div>
       </section>
 
-      {/* Booking Interface */}
+      {/* Consultation Form */}
       <section className="py-20 relative z-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Consultation Types */}
-            <div>
-              <h2 className="text-3xl font-bold mb-8 text-gray-300">
-                SELECT <span className="text-yellow-400">CONSULTATION TYPE</span>
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="backdrop-blur-sm bg-gray-900/50 border border-gray-700/50 rounded-lg p-8">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl font-bold text-gray-300 mb-4">
+                Schedule Your <span className="text-cyan-400">Consultation</span>
               </h2>
-              
-              <div className="space-y-6">
-                {consultationTypes.map((type) => (
-                  <Card 
-                    key={type.id}
-                    className={`backdrop-blur-sm bg-gray-900/50 border border-gray-700/50 rounded-lg cursor-pointer transition-all duration-300 hover:border-cyan-400/50 ${
-                      consultationType === type.id 
-                        ? `border-2 border-cyan-400` 
-                        : "border-gray-700/50"
-                    }`}
-                    onClick={() => setConsultationType(type.id)}
+              <p className="text-gray-400">
+                Fill out the form below to book your strategic consultation session
+              </p>
+            </div>
+
+            <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                {/* Personal Information */}
+                <div className="grid md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="name"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-300 flex items-center gap-2">
+                          <User className="w-4 h-4" />
+                          Full Name
+                        </FormLabel>
+                        <FormControl>
+                          <Input 
+                            {...field}
+                            placeholder="Your full name"
+                            className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="email"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-300 flex items-center gap-2">
+                          <Mail className="w-4 h-4" />
+                          Email Address
+                        </FormLabel>
+                        <FormControl>
+                          <Input 
+                            {...field}
+                            type="email"
+                            placeholder="your@email.com"
+                            className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="phone"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-300 flex items-center gap-2">
+                          <Phone className="w-4 h-4" />
+                          Phone Number
+                        </FormLabel>
+                        <FormControl>
+                          <Input 
+                            {...field}
+                            placeholder="(555) 123-4567"
+                            className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="company"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-300 flex items-center gap-2">
+                          <Building className="w-4 h-4" />
+                          Company Name
+                        </FormLabel>
+                        <FormControl>
+                          <Input 
+                            {...field}
+                            placeholder="Your company name"
+                            className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Consultation Type */}
+                <FormField
+                  control={form.control}
+                  name="consultationType"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-gray-300 flex items-center gap-2">
+                        <CheckCircle className="w-4 h-4" />
+                        Consultation Type
+                      </FormLabel>
+                      <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <FormControl>
+                          <SelectTrigger className="bg-gray-800/50 border-gray-600 text-gray-100">
+                            <SelectValue placeholder="Select consultation type" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {consultationTypes.map((type) => (
+                            <SelectItem key={type.id} value={type.id}>
+                              {type.name} - {type.duration}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Date and Time */}
+                <div className="grid md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="preferredDate"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-300 flex items-center gap-2">
+                          <CalendarDays className="w-4 h-4" />
+                          Preferred Date
+                        </FormLabel>
+                        <FormControl>
+                          <Input 
+                            {...field}
+                            type="date"
+                            className="bg-gray-800/50 border-gray-600 text-gray-100"
+                          />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="preferredTime"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-300 flex items-center gap-2">
+                          <Clock className="w-4 h-4" />
+                          Preferred Time
+                        </FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="bg-gray-800/50 border-gray-600 text-gray-100">
+                              <SelectValue placeholder="Select time slot" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {timeSlots.map((slot) => (
+                              <SelectItem key={slot} value={slot}>
+                                {slot}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Project Details */}
+                <FormField
+                  control={form.control}
+                  name="projectDetails"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-gray-300 flex items-center gap-2">
+                        <Target className="w-4 h-4" />
+                        Project Details
+                      </FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          {...field}
+                          placeholder="Describe your project, requirements, and what you hope to achieve..."
+                          className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400 min-h-[100px]"
+                        />
+                      </FormControl>
+                      <FormDescription className="text-gray-400">
+                        Share details about your project vision, technical requirements, and business goals
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Budget and Timeline */}
+                <div className="grid md:grid-cols-2 gap-6">
+                  <FormField
+                    control={form.control}
+                    name="budget"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-300 flex items-center gap-2">
+                          <DollarSign className="w-4 h-4" />
+                          Budget Range
+                        </FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="bg-gray-800/50 border-gray-600 text-gray-100">
+                              <SelectValue placeholder="Select budget range" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {budgetRanges.map((range) => (
+                              <SelectItem key={range} value={range}>
+                                {range}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+
+                  <FormField
+                    control={form.control}
+                    name="timeline"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel className="text-gray-300 flex items-center gap-2">
+                          <Clock className="w-4 h-4" />
+                          Timeline
+                        </FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                          <FormControl>
+                            <SelectTrigger className="bg-gray-800/50 border-gray-600 text-gray-100">
+                              <SelectValue placeholder="Select timeline" />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent>
+                            {timelineOptions.map((timeline) => (
+                              <SelectItem key={timeline} value={timeline}>
+                                {timeline}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                </div>
+
+                {/* Current Website */}
+                <FormField
+                  control={form.control}
+                  name="currentWebsite"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-gray-300 flex items-center gap-2">
+                        <Globe className="w-4 h-4" />
+                        Current Website (Optional)
+                      </FormLabel>
+                      <FormControl>
+                        <Input 
+                          {...field}
+                          placeholder="https://yourwebsite.com"
+                          className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400"
+                        />
+                      </FormControl>
+                      <FormDescription className="text-gray-400">
+                        Include your current website URL if you have one
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Goals */}
+                <FormField
+                  control={form.control}
+                  name="goals"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-gray-300 flex items-center gap-2">
+                        <Target className="w-4 h-4" />
+                        Goals & Objectives
+                      </FormLabel>
+                      <FormControl>
+                        <Textarea 
+                          {...field}
+                          placeholder="What are your main business goals? What success looks like to you?"
+                          className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400 min-h-[100px]"
+                        />
+                      </FormControl>
+                      <FormDescription className="text-gray-400">
+                        Share your business objectives and what you hope to achieve
+                      </FormDescription>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                {/* Submit Button */}
+                <div className="flex justify-center pt-6">
+                  <Button 
+                    type="submit" 
+                    disabled={isSubmitting}
+                    className="bg-gradient-to-r from-cyan-400 to-purple-400 hover:from-cyan-500 hover:to-purple-500 text-black font-medium px-8 py-3 rounded-lg transition-all duration-300 transform hover:scale-105"
                   >
-                    <CardContent className="p-6">
-                      <div className="flex items-start gap-4">
-                        <div className={`w-12 h-12 bg-gradient-to-br from-${type.color} to-primary rounded-lg flex items-center justify-center flex-shrink-0`}>
-                          {type.icon}
-                        </div>
-                        <div className="flex-1">
-                          <div className="flex items-center justify-between mb-2">
-                            <h3 className="text-lg text-cyan-400">
-                              {type.name}
-                            </h3>
-                            <Badge className="bg-cyan-400/20 text-cyan-400 border-cyan-400/30">
-                              {type.duration}
-                            </Badge>
-                          </div>
-                          <p className="text-gray-300 text-sm">{type.description}</p>
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
-
-            {/* Calendar & Time Slots */}
-            <div>
-              <h2 className="text-3xl font-bold mb-8 text-gray-300">
-                AVAILABLE <span className="text-cyan-400">TIME SLOTS</span>
-              </h2>
-
-              {/* Calendar Widget */}
-              <Card className="backdrop-blur-sm bg-gray-900/50 border border-gray-700/50 rounded-lg mb-8">
-                <CardHeader>
-                  <CardTitle className="text-xl text-cyan-400 flex items-center">
-                    <Calendar className="w-5 h-5 mr-2" />
-                    TODAY - {new Date().toLocaleDateString('en-US', { 
-                      month: 'long', 
-                      day: 'numeric', 
-                      year: 'numeric' 
-                    }).toUpperCase()}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="grid grid-cols-2 gap-4">
-                    {timeSlots.map((slot) => (
-                      <Button
-                        key={slot.id}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          console.log("Time slot clicked:", slot.id, slot.available);
-                          if (slot.available) {
-                            setSelectedTime(slot.id);
-                            toast({
-                              title: "Time Slot Selected",
-                              description: `Selected ${slot.label} for consultation`,
-                              className: "glass-card border-cyan-400/30 text-white",
-                            });
-                          }
-                        }}
-                        disabled={!slot.available}
-                        className={`p-4 rounded-lg transition-all duration-300 ${
-                          selectedTime === slot.id
-                            ? "bg-cyan-400/20 border-2 border-cyan-400 text-white"
-                            : slot.available
-                            ? "bg-transparent border border-gray-600/50 text-gray-300 hover:bg-cyan-400/10 hover:border-cyan-400/50"
-                            : "bg-gray-600/20 border border-gray-600 text-gray-400 cursor-not-allowed"
-                        }`}
-                      >
-                        <div className="text-center">
-                          <div className="text-lg">{slot.label}</div>
-                          <div className="text-xs">
-                            {slot.available ? "AVAILABLE" : "BOOKED"}
-                          </div>
-                        </div>
-                      </Button>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Alternative Contact Methods */}
-              <Card className="backdrop-blur-sm bg-gray-900/50 border border-gray-700/50 rounded-lg">
-                <CardContent className="p-6">
-                  <h3 className="text-lg text-yellow-400 mb-4">ALTERNATIVE CONTACT</h3>
-                  <div className="space-y-3">
-                    <div className="flex items-center">
-                      <Mail className="w-5 h-5 text-cyan-400 mr-3" />
-                      <div>
-                        <div className="text-gray-300 font-semibold">Direct Email</div>
-                        <div className="text-sm text-gray-400">info@primorpho.com</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center">
-                      <Video className="w-5 h-5 text-purple-400 mr-3" />
-                      <div>
-                        <div className="text-gray-300 font-semibold">Emergency Session</div>
-                        <div className="text-sm text-gray-400">Same-day availability for urgent projects</div>
-                      </div>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+                    {isSubmitting ? "Scheduling..." : "Schedule Consultation"}
+                  </Button>
+                </div>
+              </form>
+            </Form>
           </div>
-
-          {/* Booking Confirmation */}
-          {consultationType && selectedTime && (
-            <div className="mt-12">
-              <Card className="backdrop-blur-sm bg-gray-900/50 border-2 border-cyan-400/50 rounded-lg">
-                <CardContent className="p-8">
-                  <h3 className="text-2xl font-bold mb-6 text-center text-gray-300">
-                    CONFIRM <span className="text-cyan-400">CONSULTATION</span>
-                  </h3>
-                  
-                  <div className="grid md:grid-cols-3 gap-6 mb-8">
-                    <div className="text-center">
-                      <h4 className="text-lg text-cyan-400 mb-2">TYPE</h4>
-                      <p className="text-gray-300">
-                        {consultationTypes.find(t => t.id === consultationType)?.name}
-                      </p>
-                    </div>
-                    <div className="text-center">
-                      <h4 className="text-lg text-yellow-400 mb-2">TIME</h4>
-                      <p className="text-gray-300">
-                        {timeSlots.find(t => t.id === selectedTime)?.label}
-                      </p>
-                    </div>
-                    <div className="text-center">
-                      <h4 className="text-lg text-purple-400 mb-2">DURATION</h4>
-                      <p className="text-gray-300">
-                        {consultationTypes.find(t => t.id === consultationType)?.duration}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="text-center">
-                    <Button 
-                      onClick={handleBooking}
-                      disabled={isBooking}
-                      className="px-12 py-4 rounded-lg font-semibold text-lg bg-gradient-to-r from-cyan-400 to-purple-500 hover:from-cyan-300 hover:to-purple-400 text-black transition-all duration-300 disabled:opacity-50"
-                    >
-                      <Calendar className="w-5 h-5 mr-2" />
-                      {isBooking ? "BOOKING..." : "CONFIRM BOOKING"}
-                    </Button>
-                    <p className="text-gray-400 text-sm mt-4">
-                      Confirmation details will be sent to your email immediately
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
-          )}
         </div>
       </section>
 

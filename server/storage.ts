@@ -4,6 +4,7 @@ import {
   slotReservations,
   auditResults,
   moodBoards,
+  consultations,
   clients,
   projects,
   projectMilestones,
@@ -22,6 +23,8 @@ import {
   type InsertAuditResult,
   type MoodBoard,
   type InsertMoodBoard,
+  type Consultation,
+  type InsertConsultation,
   type Client,
   type InsertClient,
   type Project,
@@ -67,6 +70,13 @@ export interface IStorage {
   getMoodBoards(): Promise<MoodBoard[]>;
   getMoodBoardById(id: number): Promise<MoodBoard | undefined>;
   updateMoodBoard(id: number, updates: Partial<InsertMoodBoard>): Promise<void>;
+  
+  // Consultations
+  createConsultation(consultation: InsertConsultation): Promise<Consultation>;
+  getConsultations(): Promise<Consultation[]>;
+  getConsultationById(id: number): Promise<Consultation | undefined>;
+  updateConsultation(id: number, updates: Partial<InsertConsultation>): Promise<void>;
+  getConsultationsByEmail(email: string): Promise<Consultation[]>;
   
   // Client Portal operations
   // Client management
@@ -238,6 +248,45 @@ export class DatabaseStorage implements IStorage {
       .update(moodBoards)
       .set(updates)
       .where(eq(moodBoards.id, id));
+  }
+
+  // Consultations implementation
+  async createConsultation(consultation: InsertConsultation): Promise<Consultation> {
+    const [result] = await db
+      .insert(consultations)
+      .values(consultation)
+      .returning();
+    return result;
+  }
+
+  async getConsultations(): Promise<Consultation[]> {
+    return await db
+      .select()
+      .from(consultations)
+      .orderBy(desc(consultations.createdAt));
+  }
+
+  async getConsultationById(id: number): Promise<Consultation | undefined> {
+    const [result] = await db
+      .select()
+      .from(consultations)
+      .where(eq(consultations.id, id));
+    return result;
+  }
+
+  async updateConsultation(id: number, updates: Partial<InsertConsultation>): Promise<void> {
+    await db
+      .update(consultations)
+      .set({ ...updates, updatedAt: new Date() })
+      .where(eq(consultations.id, id));
+  }
+
+  async getConsultationsByEmail(email: string): Promise<Consultation[]> {
+    return await db
+      .select()
+      .from(consultations)
+      .where(eq(consultations.email, email))
+      .orderBy(desc(consultations.createdAt));
   }
 
   // Client Portal implementation

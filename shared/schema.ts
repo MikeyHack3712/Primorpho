@@ -104,6 +104,29 @@ export const moodBoards = pgTable("mood_boards", {
   createdAt: timestamp("created_at").defaultNow(),
 });
 
+// Consultations table
+export const consultations = pgTable("consultations", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  phone: text("phone"),
+  company: text("company"),
+  consultationType: text("consultation_type").notNull(),
+  preferredDate: timestamp("preferred_date"),
+  preferredTime: text("preferred_time"),
+  projectDetails: text("project_details"),
+  budget: text("budget"),
+  timeline: text("timeline"),
+  currentWebsite: text("current_website"),
+  goals: text("goals"),
+  status: text("status").default("scheduled"), // scheduled, completed, cancelled, rescheduled
+  meetingLink: text("meeting_link"),
+  notes: text("notes"),
+  calendarEventId: text("calendar_event_id"),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
 // Client Portal Tables
 export const clients = pgTable("clients", {
   id: serial("id").primaryKey(),
@@ -225,6 +248,9 @@ export type AuditResult = typeof auditResults.$inferSelect & {
 export type InsertMoodBoard = typeof moodBoards.$inferInsert;
 export type MoodBoard = typeof moodBoards.$inferSelect;
 
+export type InsertConsultation = typeof consultations.$inferInsert;
+export type Consultation = typeof consultations.$inferSelect;
+
 // Client Portal Types
 export type InsertClient = typeof clients.$inferInsert;
 export type Client = typeof clients.$inferSelect;
@@ -255,6 +281,7 @@ export const insertContactSubmissionSchema = createInsertSchema(contactSubmissio
 export const insertSlotReservationSchema = createInsertSchema(slotReservations);
 export const insertAuditResultSchema = createInsertSchema(auditResults);
 export const insertMoodBoardSchema = createInsertSchema(moodBoards);
+export const insertConsultationSchema = createInsertSchema(consultations);
 
 // Form schemas with validation
 export const contactFormSchema = insertContactSubmissionSchema.pick({
@@ -292,6 +319,27 @@ export const moodBoardFormSchema = insertMoodBoardSchema.pick({
   stylePreferences: true,
   inspirationDescription: true,
   clientEmail: true,
+});
+
+export const consultationFormSchema = insertConsultationSchema.pick({
+  name: true,
+  email: true,
+  phone: true,
+  company: true,
+  consultationType: true,
+  preferredDate: true,
+  preferredTime: true,
+  projectDetails: true,
+  budget: true,
+  timeline: true,
+  currentWebsite: true,
+  goals: true,
+}).extend({
+  name: z.string().min(1, "Name is required"),
+  email: z.string().email("Please enter a valid email address"),
+  consultationType: z.string().min(1, "Please select a consultation type"),
+  preferredDate: z.string().min(1, "Please select a preferred date"),
+  preferredTime: z.string().min(1, "Please select a preferred time"),
 });
 
 // Client Portal Form Schemas
