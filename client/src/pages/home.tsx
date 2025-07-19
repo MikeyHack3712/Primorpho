@@ -45,16 +45,7 @@ export default function Home() {
                 <ArrowRight className="w-5 md:w-6 h-5 md:h-6 ml-3 relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
               </Link>
             </Button>
-            <Button 
-              size="lg" 
-              className="relative bg-gradient-to-r from-purple-500/20 to-purple-600/20 border-2 border-purple-400/50 text-white hover:border-purple-400/80 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] px-8 md:px-12 py-4 md:py-6 text-lg md:text-xl font-semibold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto"
-              asChild
-            >
-              <Link href="/portfolio">
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-400/10 via-purple-300/20 to-purple-500/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                <span className="relative z-10">SEE OUR WORK</span>
-              </Link>
-            </Button>
+
             <Button 
               size="lg" 
               className="relative bg-gradient-to-r from-yellow-500/20 to-yellow-600/20 border-2 border-yellow-400/50 text-white hover:border-yellow-400/80 hover:shadow-[0_0_30px_rgba(234,179,8,0.4)] px-8 md:px-12 py-4 md:py-6 text-lg md:text-xl font-semibold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto"
