@@ -158,7 +158,17 @@ export default function Process() {
                   Schedule Discovery Call
                 </Link>
               </Button>
-
+              <Button 
+                size="lg" 
+                variant="outline"
+                className="border-purple-400/20 text-purple-400 hover:bg-purple-400/10 px-8 py-4"
+                asChild
+              >
+                <Link href="/portfolio">
+                  View Our Work
+                  <ArrowRight className="w-5 h-5 ml-2" />
+                </Link>
+              </Button>
             </div>
           </Card>
         </div>
