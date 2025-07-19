@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ArrowRight, Clock, CheckCircle, Zap } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
-import tropiKreyolImage from "../assets/tropi-kreyol-flavors.svg";
+
 
 
 export default function Home() {
@@ -252,76 +252,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured Work Section */}
-      <section className="py-16 md:py-24 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12 md:mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300">
-                FEATURED WORK
-              </span>
-            </h2>
-            <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto">
-              See how we've helped businesses transform their digital presence
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12">
-            {[
-              {
-                title: "TROPI KREYOL FLAVORS",
-                category: "Restaurant",
-                image: tropiKreyolImage,
-                results: "+220% Online Orders"
-              },
-              {
-                title: "KMBX WEST",
-                category: "Construction", 
-                image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop",
-                results: "+165% Efficiency"
-              },
-              {
-                title: "HENRICH LIQUOR",
-                category: "Spirits & Beverage",
-                image: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop",
-                results: "+185% Sales"
-              }
-            ].map((project, index) => (
-              <Card key={project.title} className="group overflow-hidden backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 hover:border-cyan-400/50 transition-all duration-300">
-                <div className="relative h-48 overflow-hidden">
-                  <div 
-                    className="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-105"
-                    style={{ backgroundImage: `url(${project.image})` }}
-                  >
-                    <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/30 to-transparent"></div>
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4">
-                    <div className="text-xs text-cyan-400 font-semibold mb-1">{project.category}</div>
-                    <h3 className="text-lg font-bold text-white">{project.title}</h3>
-                  </div>
-                </div>
-                <CardContent className="p-4">
-                  <div className="text-sm font-semibold text-green-400">{project.results}</div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          
-          <div className="text-center">
-            <Button 
-              size="lg" 
-              variant="outline"
-              className="border-2 border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10 hover:border-cyan-400/80 px-8 py-4 text-lg font-semibold"
-              asChild
-            >
-              <Link href="/portfolio">
-                View All Projects
-                <ArrowRight className="w-5 h-5 ml-2" />
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+
 
       {/* Client Testimonials Preview */}
       <section className="py-16 md:py-24 px-4">
