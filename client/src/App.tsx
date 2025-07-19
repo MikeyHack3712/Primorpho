@@ -17,8 +17,7 @@ import About from "@/pages/about";
 import AboutConservative from "@/pages/about-conservative";
 import Services from "@/pages/services";
 import ServicesConservative from "@/pages/services-conservative";
-import Portfolio from "@/pages/portfolio";
-import PortfolioConservative from "@/pages/portfolio-conservative";
+
 import Tools from "@/pages/tools";
 import ToolsConservative from "@/pages/tools-conservative";
 import Contact from "@/pages/contact";
@@ -61,7 +60,7 @@ function Router() {
       <Route path="/conservative" component={HomeConservative} />
       <Route path="/about" component={isConservative ? AboutConservative : About} />
       <Route path="/services" component={isConservative ? ServicesConservative : Services} />
-      <Route path="/portfolio" component={isConservative ? PortfolioConservative : Portfolio} />
+
       <Route path="/testimonials" component={Testimonials} />
       <Route path="/tools" component={isConservative ? ToolsConservative : Tools} />
       <Route path="/contact" component={isConservative ? ContactConservative : Contact} />
