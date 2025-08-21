@@ -339,16 +339,10 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {[
               {
-                name: "Marie Joseph",
-                company: "Tropi Kreyol Flavors",
-                text: "Primorpho transformed our Caribbean restaurant's online presence completely. The website they created not only looks stunning but has increased our online orders by 180%.",
-                results: "+180% online orders, +94% customer engagement"
-              },
-              {
-                name: "Mike Elie", 
-                company: "Mike Elie Art",
-                text: "Professional, responsive, and results-driven. Primorpho understood my artistic vision and created a website that showcases my work beautifully.",
-                results: "+156% commission inquiries, +89% portfolio views"
+                name: "Rod Wellington",
+                company: "KMBX West",
+                text: "Professional, responsive, and results-driven. Primorpho delivered a project management platform that streamlined our operations and improved client communication significantly.",
+                results: "+165% efficiency, +89% faster delivery"
               }
             ].map((testimonial, index) => (
               <Card key={testimonial.name} className="backdrop-blur-sm bg-gray-900/50 border-gray-700/50 hover:border-cyan-400/50 transition-all duration-300 p-6">

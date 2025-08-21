@@ -8,63 +8,19 @@ export default function Testimonials() {
   const testimonials = [
     {
       id: 1,
-      name: "Marie Joseph",
-      company: "Tropi Kreyol Flavors",
-      role: "Owner",
-      image: "/api/placeholder/80/80",
-      rating: 5,
-      text: "Primorpho transformed our Caribbean restaurant's online presence completely. The website they created not only looks stunning but has increased our online orders by 180%. Their attention to detail and understanding of our brand was exceptional.",
-      project: "Business Engine Package",
-      results: "+180% online orders, +94% customer engagement"
-    },
-    {
-      id: 2,
-      name: "Kevin Johnson",
+      name: "Rod Wellington",
       company: "KMBX West",
       role: "Founder",
       image: "/api/placeholder/80/80",
       rating: 5,
-      text: "Working with Primorpho was seamless from start to finish. They delivered a high-performance website that perfectly captured our vision. The technical expertise and creative design exceeded our expectations.",
+      text: "Professional, responsive, and results-driven. Primorpho delivered a project management platform that streamlined our operations and improved client communication significantly.",
       project: "Custom Enterprise Solution",
-      results: "+250% user engagement, 50% faster load times"
-    },
-    {
-      id: 3,
-      name: "David Henrich",
-      company: "Henrich Liquor",
-      role: "Owner",
-      image: "/api/placeholder/80/80",
-      rating: 5,
-      text: "The team at Primorpho didn't just build us a website – they created a digital experience that our customers love. Online ordering is now effortless, and our revenue has grown significantly.",
-      project: "Essential Presence Package",
-      results: "+125% online sales, +67% customer retention"
-    },
-    {
-      id: 4,
-      name: "Mike Elie",
-      company: "Mike Elie Art",
-      role: "Artist",
-      image: "/api/placeholder/80/80",
-      rating: 5,
-      text: "Professional, responsive, and results-driven. Primorpho understood my artistic vision and created a website that showcases my work beautifully. I've seen a remarkable increase in commission inquiries.",
-      project: "Business Engine Package",
-      results: "+156% commission inquiries, +89% portfolio views"
-    },
-    {
-      id: 5,
-      name: "Alex Rivera",
-      company: "Primorpho",
-      role: "CEO",
-      image: "/api/placeholder/80/80",
-      rating: 5,
-      text: "As the founder of Primorpho, I'm proud of how our platform has evolved to serve businesses of all sizes. Our focus on custom development and genuine partnerships has created lasting relationships with amazing clients.",
-      project: "Platform Development",
-      results: "Growing client base, 100% client satisfaction, industry recognition"
+      results: "+165% efficiency, +89% faster delivery"
     }
   ];
 
   const averageRating = 5.0;
-  const totalReviews = 5;
+  const totalReviews = 1;
 
   return (
     <div className="min-h-screen bg-background relative md:pr-20">
@@ -90,7 +46,7 @@ export default function Testimonials() {
               ))}
             </div>
             <div className="text-2xl font-bold text-yellow-400">{averageRating}/5.0</div>
-            <div className="text-sm text-gray-400">Based on {totalReviews} reviews</div>
+            <div className="text-sm text-gray-400">Based on {totalReviews} review</div>
           </div>
         </div>
       </section>
