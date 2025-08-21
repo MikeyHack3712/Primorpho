@@ -261,29 +261,17 @@ export default function Home() {
               </span>
             </h2>
             <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto">
-              See how we've helped businesses transform their digital presence
+              Featured project: KMBX West construction platform
             </p>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-12">
             {[
               {
-                title: "TROPI KREYOL FLAVORS",
-                category: "Restaurant",
-                image: tropiKreyolImage,
-                results: "+220% Online Orders"
-              },
-              {
                 title: "KMBX WEST",
                 category: "Construction", 
                 image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop",
                 results: "+165% Efficiency"
-              },
-              {
-                title: "HENRICH LIQUOR",
-                category: "Spirits & Beverage",
-                image: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop",
-                results: "+185% Sales"
               }
             ].map((project, index) => (
               <Card key={project.title} className="group overflow-hidden backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 hover:border-cyan-400/50 transition-all duration-300">
@@ -314,7 +302,7 @@ export default function Home() {
               asChild
             >
               <Link href="/portfolio">
-                View All Projects
+                View Project Details
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </Button>

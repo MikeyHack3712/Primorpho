@@ -9,28 +9,6 @@ import tropiKreyolImage from "../assets/tropi-kreyol-flavors.svg";
 export default function Portfolio() {
   const projects = [
     {
-      title: "TROPI KREYOL FLAVORS",
-      category: "RESTAURANT",
-      description: "Caribbean restaurant with online ordering system",
-      metrics: { orders: "+220%", bookings: "+145%", speed: "0.8s" },
-      tech: ["React", "Stripe", "Firebase"],
-      color: "yellow-300",
-      image: tropiKreyolImage,
-      liveUrl: "https://tropikreyolflavors.com",
-      features: ["Online Ordering", "Reservations", "Menu Management", "Payments"]
-    },
-    {
-      title: "PRIMORPHO",
-      category: "WEB DESIGN AGENCY",
-      description: "AI-powered client portal and project management",
-      metrics: { efficiency: "+300%", clients: "+250%", speed: "0.5s" },
-      tech: ["React", "TypeScript", "PostgreSQL", "OpenAI"],
-      color: "cyan-300",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop&crop=center",
-      liveUrl: "https://primorpho.com",
-      features: ["AI Assistant", "Client Portal", "Project Management", "Real-time Updates"]
-    },
-    {
       title: "KMBX WEST",
       category: "CONSTRUCTION",
       description: "Project management platform for modular homes",
@@ -38,30 +16,8 @@ export default function Portfolio() {
       tech: ["Next.js", "PostgreSQL", "AWS"],
       color: "purple-300",
       image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=600&h=400&fit=crop&crop=center",
-      liveUrl: "https://clientdemoapp.com",
+      liveUrl: "https://kmbxwest.com",
       features: ["Project Management", "Client Portal", "Document Sharing", "Progress Tracking"]
-    },
-    {
-      title: "HENRICH LIQUOR",
-      category: "SPIRITS & BEVERAGE",
-      description: "Premium liquor brand e-commerce platform",
-      metrics: { sales: "+185%", distributors: "+67%", speed: "0.6s" },
-      tech: ["React", "Shopify", "Stripe"],
-      color: "yellow-400",
-      image: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop&crop=center",
-      liveUrl: "https://henrichliquor.com",
-      features: ["E-commerce Store", "Distributor Portal", "Inventory Management", "Brand Showcase"]
-    },
-    {
-      title: "MIKE ELIE ART",
-      category: "CREATIVE ARTS",
-      description: "Artist portfolio with commission system",
-      metrics: { commissions: "+156%", views: "+89%", speed: "0.6s" },
-      tech: ["React", "Stripe", "Firebase"],
-      color: "purple-400",
-      image: "https://images.unsplash.com/photo-1541961017774-22349e4a1262?w=600&h=400&fit=crop&crop=center",
-      liveUrl: "#",
-      features: ["Portfolio Gallery", "Commission System", "Client Management", "Payment Processing"]
     }
   ];
 
@@ -80,7 +36,7 @@ export default function Portfolio() {
           
           <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-4 md:p-6 mb-4 md:mb-8">
             <p className="text-lg md:text-xl text-gray-300 leading-relaxed break-words">
-              Real websites for <span className="text-cyan-300">real businesses</span>.
+              Featured project: <span className="text-cyan-300">KMBX West</span> construction platform.
             </p>
           </div>
         </div>
@@ -193,10 +149,10 @@ export default function Portfolio() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="text-4xl font-bold mb-4 font-cyber-clean">
-              MEASURABLE RESULTS
+              PROJECT RESULTS
             </h2>
             <p className="text-gray-300">
-              Every project delivers <span className="text-cyan-400">real impact</span> for our clients.
+              KMBX West achieved <span className="text-cyan-400">measurable improvements</span> across key metrics.
             </p>
           </div>
 
@@ -204,23 +160,23 @@ export default function Portfolio() {
             {[
               {
                 icon: <TrendingUp className="w-8 h-8 text-cyan-400" />,
-                metric: "250%",
-                label: "AVERAGE GROWTH",
-                description: "Revenue increase for clients",
+                metric: "165%",
+                label: "EFFICIENCY GAIN",
+                description: "Operational improvement",
                 color: "cyan-400"
               },
               {
                 icon: <Zap className="w-8 h-8 text-yellow-400" />,
-                metric: "0.6s",
-                label: "LOAD TIMES",
-                description: "Average page speed",
+                metric: "89%",
+                label: "FASTER DELIVERY",
+                description: "Project completion speed",
                 color: "yellow-400"
               },
               {
                 icon: <Code className="w-8 h-8 text-purple-400" />,
-                metric: "99.9%",
-                label: "UPTIME",
-                description: "System reliability",
+                metric: "0.7s",
+                label: "LOAD TIME",
+                description: "Page speed performance",
                 color: "purple-400"
               }
             ].map((result, index) => (
