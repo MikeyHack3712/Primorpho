@@ -11,18 +11,18 @@ export default function Portfolio() {
     {
       title: "TROPI KREYOL FLAVORS",
       category: "RESTAURANT",
-      description: "Caribbean restaurant website with online ordering and catering system",
+      description: "Caribbean restaurant with online ordering system",
       metrics: { orders: "+220%", bookings: "+145%", speed: "0.8s" },
       tech: ["React", "Stripe", "Firebase"],
       color: "yellow-300",
       image: tropiKreyolImage,
       liveUrl: "https://tropikreyolflavors.com",
-      features: ["Online Ordering", "Reservation System", "Menu Management", "Payment Integration"]
+      features: ["Online Ordering", "Reservations", "Menu Management", "Payments"]
     },
     {
       title: "PRIMORPHO",
       category: "WEB DESIGN AGENCY",
-      description: "Advanced AI-powered client portal and project management platform",
+      description: "AI-powered client portal and project management",
       metrics: { efficiency: "+300%", clients: "+250%", speed: "0.5s" },
       tech: ["React", "TypeScript", "PostgreSQL", "OpenAI"],
       color: "cyan-300",
@@ -33,7 +33,7 @@ export default function Portfolio() {
     {
       title: "KMBX WEST",
       category: "CONSTRUCTION",
-      description: "Modular homes project management platform with client portal",
+      description: "Project management platform for modular homes",
       metrics: { efficiency: "+165%", delivery: "+89%", speed: "0.7s" },
       tech: ["Next.js", "PostgreSQL", "AWS"],
       color: "purple-300",
@@ -44,7 +44,7 @@ export default function Portfolio() {
     {
       title: "HENRICH LIQUOR",
       category: "SPIRITS & BEVERAGE",
-      description: "Premium Caribbean liquor brand with e-commerce and distributor portal",
+      description: "Premium liquor brand e-commerce platform",
       metrics: { sales: "+185%", distributors: "+67%", speed: "0.6s" },
       tech: ["React", "Shopify", "Stripe"],
       color: "yellow-400",
@@ -55,7 +55,7 @@ export default function Portfolio() {
     {
       title: "MIKE ELIE ART",
       category: "CREATIVE ARTS",
-      description: "Artist portfolio website with commission system and gallery showcase",
+      description: "Artist portfolio with commission system",
       metrics: { commissions: "+156%", views: "+89%", speed: "0.6s" },
       tech: ["React", "Stripe", "Firebase"],
       color: "purple-400",
@@ -80,7 +80,7 @@ export default function Portfolio() {
           
           <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-4 md:p-6 mb-4 md:mb-8">
             <p className="text-lg md:text-xl text-gray-300 leading-relaxed break-words">
-              See what we've built for <span className="text-cyan-300">other businesses</span>.
+              Real websites for <span className="text-cyan-300">real businesses</span>.
             </p>
           </div>
         </div>

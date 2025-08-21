@@ -11,13 +11,13 @@ export default function Services() {
       id: "custom-design",
       title: "Custom Website Design",
       icon: Palette,
-      description: "Unique, professional designs that reflect your brand and engage your audience.",
+      description: "Professional designs that reflect your brand and engage visitors.",
       features: [
-        "Custom visual design & branding",
-        "User experience (UX) optimization",
-        "Responsive design for all devices",
-        "Brand identity integration",
-        "Professional imagery & graphics"
+        "Custom visual design",
+        "User-friendly layouts",
+        "Mobile-responsive design", 
+        "Brand integration",
+        "Professional graphics"
       ],
       color: "cyan"
     },
@@ -25,13 +25,13 @@ export default function Services() {
       id: "full-development",
       title: "Full Website Development",
       icon: Code,
-      description: "Complete website development using modern technologies and best practices.",
+      description: "Custom websites built with modern technology and best practices.",
       features: [
-        "Custom coded websites (no templates)",
-        "Fast loading & optimized performance",
-        "Content management systems",
+        "Custom coded websites",
+        "Fast loading speeds",
+        "Content management",
         "Database integration",
-        "Third-party API integrations"
+        "API integrations"
       ],
       color: "purple"
     },
@@ -39,13 +39,13 @@ export default function Services() {
       id: "mobile-optimization",
       title: "Mobile Optimization",
       icon: Smartphone,
-      description: "Ensure your website works perfectly on all devices and screen sizes.",
+      description: "Perfect mobile experience on all devices and screen sizes.",
       features: [
-        "Mobile-first responsive design",
-        "Touch-friendly interfaces",
-        "Fast mobile loading speeds",
+        "Mobile-first design",
+        "Touch-friendly interface",
+        "Fast mobile loading",
         "Cross-device compatibility",
-        "Mobile SEO optimization"
+        "Mobile SEO"
       ],
       color: "green"
     },
@@ -53,13 +53,13 @@ export default function Services() {
       id: "seo-fundamentals",
       title: "SEO Fundamentals",
       icon: Search,
-      description: "Built-in search engine optimization to help your website get found online.",
+      description: "Search engine optimization to help customers find your website.",
       features: [
-        "On-page SEO optimization",
-        "Meta tags & structured data",
-        "Page speed optimization",
-        "Google Analytics setup",
-        "Search engine submission"
+        "On-page SEO setup",
+        "Meta tags & data",
+        "Speed optimization",
+        "Analytics setup",
+        "Search submission"
       ],
       color: "yellow"
     },
@@ -67,13 +67,13 @@ export default function Services() {
       id: "maintenance-support",
       title: "Maintenance & Support",
       icon: Wrench,
-      description: "Ongoing website maintenance and technical support to keep your site running smoothly.",
+      description: "Ongoing maintenance and support to keep your website running smoothly.",
       features: [
-        "Regular security updates",
+        "Security updates",
         "Performance monitoring",
-        "Content updates & changes",
-        "Technical support & troubleshooting",
-        "Backup & recovery services"
+        "Content updates",
+        "Technical support",
+        "Backup & recovery"
       ],
       color: "blue"
     },
@@ -81,12 +81,12 @@ export default function Services() {
       id: "ecommerce-setup",
       title: "E-commerce Setup",
       icon: ShoppingCart,
-      description: "Complete online store setup with payment processing and inventory management.",
+      description: "Complete online store with payments and inventory management.",
       features: [
-        "Product catalog management",
-        "Secure payment processing",
+        "Product catalog",
+        "Secure payments",
         "Inventory tracking",
-        "Order management system",
+        "Order management",
         "Shipping integration"
       ],
       color: "orange",

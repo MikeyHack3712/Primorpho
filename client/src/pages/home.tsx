@@ -26,10 +26,10 @@ export default function Home() {
           
           <div className="max-w-4xl mx-auto mb-4 md:mb-8 px-4 mobile-centered">
             <p className="text-lg md:text-2xl text-cyan-200 font-medium mb-3 leading-relaxed break-words">
-              Professional web design & development for growing businesses
+              Custom web design & digital solutions for growing businesses
             </p>
             <p className="text-base md:text-lg text-readable leading-relaxed break-words">
-              We create <span className="text-cyan-300 font-semibold">fast, stunning websites</span> that showcase your expertise and convert visitors into customers. No templates, no gimmicks — just handcrafted code tailored to your business.
+              We build <span className="text-cyan-300 font-semibold">premium websites and platforms</span> that convert visitors into customers. Handcrafted solutions designed for your success.
             </p>
           </div>
 
@@ -67,35 +67,25 @@ export default function Home() {
             </Button>
           </div>
 
-          {/* System Status Dashboard */}
+          {/* Key Highlights */}
           <div className="backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-4 md:p-6 max-w-5xl mx-auto mobile-centered">
-            <div className="flex items-center justify-center mb-4 md:mb-8">
-              <div className="flex items-center space-x-2 md:space-x-3">
-                <div className="w-2 h-2 bg-green-400 rounded-full opacity-80"></div>
-                <span className="text-green-400 text-xs md:text-sm tracking-wide opacity-90">SYSTEM STATUS: OPERATIONAL</span>
-              </div>
-            </div>
-            
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 md:gap-8">
               <div className="text-center">
                 <Clock className="w-6 md:w-8 h-6 md:h-8 text-yellow-300 mx-auto mb-3 md:mb-4 opacity-80" />
                 <div className="text-2xl md:text-3xl font-bold text-yellow-300 mb-1 md:mb-2">7+</div>
-                <div className="text-yellow-300/70 text-xs md:text-sm tracking-wide mb-1">YEARS</div>
-                <div className="text-yellow-300/50 text-xs">EXPERIENCE</div>
+                <div className="text-yellow-300/70 text-xs md:text-sm tracking-wide">YEARS EXPERIENCE</div>
               </div>
               
               <div className="text-center">
                 <CheckCircle className="w-6 md:w-8 h-6 md:h-8 text-green-300 mx-auto mb-3 md:mb-4 opacity-80" />
                 <div className="text-2xl md:text-3xl font-bold text-green-300 mb-1 md:mb-2">100%</div>
-                <div className="text-green-300/70 text-xs md:text-sm tracking-wide mb-1">SATISFACTION</div>
-                <div className="text-green-300/50 text-xs">GUARANTEED</div>
+                <div className="text-green-300/70 text-xs md:text-sm tracking-wide">SATISFACTION</div>
               </div>
               
               <div className="text-center">
                 <Zap className="w-6 md:w-8 h-6 md:h-8 text-purple-300 mx-auto mb-3 md:mb-4 opacity-80" />
                 <div className="text-2xl md:text-3xl font-bold text-purple-300 mb-1 md:mb-2">2-4</div>
-                <div className="text-purple-300/70 text-xs md:text-sm tracking-wide mb-1">WEEKS</div>
-                <div className="text-purple-400/60 font-cyber text-xs">DELIVERY</div>
+                <div className="text-purple-300/70 text-xs md:text-sm tracking-wide">WEEK DELIVERY</div>
               </div>
             </div>
           </div>
@@ -124,10 +114,10 @@ export default function Home() {
         <div className="max-w-5xl mx-auto text-center relative">
           <div className="glass-card p-8 md:p-12">
             <h2 className="text-4xl md:text-5xl font-bold mb-6 md:mb-8 font-cyber text-cyan-400 text-heading">
-              SMART INVESTMENT IN YOUR SUCCESS
+              YOUR WEBSITE, YOUR SUCCESS
             </h2>
             <p className="text-lg md:text-xl mb-8 md:mb-12 text-readable max-w-3xl mx-auto">
-              Your website becomes your best salesperson - working 24/7 to tell your story, showcase your expertise, and convert visitors into customers. <span className="text-yellow-300">Automated credibility</span>, <span className="text-purple-300">always-on sales</span>, and <span className="text-cyan-300">hands-free growth</span>.
+              We build websites that work as hard as you do. Professional design meets powerful functionality to grow your business online.
             </p>
             <div className="flex flex-col lg:flex-row gap-8 justify-center">
               <Button 
@@ -159,11 +149,11 @@ export default function Home() {
           <div className="text-center mb-12 md:mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-4">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300">
-                HOW WE WORK
+                OUR PROCESS
               </span>
             </h2>
             <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto">
-              Our proven 4-step process ensures your website delivers results
+              Simple, proven steps to launch your new website
             </p>
           </div>
 
@@ -172,7 +162,7 @@ export default function Home() {
               {
                 step: "01",
                 title: "Discovery",
-                description: "Understanding your business, goals, and target audience",
+                description: "We learn about your business and goals",
                 icon: (
                   <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none">
                     <rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>
@@ -186,7 +176,7 @@ export default function Home() {
               {
                 step: "02", 
                 title: "Design",
-                description: "Creating visual concepts and user experience wireframes",
+                description: "We create the look and user experience",
                 icon: (
                   <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none">
                     <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>
@@ -202,7 +192,7 @@ export default function Home() {
               {
                 step: "03",
                 title: "Build",
-                description: "Custom development with modern technologies and optimization", 
+                description: "We code your website with modern technology", 
                 icon: (
                   <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none">
                     <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>
@@ -218,7 +208,7 @@ export default function Home() {
               {
                 step: "04",
                 title: "Launch",
-                description: "Testing, deployment, training, and ongoing support",
+                description: "We test, launch, and provide ongoing support",
                 icon: (
                   <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none">
                     <rect x="3" y="3" width="18" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>

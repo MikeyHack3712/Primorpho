@@ -21,7 +21,7 @@ export default function About() {
           
           <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-4 md:p-6 mb-4 md:mb-8">
             <p className="text-lg md:text-xl text-readable leading-relaxed break-words">
-              Founder of Primorpho | Full-Stack Engineer | <span className="text-cyan-300 font-semibold">Creative Technologist</span>
+              Founder & Lead Developer | <span className="text-cyan-300 font-semibold">Custom Web Solutions</span>
             </p>
           </div>
         </div>
@@ -64,19 +64,19 @@ export default function About() {
                 <div>
                   <h2 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4">
                     <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
-                      The Journey Begins
+                      My Story
                     </span>
                   </h2>
                   <div className="w-16 h-1 bg-gradient-to-r from-cyan-300 to-purple-300 rounded-full mb-4 md:mb-6"></div>
                   <p className="text-lg text-gray-400 italic leading-relaxed">
-                    From limited resources to limitless possibilities—this is the story of passion, persistence, and the pursuit of excellence.
+                    Building premium websites with passion and technical expertise.
                   </p>
                 </div>
 
                 {/* Story Chapter Cards */}
                 <div className="space-y-6">
                   
-                  {/* Chapter 1: Haiti Origins */}
+                  {/* Chapter 1: Background */}
                   <div className="relative group">
                     <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-purple-400 to-transparent rounded-full opacity-60"></div>
                     <div className="pl-8 space-y-3">
@@ -84,20 +84,15 @@ export default function About() {
                         <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-purple-600 flex items-center justify-center text-sm font-bold text-white shadow-lg">
                           01
                         </div>
-                        <h3 className="text-xl font-semibold text-purple-300">Humble Beginnings in Haiti</h3>
+                        <h3 className="text-xl font-semibold text-purple-300">From Haiti to Tech</h3>
                       </div>
                       <p className="text-base md:text-lg text-gray-300 leading-relaxed">
-                        I grew up in <span className="text-purple-300 font-semibold bg-purple-300/10 px-2 py-1 rounded">Haiti</span>, where electricity was a luxury that came and went, 
-                        internet was almost non-existent, and technology felt like something from another world. While kids in other countries 
-                        were growing up with computers, I was learning to make the most of what little we had.
+                        Growing up in <span className="text-purple-300 font-semibold bg-purple-300/10 px-2 py-1 rounded">Haiti</span> with limited technology access taught me to appreciate and maximize every opportunity. This background shaped my approach to creating efficient, valuable solutions.
                       </p>
-                      <div className="text-sm text-purple-400/70 italic pl-4 border-l-2 border-purple-400/20">
-                        "Sometimes the greatest appreciation for abundance comes from experiencing scarcity."
-                      </div>
                     </div>
                   </div>
 
-                  {/* Chapter 2: American Dream */}
+                  {/* Chapter 2: Education & Skills */}
                   <div className="relative group">
                     <div className="absolute -left-4 top-0 w-1 h-full bg-gradient-to-b from-cyan-400 to-transparent rounded-full opacity-60"></div>
                     <div className="pl-8 space-y-3">
@@ -105,23 +100,19 @@ export default function About() {
                         <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-cyan-600 flex items-center justify-center text-sm font-bold text-white shadow-lg">
                           02
                         </div>
-                        <h3 className="text-xl font-semibold text-cyan-300">Discovery in America</h3>
+                        <h3 className="text-xl font-semibold text-cyan-300">Building Expertise</h3>
                       </div>
                       <p className="text-base md:text-lg text-gray-300 leading-relaxed">
-                        Everything changed when I moved to the <span className="text-cyan-300 font-semibold bg-cyan-300/10 px-2 py-1 rounded">United States</span>. 
-                        Suddenly, I had access to stable electricity, high-speed internet, and my first real computer. 
-                        I pursued a <span className="text-blue-300 font-semibold bg-blue-300/10 px-2 py-1 rounded">Bachelor's degree in Computer Science</span>, 
-                        which gave me the theoretical foundation, but my true passion ignited when spending countless hours 
-                        beyond the classroom—teaching myself to build real software and falling in love with the power of technology to solve problems.
+                        I earned a <span className="text-blue-300 font-semibold bg-blue-300/10 px-2 py-1 rounded">Computer Science degree</span> and spent years building real software solutions. This combination of formal education and hands-on experience gives me the technical depth needed for complex projects.
                       </p>
                       <div className="flex gap-4 mt-4">
                         <div className="bg-blue-500/10 border border-blue-500/20 rounded-lg p-3 flex-1">
                           <div className="text-blue-300 font-semibold text-sm">CS Degree</div>
-                          <div className="text-gray-400 text-xs">Solid theoretical foundation</div>
+                          <div className="text-gray-400 text-xs">Strong foundation</div>
                         </div>
                         <div className="bg-yellow-500/10 border border-yellow-500/20 rounded-lg p-3 flex-1">
-                          <div className="text-yellow-300 font-semibold text-sm">Hands-On Coding</div>
-                          <div className="text-gray-400 text-xs">Passion-driven learning</div>
+                          <div className="text-yellow-300 font-semibold text-sm">Real Experience</div>
+                          <div className="text-gray-400 text-xs">Proven results</div>
                         </div>
                       </div>
                     </div>

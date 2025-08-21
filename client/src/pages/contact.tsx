@@ -96,10 +96,10 @@ export default function Contact() {
                 PREMIUM PARTNERSHIP
               </Badge>
               <h2 className="text-cyan-300 text-lg md:text-xl tracking-wide mb-3 md:mb-4 text-subheading break-words">
-                STRATEGIC DEVELOPMENT FOR <span className="text-yellow-300">GROWTH-FOCUSED</span> BUSINESSES
+                PREMIUM WEB DEVELOPMENT FOR <span className="text-yellow-300">GROWING</span> BUSINESSES
               </h2>
               <p className="text-readable mb-3 md:mb-4 text-sm md:text-base break-words">
-                Dedicated expertise for leaders who value measurable results and competitive advantage.
+                Professional websites that deliver results and help your business succeed online.
               </p>
               <div className="grid grid-cols-3 gap-2 md:gap-4">
                 <div className="text-center">
