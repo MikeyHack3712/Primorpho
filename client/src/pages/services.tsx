@@ -128,7 +128,7 @@ export default function Services() {
     },
     {
       name: "Custom Enterprise",
-      price: "$9,500+",
+      price: "$12,000+",
       description: "Enterprise solution for complex business needs",
       features: [
         "Unlimited pages",

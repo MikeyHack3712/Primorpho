@@ -47,7 +47,7 @@ export default function CustomQuote() {
     },
     enterprise: {
       name: "Custom Enterprise",
-      price: 9500,
+      price: 12000,
       description: "Enterprise solution for complex business needs",
       features: [
         "Unlimited pages",
@@ -274,7 +274,7 @@ export default function CustomQuote() {
                       Business Engine - $6,000
                     </SelectItem>
                     <SelectItem value="enterprise" className="text-white hover:bg-gray-700/50 focus:bg-gray-700/50 py-3 cursor-pointer">
-                      Custom Enterprise - $9,500
+                      Custom Enterprise - $12,000
                     </SelectItem>
                   </SelectContent>
                 </Select>

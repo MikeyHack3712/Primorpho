@@ -62,7 +62,7 @@ export default function ServicesConservative() {
     {
       id: "enterprise",
       name: "Custom Enterprise",
-      basePrice: 15000,
+      basePrice: 12000,
       monthlyPrice: 1500,
       duration: "3-4 weeks",
       color: "purple",

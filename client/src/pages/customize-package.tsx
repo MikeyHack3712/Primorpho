@@ -104,7 +104,7 @@ const packages: Package[] = [
   {
     id: "premium",
     name: "CUSTOM ENTERPRISE",
-    basePrice: 15000,
+    basePrice: 12000,
     monthlyPrice: 1500,
     duration: "3-4 WEEKS + ONGOING",
     color: "cyan-400", 

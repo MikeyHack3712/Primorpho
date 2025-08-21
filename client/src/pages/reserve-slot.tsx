@@ -352,7 +352,7 @@ export default function ReserveSlot() {
                         <SelectContent className="backdrop-blur-sm bg-gray-900/90 border border-gray-600/50">
                           <SelectItem value="essential">Essential Presence - $3,500 (1-2 weeks)</SelectItem>
                           <SelectItem value="business">Business Engine - $6,000 (2-3 weeks)</SelectItem>
-                          <SelectItem value="enterprise">Custom Enterprise - $9,500+ (3-4 weeks)</SelectItem>
+                          <SelectItem value="enterprise">Custom Enterprise - $12,000+ (3-4 weeks)</SelectItem>
                         </SelectContent>
                       </Select>
                       {form.formState.errors.package && (

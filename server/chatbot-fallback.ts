@@ -21,7 +21,7 @@ export function getFallbackResponse(userMessage: string): string {
 • Good for businesses planning to scale
 • Takes about 3-4 weeks
 
-**Custom Enterprise - $9,500+** (For complex projects)
+**Custom Enterprise - $12,000+** (For complex projects)
 • Fully custom solutions for unique business needs
 • E-commerce, advanced features, unlimited possibilities
 • Timeline depends on scope
@@ -186,7 +186,7 @@ Ready to start selling online? Let's build your digital storefront!`;
 **Our Services:**
 • Essential Presence: $3,500 (great starting point for most businesses)
 • Business Engine: $6,000 (for businesses needing more features)
-• Custom Enterprise: $9,500+ (for complex, custom projects)
+• Custom Enterprise: $12,000+ (for complex, custom projects)
 
 **What I'd love to know:** What brings you here today? Are you exploring options for a new website, looking to upgrade what you have, or do you have specific questions about our services?
 

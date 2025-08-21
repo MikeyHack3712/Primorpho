@@ -45,7 +45,7 @@ export default function LiveChatWidget() {
     const msg = userMessage.toLowerCase();
     
     if (msg.includes("price") || msg.includes("cost")) {
-      return "Our packages start at $3,500 for Essential Presence, $6,000 for Business Engine, and $9,500+ for Custom Enterprise. Would you like details on any specific package?";
+      return "Our packages start at $3,500 for Essential Presence, $6,000 for Business Engine, and $12,000+ for Custom Enterprise. Would you like details on any specific package?";
     }
     
     if (msg.includes("time") || msg.includes("long")) {

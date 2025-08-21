@@ -205,7 +205,7 @@ export default function Contact() {
                     <SelectContent className="bg-gray-900/90 border-gray-600/50">
                       <SelectItem value="essential">Essential Presence - $3,500</SelectItem>
                       <SelectItem value="business">Business Engine - $6,000</SelectItem>
-                      <SelectItem value="enterprise">Custom Enterprise - $9,500</SelectItem>
+                      <SelectItem value="enterprise">Custom Enterprise - $12,000</SelectItem>
                       <SelectItem value="custom">Custom Quote</SelectItem>
                       <SelectItem value="audit">Website Audit Only</SelectItem>
                     </SelectContent>

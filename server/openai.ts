@@ -78,7 +78,7 @@ PRICING (share when they ask about investment options):
 - Good for businesses planning to scale
 - Takes about 3-4 weeks
 
-**Custom Enterprise: $9,500+** (For complex projects)
+**Custom Enterprise: $12,000+** (For complex projects)
 - Fully custom solutions for unique business needs
 - E-commerce, complex features, unlimited possibilities
 - Timeline depends on scope, usually 4-6 weeks

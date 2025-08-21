@@ -153,7 +153,7 @@ export default function ContactConservative() {
                       <SelectContent className="bg-white border-gray-200">
                         <SelectItem value="essential">Essential Presence - $3,500</SelectItem>
                         <SelectItem value="business">Business Engine - $6,000</SelectItem>
-                        <SelectItem value="enterprise">Custom Enterprise - $9,500+</SelectItem>
+                        <SelectItem value="enterprise">Custom Enterprise - $12,000+</SelectItem>
                         <SelectItem value="custom">Custom Quote</SelectItem>
                         <SelectItem value="audit">Website Audit Only</SelectItem>
                       </SelectContent>

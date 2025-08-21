@@ -238,7 +238,7 @@ export default function Portfolio() {
               <ul className="space-y-2 text-gray-300 text-sm">
                 <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Essential Presence - $3,500</Link></li>
                 <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Business Engine - $6,000</Link></li>
-                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Custom Enterprise - $9,500+</Link></li>
+                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Custom Enterprise - $12,000+</Link></li>
               </ul>
             </div>
             
