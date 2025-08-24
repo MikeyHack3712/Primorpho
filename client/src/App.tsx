@@ -43,6 +43,12 @@ import AdminLogin from "@/pages/admin-login";
 import Admin from "@/pages/admin";
 import NotFound from "@/pages/not-found";
 
+// Onboarding Pages
+import ClientIntake from "@/pages/client-intake";
+import OnboardingPage from "@/pages/onboarding";
+import ClientPortal from "@/pages/client-portal";
+import OnboardingResources from "@/pages/onboarding-resources";
+
 function Router() {
   const [location] = useLocation();
   const urlParams = new URLSearchParams(window.location.search);
@@ -80,6 +86,12 @@ function Router() {
       <Route path="/portal/debug" component={PortalDebug} />
       <Route path="/portal" component={PortalDashboard} />
       <Route path="/portal/project/:id" component={PortalProject} />
+      
+      {/* Onboarding Routes */}
+      <Route path="/client-intake" component={ClientIntake} />
+      <Route path="/onboarding" component={OnboardingPage} />
+      <Route path="/client-portal" component={ClientPortal} />
+      <Route path="/resources" component={OnboardingResources} />
       
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin" component={Admin} />

@@ -10,6 +10,7 @@ import {
   integer,
   decimal,
 } from "drizzle-orm/pg-core";
+import { relations, sql } from "drizzle-orm";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -223,6 +224,40 @@ export const projectStatusHistory = pgTable("project_status_history", {
   notes: text("notes"),
 });
 
+// Add onboarding-specific tables
+export const clientDocuments = pgTable("client_documents", {
+  id: serial("id").primaryKey(),
+  clientId: integer("client_id").references(() => clients.id, { onDelete: "cascade" }).notNull(),
+  projectId: integer("project_id").references(() => projects.id, { onDelete: "cascade" }),
+  title: text("title").notNull(),
+  type: text("type").notNull(), // contract, invoice, deliverable, resource
+  filePath: text("file_path"),
+  fileUrl: text("file_url"),
+  status: text("status").notNull().default("pending"), // pending, signed, approved, rejected
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
+});
+
+export const clientMessages = pgTable("client_messages", {
+  id: serial("id").primaryKey(),
+  clientId: integer("client_id").references(() => clients.id, { onDelete: "cascade" }).notNull(),
+  projectId: integer("project_id").references(() => projects.id, { onDelete: "cascade" }),
+  fromClient: boolean("from_client").notNull(),
+  subject: text("subject"),
+  message: text("message").notNull(),
+  isRead: boolean("is_read").default(false),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
+export const onboardingSteps = pgTable("onboarding_steps", {
+  id: serial("id").primaryKey(),
+  clientId: integer("client_id").references(() => clients.id, { onDelete: "cascade" }).notNull(),
+  step: text("step").notNull(), // welcome, intake, overview, contract, payment, portal-setup
+  status: text("status").notNull().default("pending"), // pending, completed, skipped
+  completedAt: timestamp("completed_at"),
+  createdAt: timestamp("created_at").defaultNow(),
+});
+
 // Schema types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -251,15 +286,19 @@ export type MoodBoard = typeof moodBoards.$inferSelect;
 export type InsertConsultation = typeof consultations.$inferInsert;
 export type Consultation = typeof consultations.$inferSelect;
 
-// Client Portal Types
-export type InsertClient = typeof clients.$inferInsert;
+// Client Portal Types (keeping existing structure)
 export type Client = typeof clients.$inferSelect;
-
-export type InsertProject = typeof projects.$inferInsert;
+export type InsertClient = typeof clients.$inferInsert;
 export type Project = typeof projects.$inferSelect;
-
-export type InsertProjectMilestone = typeof projectMilestones.$inferInsert;
+export type InsertProject = typeof projects.$inferInsert;
 export type ProjectMilestone = typeof projectMilestones.$inferSelect;
+export type InsertProjectMilestone = typeof projectMilestones.$inferInsert;
+export type ClientDocument = typeof clientDocuments.$inferSelect;
+export type InsertClientDocument = typeof clientDocuments.$inferInsert;
+export type ClientMessage = typeof clientMessages.$inferSelect;
+export type InsertClientMessage = typeof clientMessages.$inferInsert;
+export type OnboardingStep = typeof onboardingSteps.$inferSelect;
+export type InsertOnboardingStep = typeof onboardingSteps.$inferInsert;
 
 export type InsertDeliverable = typeof deliverables.$inferInsert;
 export type Deliverable = typeof deliverables.$inferSelect;
@@ -378,3 +417,53 @@ export const projectStatusUpdateSchema = z.object({
 export const projectProgressSchema = z.object({
   progressPercentage: z.number().min(0).max(100),
 });
+
+// Client Intake Form Schema
+export const clientIntakeSchema = z.object({
+  // Personal Information
+  firstName: z.string().min(1, "First name is required"),
+  lastName: z.string().min(1, "Last name is required"),
+  email: z.string().email("Please enter a valid email address"),
+  phone: z.string().min(1, "Phone number is required"),
+  company: z.string().min(1, "Company name is required"),
+  position: z.string().min(1, "Position is required"),
+  
+  // Project Details
+  projectType: z.string().min(1, "Please select a project type"),
+  budget: z.string().min(1, "Please select a budget range"),
+  timeline: z.string().min(1, "Please select a timeline"),
+  
+  // Business Goals
+  primaryGoal: z.string().min(1, "Primary goal is required"),
+  targetAudience: z.string().min(1, "Target audience is required"),
+  currentWebsite: z.string().optional(),
+  
+  // Features & Functionality
+  requiredFeatures: z.array(z.string()).min(1, "Please select at least one required feature"),
+  ecommerceNeeds: z.string().optional(),
+  contentManagement: z.string().optional(),
+  
+  // Design & Branding
+  designStyle: z.string().min(1, "Please select a design style"),
+  brandColors: z.string().optional(),
+  inspiration: z.string().optional(),
+  
+  // Technical Requirements
+  hostingPreference: z.string().optional(),
+  domainStatus: z.string().optional(),
+  integrations: z.array(z.string()).default([]),
+  
+  // Communication & Process
+  communicationPreference: z.string().min(1, "Please select a communication preference"),
+  availabilityWindows: z.array(z.string()).default([]),
+  
+  // Additional Information
+  additionalRequirements: z.string().optional(),
+  previousExperience: z.string().optional(),
+  hearAboutUs: z.string().optional(),
+  
+  // Agreement
+  agreesToTerms: z.boolean().refine(val => val === true, "You must agree to the terms and conditions"),
+});
+
+export type ClientIntakeForm = z.infer<typeof clientIntakeSchema>;

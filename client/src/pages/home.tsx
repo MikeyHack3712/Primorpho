@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
-import { ArrowRight, Clock, CheckCircle, Zap } from "lucide-react";
+import { ArrowRight, Clock, CheckCircle, Zap, Users, Target, FileText, Star, CheckCircle2, Shield, Award } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 import PersonalizedGreeting from "@/components/ui/personalized-greeting";
 import tropiKreyolImage from "../assets/tropi-kreyol-flavors.svg";
@@ -381,6 +381,76 @@ export default function Home() {
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Professional Onboarding CTA */}
+      <section className="py-20 px-4 relative">
+        <div className="max-w-6xl mx-auto">
+          <div className="backdrop-blur-lg bg-gradient-to-r from-cyan-500/10 via-purple-500/10 to-yellow-500/10 border border-cyan-400/30 rounded-2xl p-8 md:p-12">
+            <div className="text-center mb-8">
+              <h2 className="text-3xl md:text-4xl font-bold mb-4">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300">
+                  READY TO START YOUR PROJECT?
+                </span>
+              </h2>
+              <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto">
+                Our professional onboarding process ensures your project starts strong and stays on track
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+              <div className="text-center p-6 bg-white/5 rounded-lg border border-gray-600/30">
+                <div className="w-12 h-12 bg-cyan-400/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <FileText className="w-6 h-6 text-cyan-400" />
+                </div>
+                <h3 className="font-semibold text-white mb-2">Detailed Intake</h3>
+                <p className="text-sm text-gray-400">Share your vision, goals, and requirements with our structured intake form</p>
+              </div>
+              <div className="text-center p-6 bg-white/5 rounded-lg border border-gray-600/30">
+                <div className="w-12 h-12 bg-purple-400/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <Target className="w-6 h-6 text-purple-400" />
+                </div>
+                <h3 className="font-semibold text-white mb-2">Clear Process</h3>
+                <p className="text-sm text-gray-400">Understand exactly what to expect at each phase of your project</p>
+              </div>
+              <div className="text-center p-6 bg-white/5 rounded-lg border border-gray-600/30">
+                <div className="w-12 h-12 bg-yellow-400/20 rounded-lg flex items-center justify-center mx-auto mb-4">
+                  <Users className="w-6 h-6 text-yellow-400" />
+                </div>
+                <h3 className="font-semibold text-white mb-2">Dedicated Portal</h3>
+                <p className="text-sm text-gray-400">Track progress, communicate, and access resources through your client dashboard</p>
+              </div>
+            </div>
+
+            <div className="text-center">
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button 
+                  size="lg" 
+                  className="bg-cyan-500 hover:bg-cyan-600 text-black font-semibold px-8 py-4 text-lg"
+                  asChild
+                >
+                  <Link href="/client-intake">
+                    Start Professional Onboarding
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Link>
+                </Button>
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  className="border-2 border-cyan-400/50 text-cyan-400 hover:bg-cyan-400/10 hover:border-cyan-400/80 px-8 py-4 text-lg font-semibold"
+                  asChild
+                >
+                  <Link href="/resources">
+                    View Onboarding Guide
+                  </Link>
+                </Button>
+              </div>
+              <p className="text-sm text-gray-400 mt-4">
+                Professional process • Clear communication • Transparent progress tracking
+              </p>
+            </div>
           </div>
         </div>
       </section>

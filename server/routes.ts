@@ -14,6 +14,7 @@ import {
   clientLoginSchema,
   createClientSchema,
   projectNoteSchema,
+  clientIntakeSchema,
 } from "@shared/schema";
 import { z } from "zod";
 import * as cheerio from "cheerio";
@@ -65,6 +66,158 @@ export async function registerRoutes(app: Express): Promise<Server> {
     
     next();
   };
+
+  // Client intake form submission
+  app.post("/api/client-intake", rateLimit(3, 60000), async (req, res) => {
+    try {
+      const intakeData = clientIntakeSchema.parse(req.body);
+      
+      // Store the client intake data
+      const submission = await storage.createContactSubmission({
+        name: `${intakeData.firstName} ${intakeData.lastName}`,
+        email: intakeData.email,
+        phone: intakeData.phone,
+        business: intakeData.company,
+        package: `${intakeData.projectType} - ${intakeData.budget}`,
+        currentWebsite: intakeData.currentWebsite || "",
+        goals: intakeData.primaryGoal,
+        description: `Professional Client Intake Submission:
+        
+Company: ${intakeData.company}
+Position: ${intakeData.position}
+Project Type: ${intakeData.projectType}
+Budget: ${intakeData.budget}
+Timeline: ${intakeData.timeline}
+
+Business Goals:
+${intakeData.primaryGoal}
+
+Target Audience: ${intakeData.targetAudience}
+
+Required Features: ${intakeData.requiredFeatures.join(", ")}
+Design Style: ${intakeData.designStyle}
+
+Communication Preference: ${intakeData.communicationPreference}
+
+${intakeData.additionalRequirements ? `Additional Requirements: ${intakeData.additionalRequirements}` : ""}`,
+        status: "new"
+      });
+
+      // Send confirmation email to client
+      const clientEmailHtml = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #f8f9fa; padding: 20px;">
+          <div style="background: linear-gradient(135deg, #1a1a1a, #2d2d2d); color: white; padding: 30px; border-radius: 12px; margin-bottom: 20px;">
+            <h1 style="margin: 0; font-size: 24px; background: linear-gradient(45deg, #00bcd4, #9c27b0, #ffeb3b); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Thank You for Your Detailed Submission!</h1>
+          </div>
+          
+          <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">
+              Dear ${intakeData.firstName},
+            </p>
+            
+            <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">
+              We've received your comprehensive project intake form and are excited about the opportunity to work with ${intakeData.company}. Your detailed information helps us understand your vision and requirements perfectly.
+            </p>
+            
+            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+              <h3 style="color: #2d2d2d; margin-top: 0;">What happens next:</h3>
+              <ul style="color: #555; line-height: 1.8;">
+                <li><strong>Within 24 hours:</strong> Our team will review your submission and prepare a tailored proposal</li>
+                <li><strong>Initial consultation:</strong> We'll schedule a detailed discussion about your project</li>
+                <li><strong>Custom proposal:</strong> You'll receive a comprehensive proposal with timeline and investment details</li>
+                <li><strong>Project kickoff:</strong> Once approved, we'll begin the professional onboarding process</li>
+              </ul>
+            </div>
+            
+            <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">
+              Questions? Reply to this email or call us directly. We're here to ensure your project exceeds expectations.
+            </p>
+            
+            <div style="text-align: center; margin: 30px 0;">
+              <a href="https://primorpho.com/resources" style="background: linear-gradient(45deg, #00bcd4, #9c27b0); color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">View Onboarding Resources</a>
+            </div>
+            
+            <div style="border-top: 1px solid #eee; padding-top: 20px; margin-top: 30px; color: #666; font-size: 14px;">
+              <p><strong>Primorpho</strong> - Custom Web Development</p>
+              <p>Professional • Reliable • Results-Driven</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Send notification email to admin
+      const adminEmailHtml = `
+        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
+          <h2 style="color: #2d2d2d;">New Professional Client Intake Submission</h2>
+          
+          <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3 style="color: #2d2d2d; margin-top: 0;">Client Information</h3>
+            <p><strong>Name:</strong> ${intakeData.firstName} ${intakeData.lastName}</p>
+            <p><strong>Email:</strong> ${intakeData.email}</p>
+            <p><strong>Phone:</strong> ${intakeData.phone}</p>
+            <p><strong>Company:</strong> ${intakeData.company}</p>
+            <p><strong>Position:</strong> ${intakeData.position}</p>
+          </div>
+          
+          <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3 style="color: #2d2d2d; margin-top: 0;">Project Details</h3>
+            <p><strong>Project Type:</strong> ${intakeData.projectType}</p>
+            <p><strong>Budget:</strong> ${intakeData.budget}</p>
+            <p><strong>Timeline:</strong> ${intakeData.timeline}</p>
+            <p><strong>Primary Goal:</strong> ${intakeData.primaryGoal}</p>
+            <p><strong>Target Audience:</strong> ${intakeData.targetAudience}</p>
+            <p><strong>Required Features:</strong> ${intakeData.requiredFeatures.join(", ")}</p>
+            <p><strong>Design Style:</strong> ${intakeData.designStyle}</p>
+            <p><strong>Communication Preference:</strong> ${intakeData.communicationPreference}</p>
+          </div>
+          
+          ${intakeData.additionalRequirements ? `
+          <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
+            <h3 style="color: #2d2d2d; margin-top: 0;">Additional Requirements</h3>
+            <p>${intakeData.additionalRequirements}</p>
+          </div>
+          ` : ''}
+          
+          <div style="text-align: center; margin: 30px 0;">
+            <a href="https://primorpho.com/admin" style="background: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">View in Admin Panel</a>
+          </div>
+        </div>
+      `;
+
+      try {
+        // Send client confirmation
+        await sendEmailViaGmail({
+          to: intakeData.email,
+          subject: "Professional Onboarding Started - Welcome to Primorpho!",
+          html: clientEmailHtml
+        });
+
+        // Send admin notification
+        await sendEmailViaGmail({
+          to: process.env.NOTIFICATION_EMAIL || "mike@primorpho.com",
+          subject: `New Professional Client Intake: ${intakeData.firstName} ${intakeData.lastName} (${intakeData.company})`,
+          html: adminEmailHtml
+        });
+      } catch (emailError) {
+        console.error("Email sending failed:", emailError);
+        // Continue even if email fails
+      }
+      
+      res.json({ 
+        success: true, 
+        message: "Your professional intake submission has been received. We'll contact you within 24 hours!",
+        submissionId: submission.id
+      });
+    } catch (error) {
+      console.error("Client intake submission error:", error);
+      res.status(400).json({ 
+        success: false, 
+        message: error instanceof z.ZodError 
+          ? "Please check your form and ensure all required fields are filled correctly." 
+          : "Unable to process your submission right now. Please try again."
+      });
+    }
+  });
 
   // Contact form submission
   app.post("/api/contact", rateLimit(5, 60000), async (req, res) => {
