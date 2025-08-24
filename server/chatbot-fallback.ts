@@ -193,7 +193,7 @@ Ready to dominate online selling? Let's discuss your e-commerce strategy!`;
   }
   
   // Default helpful response
-  return `Hi! I'm Sarah, your AI assistant at Primorpho. I help businesses figure out the best approach for their website projects.
+  return `Hi! I'm Melie, your AI assistant at Primorpho. I help businesses figure out the best approach for their website projects.
 
 **I can help you with:**
 • Understanding our different packages and what's included

@@ -101,7 +101,7 @@ export default function Home() {
             <div className="flex items-center justify-center gap-3 text-center">
               <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
               <div>
-                <p className="text-white text-sm font-semibold">💬 Questions? Our AI assistant is here to help 24/7</p>
+                <p className="text-white text-sm font-semibold">💬 Questions? Melie, our AI assistant, is here to help 24/7</p>
                 <p className="text-gray-400 text-xs mt-1">Get instant answers about services, pricing, or project details</p>
               </div>
             </div>
