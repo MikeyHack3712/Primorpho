@@ -29,13 +29,13 @@ export default function Portfolio() {
         <div className="max-w-6xl mx-auto text-center">
 
           
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title break-words">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title break-words hyphens-none whitespace-normal px-2">
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">OUR</span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">WORK</span>
           </h1>
           
           <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-4 md:p-6 mb-4 md:mb-8">
-            <p className="text-lg md:text-xl text-gray-300 leading-relaxed break-words">
+            <p className="text-base sm:text-lg md:text-xl text-gray-300 leading-relaxed break-words hyphens-none overflow-wrap-anywhere">
               Featured project: <span className="text-cyan-300">KMBX West</span> construction platform.
             </p>
           </div>

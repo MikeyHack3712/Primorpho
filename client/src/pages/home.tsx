@@ -16,7 +16,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto text-center relative mobile-balanced-padding">
 
           
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title px-2 mobile-text-center">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title px-2 mobile-text-center break-words hyphens-none whitespace-normal">
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">
               CUSTOM WEBSITES
             </span>
@@ -26,46 +26,48 @@ export default function Home() {
           </h1>
           
           <div className="max-w-4xl mx-auto mb-4 md:mb-8 px-4 mobile-centered">
-            <p className="text-lg md:text-2xl text-cyan-200 font-medium mb-3 leading-relaxed break-words">
+            <p className="text-base sm:text-lg md:text-xl lg:text-2xl text-cyan-200 font-medium mb-3 leading-relaxed break-words hyphens-none overflow-wrap-anywhere">
               Custom web design & digital solutions for growing businesses
             </p>
-            <p className="text-base md:text-lg text-readable leading-relaxed break-words">
+            <p className="text-sm sm:text-base md:text-lg text-readable leading-relaxed break-words hyphens-none overflow-wrap-anywhere">
               We build <span className="text-cyan-300 font-semibold">premium websites and platforms</span> with exceptional functionality and design. Handcrafted solutions built to professional standards.
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 md:gap-6 justify-center mb-6 md:mb-12 px-2 md:px-4 mobile-centered">
+          <div className="flex flex-col gap-3 md:gap-4 justify-center mb-6 md:mb-12 px-4 md:px-8 max-w-4xl mx-auto">
             <Button 
               size="lg" 
-              className="relative bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-2 border-cyan-400/50 text-white hover:border-cyan-400/80 hover:shadow-[0_0_30px_rgba(103,232,249,0.4)] px-6 md:px-8 py-4 md:py-6 text-base md:text-lg font-bold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto whitespace-nowrap"
+              className="relative bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-2 border-cyan-400/50 text-white hover:border-cyan-400/80 hover:shadow-[0_0_30px_rgba(103,232,249,0.4)] px-4 sm:px-6 md:px-8 py-3 sm:py-4 md:py-6 text-sm sm:text-base md:text-lg font-bold tracking-wide transition-all duration-300 group overflow-hidden w-full"
               asChild
             >
               <Link href="/contact">
                 <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/10 via-cyan-300/20 to-purple-400/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                <span className="relative z-10">GET FREE QUOTE</span>
-                <ArrowRight className="w-4 md:w-5 h-4 md:h-5 ml-2 md:ml-3 relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
+                <span className="relative z-10 break-words">GET FREE QUOTE</span>
+                <ArrowRight className="w-4 h-4 ml-2 relative z-10 group-hover:translate-x-1 transition-transform duration-300 flex-shrink-0" />
               </Link>
             </Button>
-            <Button 
-              size="lg" 
-              className="relative bg-gradient-to-r from-purple-500/20 to-purple-600/20 border-2 border-purple-400/50 text-white hover:border-purple-400/80 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] px-6 md:px-8 py-4 md:py-6 text-base md:text-lg font-semibold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto whitespace-nowrap"
-              asChild
-            >
-              <Link href="/portfolio">
-                <div className="absolute inset-0 bg-gradient-to-r from-purple-400/10 via-purple-300/20 to-purple-500/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                <span className="relative z-10">SEE OUR WORK</span>
-              </Link>
-            </Button>
-            <Button 
-              size="lg" 
-              className="relative bg-gradient-to-r from-yellow-500/20 to-yellow-600/20 border-2 border-yellow-400/50 text-white hover:border-yellow-400/80 hover:shadow-[0_0_30px_rgba(234,179,8,0.4)] px-4 md:px-6 py-4 md:py-6 text-sm md:text-base font-semibold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto whitespace-nowrap"
-              asChild
-            >
-              <Link href="/book-consultation">
-                <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/10 via-yellow-300/20 to-yellow-500/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                <span className="relative z-10">BOOK CONSULTATION</span>
-              </Link>
-            </Button>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 md:gap-4">
+              <Button 
+                size="lg" 
+                className="relative bg-gradient-to-r from-purple-500/20 to-purple-600/20 border-2 border-purple-400/50 text-white hover:border-purple-400/80 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] px-4 sm:px-6 py-3 sm:py-4 text-sm sm:text-base font-semibold tracking-wide transition-all duration-300 group overflow-hidden w-full"
+                asChild
+              >
+                <Link href="/portfolio">
+                  <div className="absolute inset-0 bg-gradient-to-r from-purple-400/10 via-purple-300/20 to-purple-500/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                  <span className="relative z-10 break-words">SEE OUR WORK</span>
+                </Link>
+              </Button>
+              <Button 
+                size="lg" 
+                className="relative bg-gradient-to-r from-yellow-500/20 to-yellow-600/20 border-2 border-yellow-400/50 text-white hover:border-yellow-400/80 hover:shadow-[0_0_30px_rgba(234,179,8,0.4)] px-4 sm:px-6 py-3 sm:py-4 text-sm sm:text-base font-semibold tracking-wide transition-all duration-300 group overflow-hidden w-full"
+                asChild
+              >
+                <Link href="/book-consultation">
+                  <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/10 via-yellow-300/20 to-yellow-500/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+                  <span className="relative z-10 break-words">BOOK CONSULTATION</span>
+                </Link>
+              </Button>
+            </div>
           </div>
 
           {/* Key Highlights */}

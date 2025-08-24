@@ -202,12 +202,12 @@ export default function Services() {
       {/* Header */}
       <section className="relative pt-20 md:pt-24 pb-6 md:pb-8 px-4">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 md:mb-6 page-title break-words">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-6 page-title break-words hyphens-none whitespace-normal px-2">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">
               OUR SERVICES
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto break-words">
+          <p className="text-base sm:text-lg md:text-xl text-readable max-w-3xl mx-auto break-words hyphens-none overflow-wrap-anywhere px-4">
             Professional web design and development services to help your business grow online.
           </p>
         </div>
@@ -325,10 +325,10 @@ export default function Services() {
       <section className="py-8 md:py-12 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-8 md:mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 md:mb-6 text-cyan-400 break-words">
+            <h2 className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold mb-4 md:mb-6 text-cyan-400 break-words hyphens-none px-2">
               Strategic Investment Levels
             </h2>
-            <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto break-words mb-4">
+            <p className="text-base sm:text-lg md:text-xl text-readable max-w-3xl mx-auto break-words hyphens-none overflow-wrap-anywhere mb-4 px-4">
               Every project is custom-built for your unique goals. These levels represent starting points for our strategic partnership.
             </p>
             <div className="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 rounded-lg px-4 py-2">

@@ -74,13 +74,13 @@ export default function Contact() {
         <div className="max-w-6xl mx-auto text-center">
 
           
-          <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title break-words">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title break-words hyphens-none whitespace-normal px-2">
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">GET IN</span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">TOUCH</span>
           </h1>
           
           <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-4 md:p-6 mb-4 md:mb-8">
-            <p className="text-lg md:text-xl text-readable leading-relaxed break-words">
+            <p className="text-base sm:text-lg md:text-xl text-readable leading-relaxed break-words hyphens-none overflow-wrap-anywhere">
               Ready to upgrade your <span className="text-cyan-300 font-semibold">website</span>?
             </p>
           </div>
@@ -95,10 +95,10 @@ export default function Contact() {
               <Badge className="mb-3 md:mb-4 bg-cyan-300/20 text-cyan-300 border-cyan-300/50 text-sm md:text-lg px-3 md:px-4 py-1 md:py-2">
                 PREMIUM PARTNERSHIP
               </Badge>
-              <h2 className="text-cyan-300 text-lg md:text-xl tracking-wide mb-3 md:mb-4 text-subheading break-words">
+              <h2 className="text-cyan-300 text-base sm:text-lg md:text-xl tracking-wide mb-3 md:mb-4 text-subheading break-words hyphens-none">
                 PREMIUM WEB DEVELOPMENT FOR <span className="text-yellow-300">GROWING</span> BUSINESSES
               </h2>
-              <p className="text-readable mb-3 md:mb-4 text-sm md:text-base break-words">
+              <p className="text-readable mb-3 md:mb-4 text-sm md:text-base break-words hyphens-none overflow-wrap-anywhere">
                 Professional websites that deliver results and help your business succeed online.
               </p>
               <div className="grid grid-cols-3 gap-2 md:gap-4">

@@ -172,8 +172,8 @@ export default function ClientIntakePage() {
                   <div className="flex items-center gap-3">
                     <Building className="w-6 h-6 text-cyan-400" />
                     <div>
-                      <CardTitle className="text-white">Company Information</CardTitle>
-                      <CardDescription className="text-gray-400">
+                      <CardTitle className="text-white break-words hyphens-none">Company Information</CardTitle>
+                      <CardDescription className="text-gray-400 break-words hyphens-none overflow-wrap-anywhere">
                         Basic details about you and your business
                       </CardDescription>
                     </div>
