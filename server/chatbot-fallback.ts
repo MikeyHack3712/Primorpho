@@ -39,22 +39,33 @@ Most businesses start with Foundation since it establishes a strong professional
   
   // Service questions
   if (message.includes('service') || message.includes('what do you do') || message.includes('development')) {
-    return `We specialize in custom web development with these core services:
+    return `We specialize in custom web development with these comprehensive services:
 
+**Core Services:**
 • **Custom Website Design** - Unique, professional designs that reflect your brand
 • **Full Website Development** - Custom coded websites (no templates!)
+• **E-commerce Solutions** - Complete online stores with advanced selling capabilities
+• **Dropshipping Platforms** - Automated systems with supplier integrations
 • **Mobile Optimization** - Perfect performance on all devices
-• **SEO Fundamentals** - Built-in optimization to help you get found online
-• **E-commerce Setup** - Complete online stores with payment processing
+• **SEO & Digital Marketing** - Built-in optimization and marketing tools
 • **Maintenance & Support** - Ongoing technical support and updates
 
-**Popular Add-ons:**
-• E-commerce Store: $1,500
-• Professional Photography: $800
-• Advanced SEO Package: $700
-• Premium Animations: $750
+**E-commerce & Business Features:**
+• Multi-vendor marketplaces
+• Subscription billing systems
+• Inventory management
+• Payment processing (Stripe, PayPal)
+• Shipping integrations
+• Customer management systems
+• Analytics & reporting
 
-Ready to get started? Contact us for a free consultation!`;
+**Popular Add-ons:**
+• Advanced E-commerce Platform: $2,800
+• Dropshipping System: $3,200
+• AI Chatbot Integration: $750
+• Professional Photography: $800
+
+Ready to get started? Contact us for a free strategy consultation!`;
   }
   
   // Timeline/process questions
@@ -149,34 +160,36 @@ Ready to transform your online presence? Let's discuss your project!`;
   }
   
   // E-commerce questions
-  if (message.includes('ecommerce') || message.includes('e-commerce') || message.includes('online store') || message.includes('shop')) {
-    return `We create powerful e-commerce solutions that drive sales:
+  if (message.includes('ecommerce') || message.includes('e-commerce') || message.includes('online store') || message.includes('shop') || message.includes('dropship')) {
+    return `We create comprehensive e-commerce and dropshipping solutions:
 
-**E-commerce Features:**
-• Product catalog management
-• Secure payment processing (Stripe, PayPal, etc.)
-• Inventory tracking & management
-• Order management system
-• Shipping integration
-• Customer accounts & profiles
-• Mobile-optimized shopping experience
+**E-commerce Solutions:**
+• **Basic Online Store ($1,500)** - Essential selling features
+• **Advanced E-commerce Platform ($2,800)** - Full-featured store with analytics
+• **Dropshipping Platform ($3,200)** - Automated supplier integrations
+• **Multi-Vendor Marketplace ($4,500)** - Your own Amazon-style platform
+• **Subscription E-commerce ($2,100)** - Recurring billing systems
 
-**E-commerce Add-on: $1,500**
-Perfect for Business Engine and Custom Enterprise packages.
+**Advanced Features:**
+• Real-time inventory management & alerts
+• Automated order processing & fulfillment
+• Multi-supplier management systems
+• Profit margin calculators
+• Customer service automation
+• Advanced analytics & reporting
+• Mobile shopping optimization
+• International shipping support
 
-**Included:**
-• Complete store setup
-• Payment gateway integration
-• Product upload & organization
-• Tax & shipping configuration
-• Order management training
+**Payment & Fulfillment:**
+• Stripe, PayPal, and other gateways
+• Real-time shipping calculations
+• Tax management & compliance
+• Order tracking systems
+• Return & refund handling
 
-**Popular E-commerce Platforms:**
-• Custom solutions for maximum flexibility
-• Shopify integration when preferred
-• WooCommerce for WordPress sites
+**Perfect for:** Product sellers, dropshippers, subscription businesses, and multi-vendor platforms.
 
-Ready to start selling online? Let's build your digital storefront!`;
+Ready to dominate online selling? Let's discuss your e-commerce strategy!`;
   }
   
   // Default helpful response

@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
-import { ArrowRight, CheckCircle, Code, Palette, Smartphone, Search, Wrench, ShoppingCart, Zap, Clock, Award } from "lucide-react";
+import { ArrowRight, CheckCircle, Code, Palette, Smartphone, Search, Wrench, ShoppingCart, Zap, Clock, Award, TrendingUp, Package, CreditCard, Truck, BarChart, Users, Globe, Shield } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 
 export default function Services() {
@@ -36,6 +36,42 @@ export default function Services() {
       color: "purple"
     },
     {
+      id: "ecommerce-solutions",
+      title: "E-commerce Solutions",
+      icon: ShoppingCart,
+      description: "Complete online stores with advanced selling capabilities and payment processing.",
+      features: [
+        "Full product catalog management",
+        "Secure payment gateways (Stripe, PayPal)",
+        "Inventory tracking & alerts",
+        "Order management system",
+        "Shipping & tax calculations",
+        "Customer accounts & profiles",
+        "Advanced search & filtering",
+        "Mobile shopping optimization"
+      ],
+      color: "orange",
+      badge: "Popular"
+    },
+    {
+      id: "dropshipping-platforms",
+      title: "Dropshipping Platforms",
+      icon: Zap,
+      description: "Automated dropshipping systems with supplier integrations and order fulfillment.",
+      features: [
+        "Supplier API integrations",
+        "Automated order processing",
+        "Real-time inventory sync",
+        "Multi-supplier management",
+        "Profit margin calculators",
+        "Customer service automation",
+        "Performance analytics",
+        "Return & refund handling"
+      ],
+      color: "green",
+      badge: "Trending"
+    },
+    {
       id: "mobile-optimization",
       title: "Mobile Optimization",
       icon: Smartphone,
@@ -45,21 +81,26 @@ export default function Services() {
         "Touch-friendly interface",
         "Fast mobile loading",
         "Cross-device compatibility",
-        "Mobile SEO"
+        "Mobile SEO",
+        "Progressive Web App (PWA)",
+        "Offline functionality"
       ],
-      color: "green"
+      color: "blue"
     },
     {
-      id: "seo-fundamentals",
-      title: "SEO Fundamentals",
+      id: "seo-marketing",
+      title: "SEO & Digital Marketing",
       icon: Search,
-      description: "Search engine optimization to help customers find your website.",
+      description: "Search engine optimization and marketing tools to grow your online presence.",
       features: [
-        "On-page SEO setup",
-        "Meta tags & data",
-        "Speed optimization",
-        "Analytics setup",
-        "Search submission"
+        "Technical SEO optimization",
+        "Local SEO setup",
+        "Content marketing integration",
+        "Social media integration",
+        "Email marketing automation",
+        "Analytics & conversion tracking",
+        "Google Ads integration",
+        "Performance reporting"
       ],
       color: "yellow"
     },
@@ -69,28 +110,15 @@ export default function Services() {
       icon: Wrench,
       description: "Ongoing maintenance and support to keep your website running smoothly.",
       features: [
-        "Security updates",
-        "Performance monitoring",
+        "Security updates & monitoring",
+        "Performance optimization",
         "Content updates",
         "Technical support",
-        "Backup & recovery"
+        "Backup & recovery",
+        "SSL certificate management",
+        "Uptime monitoring"
       ],
-      color: "blue"
-    },
-    {
-      id: "ecommerce-setup",
-      title: "E-commerce Setup",
-      icon: ShoppingCart,
-      description: "Complete online store with payments and inventory management.",
-      features: [
-        "Product catalog",
-        "Secure payments",
-        "Inventory tracking",
-        "Order management",
-        "Shipping integration"
-      ],
-      color: "orange",
-      badge: "Optional"
+      color: "purple"
     }
   ];
 
@@ -197,7 +225,7 @@ export default function Services() {
                       <service.icon className="w-6 h-6" />
                     </div>
                     {service.badge && (
-                      <Badge variant="outline" className="text-yellow-400 border-yellow-400/30">
+                      <Badge variant="outline" className={service.badge === 'Popular' ? 'text-orange-400 border-orange-400/30' : service.badge === 'Trending' ? 'text-green-400 border-green-400/30' : 'text-yellow-400 border-yellow-400/30'}>
                         {service.badge}
                       </Badge>
                     )}
@@ -221,6 +249,74 @@ export default function Services() {
                 </CardContent>
               </Card>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Additional Specialized Services */}
+      <section className="py-8 md:py-12 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4 text-purple-400 break-words">
+              Specialized E-commerce & Business Solutions
+            </h2>
+            <p className="text-base md:text-lg text-readable max-w-3xl mx-auto break-words">
+              Advanced features and integrations for serious online businesses ready to scale.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-purple-400/30 p-6">
+              <div className="text-center">
+                <CreditCard className="w-8 h-8 text-purple-400 mx-auto mb-3" />
+                <h3 className="font-semibold text-purple-400 mb-2">Payment Processing</h3>
+                <ul className="text-sm text-gray-300 space-y-1">
+                  <li>• Stripe & PayPal integration</li>
+                  <li>• Subscription billing</li>
+                  <li>• Multi-currency support</li>
+                  <li>• Fraud protection</li>
+                </ul>
+              </div>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-green-400/30 p-6">
+              <div className="text-center">
+                <Truck className="w-8 h-8 text-green-400 mx-auto mb-3" />
+                <h3 className="font-semibold text-green-400 mb-2">Fulfillment & Shipping</h3>
+                <ul className="text-sm text-gray-300 space-y-1">
+                  <li>• Real-time shipping rates</li>
+                  <li>• Order tracking</li>
+                  <li>• Warehouse integrations</li>
+                  <li>• International shipping</li>
+                </ul>
+              </div>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-cyan-400/30 p-6">
+              <div className="text-center">
+                <BarChart className="w-8 h-8 text-cyan-400 mx-auto mb-3" />
+                <h3 className="font-semibold text-cyan-400 mb-2">Analytics & Reporting</h3>
+                <ul className="text-sm text-gray-300 space-y-1">
+                  <li>• Sales performance tracking</li>
+                  <li>• Customer behavior analysis</li>
+                  <li>• Inventory forecasting</li>
+                  <li>• ROI optimization</li>
+                </ul>
+              </div>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-yellow-400/30 p-6">
+              <div className="text-center">
+                <Users className="w-8 h-8 text-yellow-400 mx-auto mb-3" />
+                <h3 className="font-semibold text-yellow-400 mb-2">Customer Management</h3>
+                <ul className="text-sm text-gray-300 space-y-1">
+                  <li>• Customer profiles & history</li>
+                  <li>• Loyalty programs</li>
+                  <li>• Email automation</li>
+                  <li>• Support ticket system</li>
+                </ul>
+              </div>
+            </Card>
           </div>
         </div>
       </section>

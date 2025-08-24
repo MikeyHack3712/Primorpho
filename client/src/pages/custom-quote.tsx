@@ -119,15 +119,54 @@ export default function CustomQuote() {
       price: 2500
     },
 
-    // Technical Features
+    // E-commerce Features
     {
-      id: "ecommerce-store",
-      category: "Technical", 
-      name: "E-commerce Store",
+      id: "basic-ecommerce",
+      category: "E-commerce", 
+      name: "Basic Online Store",
       description: "Sell products online - customers can browse, buy, and pay directly on your website",
       price: 1500,
       badge: "Popular"
     },
+    {
+      id: "advanced-ecommerce",
+      category: "E-commerce",
+      name: "Advanced E-commerce Platform",
+      description: "Full-featured online store with inventory management, customer accounts, and advanced analytics",
+      price: 2800,
+      badge: "Recommended"
+    },
+    {
+      id: "dropshipping-platform",
+      category: "E-commerce",
+      name: "Dropshipping Platform",
+      description: "Automated dropshipping system with supplier integrations and order fulfillment",
+      price: 3200,
+      badge: "Hot"
+    },
+    {
+      id: "multi-vendor-marketplace",
+      category: "E-commerce",
+      name: "Multi-Vendor Marketplace",
+      description: "Allow multiple sellers to list products on your platform - like creating your own Amazon",
+      price: 4500
+    },
+    {
+      id: "subscription-ecommerce",
+      category: "E-commerce",
+      name: "Subscription E-commerce",
+      description: "Recurring billing system for subscription boxes, memberships, or service plans",
+      price: 2100
+    },
+    {
+      id: "inventory-management",
+      category: "E-commerce",
+      name: "Advanced Inventory Management",
+      description: "Real-time inventory tracking, low stock alerts, and automated reordering",
+      price: 1200
+    },
+
+    // Technical Features
     {
       id: "booking-system",
       category: "Technical",
@@ -156,6 +195,20 @@ export default function CustomQuote() {
       name: "Multi-language Support",
       description: "Your website automatically speaks different languages to reach more customers worldwide",
       price: 1100
+    },
+    {
+      id: "crm-integration",
+      category: "Technical",
+      name: "CRM Integration",
+      description: "Connect with Salesforce, HubSpot, or other customer management systems",
+      price: 1400
+    },
+    {
+      id: "api-integrations",
+      category: "Technical",
+      name: "Custom API Integrations",
+      description: "Connect your website to any third-party service or software your business uses",
+      price: 1600
     },
 
     // Marketing & SEO
@@ -190,7 +243,7 @@ export default function CustomQuote() {
     }
   ];
 
-  const categories = ["Design", "Content", "Technical", "Marketing"];
+  const categories = ["Design", "Content", "E-commerce", "Technical", "Marketing"];
 
   const getBadgeColor = (badge: string) => {
     switch (badge) {
