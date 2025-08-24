@@ -1687,3 +1687,35 @@ html {
   overflow-wrap: break-word !important;
   word-wrap: break-word !important;
 }
+/* Enhanced dropdown/select styling to prevent text overlap */
+[data-radix-select-content] {
+  background: rgb(17, 24, 39) !important;
+  border: 1px solid rgb(75, 85, 99) !important;
+  max-height: 240px !important;
+  overflow-y: auto !important;
+  z-index: 50 !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5) !important;
+}
+
+[data-radix-select-item] {
+  color: white !important;
+  padding: 12px 16px !important;
+  line-height: 1.5 !important;
+  min-height: auto !important;
+  cursor: pointer !important;
+  font-size: 14px !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+[data-radix-select-item]:hover,
+[data-radix-select-item][data-highlighted] {
+  background: rgb(55, 65, 81) !important;
+  color: white !important;
+  outline: none !important;
+}
+
+[data-radix-select-item][data-state="checked"] {
+  background: rgba(34, 197, 194, 0.2) !important;
+  color: rgb(34, 197, 194) !important;
+}

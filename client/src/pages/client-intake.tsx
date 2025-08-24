@@ -283,9 +283,13 @@ export default function ClientIntakePage() {
                               <SelectValue placeholder="Select your industry" />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent>
+                          <SelectContent className="bg-gray-900 border-gray-600 max-h-60 overflow-y-auto">
                             {industries.map((industry) => (
-                              <SelectItem key={industry} value={industry}>
+                              <SelectItem 
+                                key={industry} 
+                                value={industry}
+                                className="text-white hover:bg-gray-700 focus:bg-gray-700 py-3 px-4"
+                              >
                                 {industry}
                               </SelectItem>
                             ))}
@@ -355,9 +359,13 @@ export default function ClientIntakePage() {
                                 <SelectValue placeholder="Select budget range" />
                               </SelectTrigger>
                             </FormControl>
-                            <SelectContent>
+                            <SelectContent className="bg-gray-900 border-gray-600 max-h-60 overflow-y-auto">
                               {budgetRanges.map((budget) => (
-                                <SelectItem key={budget} value={budget}>
+                                <SelectItem 
+                                  key={budget} 
+                                  value={budget}
+                                  className="text-white hover:bg-gray-700 focus:bg-gray-700 py-3 px-4"
+                                >
                                   {budget}
                                 </SelectItem>
                               ))}
@@ -380,9 +388,13 @@ export default function ClientIntakePage() {
                                 <SelectValue placeholder="Select timeline" />
                               </SelectTrigger>
                             </FormControl>
-                            <SelectContent>
+                            <SelectContent className="bg-gray-900 border-gray-600 max-h-60 overflow-y-auto">
                               {timelines.map((timeline) => (
-                                <SelectItem key={timeline} value={timeline}>
+                                <SelectItem 
+                                  key={timeline} 
+                                  value={timeline}
+                                  className="text-white hover:bg-gray-700 focus:bg-gray-700 py-3 px-4"
+                                >
                                   {timeline}
                                 </SelectItem>
                               ))}
@@ -490,9 +502,13 @@ export default function ClientIntakePage() {
                               <SelectValue placeholder="How would you like to communicate?" />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent>
+                          <SelectContent className="bg-gray-900 border-gray-600 max-h-60 overflow-y-auto">
                             {communicationPreferences.map((pref) => (
-                              <SelectItem key={pref} value={pref}>
+                              <SelectItem 
+                                key={pref} 
+                                value={pref}
+                                className="text-white hover:bg-gray-700 focus:bg-gray-700 py-3 px-4"
+                              >
                                 {pref}
                               </SelectItem>
                             ))}
