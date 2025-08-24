@@ -36,8 +36,8 @@ export default function PersonalizedGreeting() {
     if (hour >= 5 && hour < 7) {
       return {
         period: 'early-morning',
-        greeting: 'SYSTEM ONLINE',
-        message: 'Neural networks activated. Perfect time to initialize new projects.',
+        greeting: 'Good Early Morning',
+        message: 'The world is waking up. Perfect time to start something amazing.',
         icon: Sunrise,
         gradientFrom: 'from-orange-400/20',
         gradientTo: 'to-pink-500/20',
@@ -46,8 +46,8 @@ export default function PersonalizedGreeting() {
     } else if (hour >= 7 && hour < 12) {
       return {
         period: 'morning',
-        greeting: 'PRIME TIME ACTIVE',
-        message: 'Ready to compile something incredible today?',
+        greeting: 'Good Morning',
+        message: 'Ready to build something incredible today?',
         icon: Coffee,
         gradientFrom: 'from-yellow-400/20',
         gradientTo: 'to-orange-400/20',
@@ -56,8 +56,8 @@ export default function PersonalizedGreeting() {
     } else if (hour >= 12 && hour < 17) {
       return {
         period: 'afternoon',
-        greeting: 'DATA STREAM OPTIMAL',
-        message: 'Systems running at peak efficiency. Let\'s execute your vision.',
+        greeting: 'Good Afternoon',
+        message: 'The day is in full swing. Let\'s bring your vision to life.',
         icon: Sun,
         gradientFrom: 'from-blue-400/20',
         gradientTo: 'to-cyan-400/20',
@@ -66,8 +66,8 @@ export default function PersonalizedGreeting() {
     } else if (hour >= 17 && hour < 20) {
       return {
         period: 'evening',
-        greeting: 'TWILIGHT PROTOCOL',
-        message: 'Downclocking? Great time to plan your next digital move.',
+        greeting: 'Good Evening',
+        message: 'Winding down? Great time to plan your next digital move.',
         icon: Sunset,
         gradientFrom: 'from-purple-400/20',
         gradientTo: 'to-pink-400/20',
@@ -76,8 +76,8 @@ export default function PersonalizedGreeting() {
     } else if (hour >= 20 && hour < 24) {
       return {
         period: 'night',
-        greeting: 'NIGHT MODE ENABLED',
-        message: 'Running late processes? Let\'s discuss optimizing your business.',
+        greeting: 'Good Evening',
+        message: 'Working late? Let\'s discuss how we can help your business.',
         icon: Moon,
         gradientFrom: 'from-indigo-500/20',
         gradientTo: 'to-purple-600/20',
@@ -86,8 +86,8 @@ export default function PersonalizedGreeting() {
     } else {
       return {
         period: 'late-night',
-        greeting: 'GHOST PROTOCOL',
-        message: 'Running background processes? We appreciate dedicated operators.',
+        greeting: 'Working Late',
+        message: 'Burning the midnight oil? We appreciate dedicated entrepreneurs.',
         icon: Star,
         gradientFrom: 'from-gray-600/20',
         gradientTo: 'to-blue-800/20',
@@ -184,23 +184,23 @@ export default function PersonalizedGreeting() {
         {/* Quick actions based on time of day */}
         <div className="mt-4 flex gap-3 text-sm">
           {timeOfDay.period === 'morning' && (
-            <span className={`px-3 py-1 ${timeOfDay.accent} bg-white/10 rounded-full font-mono`}>
-              ▲ OPTIMAL_PLANNING.EXE
+            <span className={`px-3 py-1 ${timeOfDay.accent} bg-white/10 rounded-full`}>
+              ▲ Perfect time to plan your project
             </span>
           )}
           {(timeOfDay.period === 'afternoon' || timeOfDay.period === 'evening') && (
-            <span className={`px-3 py-1 ${timeOfDay.accent} bg-white/10 rounded-full font-mono`}>
-              ◆ STRATEGY_MATRIX_ACTIVE
+            <span className={`px-3 py-1 ${timeOfDay.accent} bg-white/10 rounded-full`}>
+              ◆ Business hours - let's talk strategy
             </span>
           )}
           {(timeOfDay.period === 'night' || timeOfDay.period === 'late-night') && (
-            <span className={`px-3 py-1 ${timeOfDay.accent} bg-white/10 rounded-full font-mono`}>
-              ◉ NIGHT_SHIFT_PROTOCOL
+            <span className={`px-3 py-1 ${timeOfDay.accent} bg-white/10 rounded-full`}>
+              ◉ Dedicated work hours - we appreciate that
             </span>
           )}
           {timeOfDay.period === 'early-morning' && (
-            <span className={`px-3 py-1 ${timeOfDay.accent} bg-white/10 rounded-full font-mono`}>
-              ▶ BOOTSTRAP_SEQUENCE
+            <span className={`px-3 py-1 ${timeOfDay.accent} bg-white/10 rounded-full`}>
+              ▶ Early bird - great time for fresh ideas
             </span>
           )}
         </div>
