@@ -16,7 +16,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: 'assistant',
-      content: "Hi! I'm Sarah, your AI assistant at Primorpho! 🤖\n\nI'm available 24/7 to help you with any questions about:\n• Website design and development\n• Our service packages and pricing\n• Getting started with your project\n• Technical questions about your website\n\nWhat can I help you with today?",
+      content: "Hi! I'm Melie, your AI assistant at Primorpho! 🤖\n\nI'm available 24/7 to help you with any questions about:\n• Website design and development\n• Our service packages and pricing\n• Getting started with your project\n• Technical questions about your website\n\nWhat can I help you with today?",
       timestamp: new Date()
     }
   ]);
@@ -118,8 +118,8 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
         <Button
           onClick={() => setIsOpen(true)}
           className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-400 hover:to-purple-400 shadow-lg hover:shadow-xl hover:shadow-cyan-500/25 transition-all duration-200 group relative transform hover:scale-105 active:scale-95"
-          aria-label="Chat with Sarah - AI Assistant Available 24/7"
-          title="Chat with Sarah - AI Assistant Available 24/7"
+          aria-label="Chat with Melie - AI Assistant Available 24/7"
+          title="Chat with Melie - AI Assistant Available 24/7"
         >
           {/* Simplified neural grid background */}
           <div className="absolute inset-0 opacity-10">
@@ -143,7 +143,7 @@ const ChatbotOptimized = memo(function ChatbotOptimized() {
                 <Bot className="w-3 h-3 sm:w-4 sm:h-4 text-white" />
               </div>
               <div>
-                <h3 className="font-semibold text-white text-sm sm:text-base">Sarah - AI Assistant</h3>
+                <h3 className="font-semibold text-white text-sm sm:text-base">Melie - AI Assistant</h3>
                 <p className="text-xs text-green-400 flex items-center gap-1">
                   <span className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
                   Available 24/7
