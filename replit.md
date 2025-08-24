@@ -18,6 +18,19 @@ Preferred communication style: Simple, everyday language.
 - Updated all forms, chatbots, and AI responses with new structure
 - Improved button text wrapping on homepage for better mobile experience
 
+**Copy and Messaging Updates:**
+- Removed promises about outcomes outside direct control (sales numbers, traffic growth)
+- Updated language to emphasize commitment to understanding client vision
+- Focus on building smooth, functional, and reliable websites
+- Emphasize quality design and development standards
+- Changed AI assistant name from Sarah to Melie
+
+**New Features:**
+- Implemented personalized user greeting with dynamic time-of-day backgrounds
+- Greeting component shows different messages and visual themes based on current time
+- Optional user name storage for personalized experience
+- Time-aware messaging and visual styling
+
 ## System Architecture
 
 ### UI/UX Decisions

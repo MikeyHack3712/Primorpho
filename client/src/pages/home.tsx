@@ -3,6 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "wouter";
 import { ArrowRight, Clock, CheckCircle, Zap } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
+import PersonalizedGreeting from "@/components/ui/personalized-greeting";
 import tropiKreyolImage from "../assets/tropi-kreyol-flavors.svg";
 
 
@@ -94,8 +95,15 @@ export default function Home() {
 
 
 
-      {/* AI Assistant Notice */}
+      {/* Personalized Greeting */}
       <section className="py-8 px-4">
+        <div className="max-w-4xl mx-auto">
+          <PersonalizedGreeting />
+        </div>
+      </section>
+
+      {/* AI Assistant Notice */}
+      <section className="py-4 px-4">
         <div className="max-w-4xl mx-auto">
           <div className="backdrop-blur-sm bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-400/30 rounded-lg p-4">
             <div className="flex items-center justify-center gap-3 text-center">
