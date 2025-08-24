@@ -4,22 +4,32 @@ import { Link } from "wouter";
 import { ArrowRight, User, Award, Globe, Target, Palette, Rocket, Cpu, Code, Zap } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 import profileImage from "@assets/L1000238_1752546011593.jpg";
+import cyberpunkHeroImage from "@assets/generated_images/cyberpunk_neural_network_hero_0b40173d.png";
+import cyberpunkWorkspaceImage from "@assets/generated_images/cyberpunk_digital_workspace_e8f4a64b.png";
+import cyberpunkCircuitImage from "@assets/generated_images/cyberpunk_circuit_board_pattern_c9ea4559.png";
 
 
 export default function About() {
   return (
     <div className="min-h-screen bg-background neural-bg relative md:pr-20">
       <Neural3DOptimized intensity="subtle" />
-      {/* Header Section */}
-      <section className="pt-20 md:pt-24 pb-4 md:pb-8 px-4">
-        <div className="max-w-6xl mx-auto text-center">
-          
+      {/* Header Section with Neural Background */}
+      <section className="pt-20 md:pt-24 pb-4 md:pb-8 px-4 relative overflow-hidden">
+        {/* Neural Network Background */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-30"
+          style={{ backgroundImage: `url(${cyberpunkHeroImage})` }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-gray-900/80 via-gray-900/60 to-gray-900/90"></div>
+        </div>
+        
+        <div className="max-w-6xl mx-auto text-center relative z-10">
           <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-8 leading-tight page-title break-words hyphens-none whitespace-normal px-2">
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">MEET MIKE</span>
             <span className="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">K.J. ELIE</span>
           </h1>
           
-          <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-4 md:p-6 mb-4 md:mb-8">
+          <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/40 border border-gray-700/40 rounded-lg p-4 md:p-6 mb-4 md:mb-8">
             <p className="text-base sm:text-lg md:text-xl text-readable leading-relaxed break-words hyphens-none overflow-wrap-anywhere">
               Founder & Lead Developer | <span className="text-cyan-300 font-semibold">Custom Web Solutions</span>
             </p>

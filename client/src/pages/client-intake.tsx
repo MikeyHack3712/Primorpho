@@ -12,6 +12,9 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDes
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, ArrowLeft, CheckCircle2, Building, Target, DollarSign, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import cyberpunkHeroImage from "@assets/generated_images/cyberpunk_neural_network_hero_0b40173d.png";
+import cyberpunkWorkspaceImage from "@assets/generated_images/cyberpunk_digital_workspace_e8f4a64b.png";
+import cyberpunkCircuitImage from "@assets/generated_images/cyberpunk_circuit_board_pattern_c9ea4559.png";
 
 const clientIntakeSchema = z.object({
   contactName: z.string().min(2, "Name must be at least 2 characters"),
@@ -108,22 +111,35 @@ export default function ClientIntakePage() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900">
-      {/* Neural Grid Background */}
-      <div className="fixed inset-0 opacity-20">
-        <div className="absolute inset-0" 
-             style={{
-               backgroundImage: `
-                 linear-gradient(rgba(34, 197, 194, 0.1) 1px, transparent 1px),
-                 linear-gradient(90deg, rgba(34, 197, 194, 0.1) 1px, transparent 1px)
-               `,
-               backgroundSize: '50px 50px'
-             }} />
+      {/* Enhanced Background with Cyberpunk Image */}
+      <div className="fixed inset-0">
+        {/* Neural Network Background */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-15"
+          style={{ backgroundImage: `url(${cyberpunkHeroImage})` }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-gray-900/90 via-gray-900/80 to-gray-900/90"></div>
+        </div>
+        
+        {/* Circuit Pattern Overlay */}
+        <div 
+          className="absolute inset-0 opacity-8"
+          style={{ backgroundImage: `url(${cyberpunkCircuitImage})`, backgroundSize: '400px 400px', backgroundRepeat: 'repeat' }}
+        ></div>
       </div>
 
       <div className="relative z-10">
-        {/* Header */}
-        <div className="border-b border-cyan-400/20 bg-black/40 backdrop-blur-sm">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Header with Enhanced Background */}
+        <div className="border-b border-cyan-400/20 bg-black/60 backdrop-blur-md relative overflow-hidden">
+          {/* Additional Header Background */}
+          <div 
+            className="absolute inset-0 bg-cover bg-center opacity-20"
+            style={{ backgroundImage: `url(${cyberpunkWorkspaceImage})` }}
+          >
+            <div className="absolute inset-0 bg-gradient-to-r from-gray-900/80 via-gray-900/60 to-gray-900/80"></div>
+          </div>
+          
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 relative z-10">
             <div className="flex items-center justify-between">
               <div>
                 <h1 className="text-3xl font-bold text-white">Client Intake Form</h1>

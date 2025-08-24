@@ -4,6 +4,9 @@ import { Badge } from "@/components/ui/badge";
 import { Link } from "wouter";
 import { ArrowRight, CheckCircle, Code, Palette, Smartphone, Search, Wrench, ShoppingCart, Zap, Clock, Award, TrendingUp, Package, CreditCard, Truck, BarChart, Users, Globe, Shield } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
+import cyberpunkHeroImage from "@assets/generated_images/cyberpunk_neural_network_hero_0b40173d.png";
+import cyberpunkWorkspaceImage from "@assets/generated_images/cyberpunk_digital_workspace_e8f4a64b.png";
+import cyberpunkCircuitImage from "@assets/generated_images/cyberpunk_circuit_board_pattern_c9ea4559.png";
 
 export default function Services() {
   const services = [
@@ -199,9 +202,17 @@ export default function Services() {
     <div className="min-h-screen bg-background relative md:pr-20">
       <Neural3DOptimized intensity="normal" />
       
-      {/* Header */}
-      <section className="relative pt-20 md:pt-24 pb-6 md:pb-8 px-4">
-        <div className="max-w-7xl mx-auto text-center">
+      {/* Header with Background */}
+      <section className="relative pt-20 md:pt-24 pb-6 md:pb-8 px-4 overflow-hidden">
+        {/* Cyberpunk Workspace Background */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center opacity-25"
+          style={{ backgroundImage: `url(${cyberpunkWorkspaceImage})` }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-gray-900/80 via-gray-900/70 to-gray-900/90"></div>
+        </div>
+        
+        <div className="max-w-7xl mx-auto text-center relative z-10">
           <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 md:mb-6 page-title break-words hyphens-none whitespace-normal px-2">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">
               OUR SERVICES
@@ -213,9 +224,15 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="py-6 md:py-8 px-4">
-        <div className="max-w-7xl mx-auto">
+      {/* Services Grid with Circuit Background */}
+      <section className="py-6 md:py-8 px-4 relative">
+        {/* Circuit Pattern Background */}
+        <div 
+          className="absolute inset-0 opacity-10"
+          style={{ backgroundImage: `url(${cyberpunkCircuitImage})`, backgroundSize: '600px 600px', backgroundRepeat: 'repeat' }}
+        ></div>
+        
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {services.map((service) => (
               <Card key={service.id} className={`backdrop-blur-sm bg-gray-900/50 border-gray-700/50 hover:${getColorClasses(service.color).split(' ')[1]} transition-all duration-300 relative overflow-hidden`}>
