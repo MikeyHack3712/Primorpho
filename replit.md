@@ -8,6 +8,16 @@ Primorpho is a full-stack web application designed to showcase custom web develo
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes (August 2025)
+
+**Pricing Structure Overhaul:**
+- Redesigned entire pricing approach from "packages" to "Strategic Investment Levels"
+- Changed package names: Foundation ($3,500), Growth Engine ($6,000), Market Leader ($12,000)
+- Added "Starting at" pricing to emphasize consultation-driven approach
+- Enhanced value propositions focusing on ROI and business outcomes
+- Updated all forms, chatbots, and AI responses with new structure
+- Improved button text wrapping on homepage for better mobile experience
+
 ## System Architecture
 
 ### UI/UX Decisions

@@ -36,18 +36,18 @@ export default function Home() {
           <div className="flex flex-col sm:flex-row gap-3 md:gap-6 justify-center mb-6 md:mb-12 px-2 md:px-4 mobile-centered">
             <Button 
               size="lg" 
-              className="relative bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-2 border-cyan-400/50 text-white hover:border-cyan-400/80 hover:shadow-[0_0_30px_rgba(103,232,249,0.4)] px-8 md:px-12 py-4 md:py-6 text-lg md:text-xl font-bold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto"
+              className="relative bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-2 border-cyan-400/50 text-white hover:border-cyan-400/80 hover:shadow-[0_0_30px_rgba(103,232,249,0.4)] px-6 md:px-8 py-4 md:py-6 text-base md:text-lg font-bold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto whitespace-nowrap"
               asChild
             >
               <Link href="/contact">
                 <div className="absolute inset-0 bg-gradient-to-r from-cyan-400/10 via-cyan-300/20 to-purple-400/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                 <span className="relative z-10">GET FREE QUOTE</span>
-                <ArrowRight className="w-5 md:w-6 h-5 md:h-6 ml-3 relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
+                <ArrowRight className="w-4 md:w-5 h-4 md:h-5 ml-2 md:ml-3 relative z-10 group-hover:translate-x-1 transition-transform duration-300" />
               </Link>
             </Button>
             <Button 
               size="lg" 
-              className="relative bg-gradient-to-r from-purple-500/20 to-purple-600/20 border-2 border-purple-400/50 text-white hover:border-purple-400/80 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] px-8 md:px-12 py-4 md:py-6 text-lg md:text-xl font-semibold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto"
+              className="relative bg-gradient-to-r from-purple-500/20 to-purple-600/20 border-2 border-purple-400/50 text-white hover:border-purple-400/80 hover:shadow-[0_0_30px_rgba(168,85,247,0.4)] px-6 md:px-8 py-4 md:py-6 text-base md:text-lg font-semibold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto whitespace-nowrap"
               asChild
             >
               <Link href="/portfolio">
@@ -57,12 +57,12 @@ export default function Home() {
             </Button>
             <Button 
               size="lg" 
-              className="relative bg-gradient-to-r from-yellow-500/20 to-yellow-600/20 border-2 border-yellow-400/50 text-white hover:border-yellow-400/80 hover:shadow-[0_0_30px_rgba(234,179,8,0.4)] px-8 md:px-12 py-4 md:py-6 text-lg md:text-xl font-semibold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto"
+              className="relative bg-gradient-to-r from-yellow-500/20 to-yellow-600/20 border-2 border-yellow-400/50 text-white hover:border-yellow-400/80 hover:shadow-[0_0_30px_rgba(234,179,8,0.4)] px-4 md:px-6 py-4 md:py-6 text-sm md:text-base font-semibold tracking-wide transition-all duration-300 group overflow-hidden w-full sm:w-auto whitespace-nowrap"
               asChild
             >
               <Link href="/book-consultation">
                 <div className="absolute inset-0 bg-gradient-to-r from-yellow-400/10 via-yellow-300/20 to-yellow-500/10 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                <span className="relative z-10">SCHEDULE CONSULTATION</span>
+                <span className="relative z-10">BOOK CONSULTATION</span>
               </Link>
             </Button>
           </div>
