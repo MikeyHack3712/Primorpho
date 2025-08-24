@@ -154,9 +154,9 @@ Want to learn more about keeping your site updated? Contact us!`;
 • 24-hour response time commitment
 
 **Our Mission:**
-To create websites that work as your best salesperson - available 24/7 to showcase your expertise, tell your story, and convert visitors into customers.
+To create websites that work as your professional foundation - available 24/7 to showcase your expertise, tell your story, and provide a reliable platform for your business.
 
-Ready to transform your online presence? Let's discuss your project!`;
+Ready to discuss your project? Let's explore how we can build something exceptional together!`;
   }
   
   // E-commerce questions

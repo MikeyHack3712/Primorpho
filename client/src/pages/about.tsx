@@ -69,7 +69,7 @@ export default function About() {
                   </h2>
                   <div className="w-16 h-1 bg-gradient-to-r from-cyan-300 to-purple-300 rounded-full mb-4 md:mb-6"></div>
                   <p className="text-lg text-gray-400 italic leading-relaxed">
-                    Building premium websites with passion and technical expertise.
+                    Committed to understanding your vision and delivering exceptional websites built to professional standards.
                   </p>
                 </div>
 
@@ -188,7 +188,7 @@ export default function About() {
                         Today, I specialize in both <span className="text-purple-300 font-semibold bg-purple-300/10 px-2 py-1 rounded">frontend user experiences</span> and 
                         <span className="text-yellow-300 font-semibold bg-yellow-300/10 px-2 py-1 rounded">robust backend architectures</span>. Whether I'm building AI-powered platforms, 
                         custom restaurant systems, or comprehensive project dashboards, I focus on 
-                        <span className="text-cyan-300 font-semibold"> clean, scalable code</span> with user-first design that drives real business impact.
+                        <span className="text-cyan-300 font-semibold"> clean, scalable code</span> with user-first design built to professional standards.
                       </p>
                       <p className="text-base md:text-lg text-gray-300 leading-relaxed">
                         When you work with Primorpho, you're working directly with me—<span className="text-purple-300 font-semibold">Mike K.J. Elie</span>. 
@@ -289,11 +289,11 @@ export default function About() {
                 </div>
                 <h3 className="text-xl font-bold text-emerald-300 text-center mb-3">Business Impact</h3>
                 <p className="text-gray-300 text-center leading-relaxed text-sm">
-                  Every design decision and every feature serves one goal—helping your business grow, convert better, and stand out online.
+                  Every design decision and every feature is built with purpose—creating a strong foundation for your business to grow and stand out online.
                 </p>
                 <div className="mt-4 text-center">
                   <span className="inline-block px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full font-medium">
-                    ROI Focused
+                    Purpose-Built
                   </span>
                 </div>
               </div>
@@ -321,14 +321,14 @@ export default function About() {
                 {
                   step: "02", 
                   title: "Strategic Design",
-                  description: "Every element is designed with purpose—from user flow to visual hierarchy, ensuring your website works as hard as you do.",
+                  description: "Every element is designed with purpose—from user flow to visual hierarchy, ensuring your website meets the highest professional standards.",
                   color: "orange-400",
                   icon: <Palette className="w-6 h-6 text-white" />
                 },
                 {
                   step: "03",
                   title: "Powerful Launch",
-                  description: "We don't just launch and leave. You get ongoing support, optimization recommendations, and a partner in your success.",
+                  description: "We don't just launch and leave. You get ongoing support, maintenance recommendations, and a commitment to keeping your site running smoothly.",
                   color: "red-400",
                   icon: <Rocket className="w-6 h-6 text-white" />
                 }

@@ -29,7 +29,7 @@ export default function Home() {
               Custom web design & digital solutions for growing businesses
             </p>
             <p className="text-base md:text-lg text-readable leading-relaxed break-words">
-              We build <span className="text-cyan-300 font-semibold">premium websites and platforms</span> that convert visitors into customers. Handcrafted solutions designed for your success.
+              We build <span className="text-cyan-300 font-semibold">premium websites and platforms</span> with exceptional functionality and design. Handcrafted solutions built to professional standards.
             </p>
           </div>
 
@@ -117,7 +117,7 @@ export default function Home() {
               YOUR WEBSITE, YOUR SUCCESS
             </h2>
             <p className="text-lg md:text-xl mb-8 md:mb-12 text-readable max-w-3xl mx-auto">
-              We build websites that work as hard as you do. Professional design meets powerful functionality to grow your business online.
+              We build websites that work as hard as you do. Professional design meets reliable functionality to give your business a strong online foundation.
             </p>
             <div className="flex flex-col lg:flex-row gap-8 justify-center">
               <Button 
