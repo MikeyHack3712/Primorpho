@@ -10,26 +10,31 @@ export function getFallbackResponse(userMessage: string): string {
   if (message.includes('price') || message.includes('cost') || message.includes('pricing') || message.includes('package')) {
     return `Great question! Here's how our pricing works:
 
-**Essential Presence - $3,500** (Most popular starting point)
-• Custom design tailored to your business
-• Mobile-friendly for all devices
-• Basic SEO setup to help with search visibility
-• Usually takes 2-3 weeks to complete
+**Foundation - Starting at $3,500** (Professional foundation for growth)
+• Strategic brand positioning online
+• Lead-generating contact systems
+• Mobile-first responsive design
+• Search engine optimization foundation
+• Takes 2-3 weeks with full consultation
 
-**Business Engine - $6,000** (For businesses needing more features)
-• Everything from Essential plus lead capture, analytics, integrations
-• Good for businesses planning to scale
-• Takes about 3-4 weeks
+**Growth Engine - Starting at $6,000** (Advanced scaling systems)
+• Conversion-optimized user experience
+• Advanced analytics and tracking
+• Content management for ongoing updates
+• Enhanced SEO and marketing integration
+• Takes 3-4 weeks with strategic planning
 
-**Custom Enterprise - $12,000+** (For complex projects)
-• Fully custom solutions for unique business needs
-• E-commerce, advanced features, unlimited possibilities
-• Timeline depends on scope
+**Market Leader - Starting at $12,000+** (Enterprise dominance)
+• Custom application development
+• Advanced e-commerce and payment systems
+• Multi-system integrations and automation
+• 1-year strategic partnership included
+• Takes 4-8 weeks with comprehensive consultation
 
 **Maintenance - $200/month** (Optional ongoing support)
 • Keeps everything updated, secure, and running smoothly
 
-Most businesses start with Essential Presence since it covers the core needs well. Would you like to know more about what's included in any of these packages?`;
+Most businesses start with Foundation since it establishes a strong professional presence. Each level includes full consultation and custom strategy. Would you like to know more about what's included in any of these investment levels?`;
   }
   
   // Service questions
@@ -183,10 +188,10 @@ Ready to start selling online? Let's build your digital storefront!`;
 • Explaining how our process works
 • Answering questions about features and capabilities
 
-**Our Services:**
-• Essential Presence: $3,500 (great starting point for most businesses)
-• Business Engine: $6,000 (for businesses needing more features)
-• Custom Enterprise: $12,000+ (for complex, custom projects)
+**Our Strategic Investment Levels:**
+• Foundation: Starting at $3,500 (professional foundation for growth)
+• Growth Engine: Starting at $6,000 (advanced scaling systems)
+• Market Leader: Starting at $12,000+ (enterprise-grade dominance)
 
 **What I'd love to know:** What brings you here today? Are you exploring options for a new website, looking to upgrade what you have, or do you have specific questions about our services?
 

@@ -34,6 +34,7 @@ export default function ReserveSlot() {
       name: "",
       email: "",
       business: "",
+      phone: "",
       package: "",
       preferredSlot: "",
       projectDetails: "",
@@ -350,9 +351,9 @@ export default function ReserveSlot() {
                           <SelectValue placeholder="Choose your package" />
                         </SelectTrigger>
                         <SelectContent className="backdrop-blur-sm bg-gray-900/90 border border-gray-600/50">
-                          <SelectItem value="essential">Essential Presence - $3,500 (1-2 weeks)</SelectItem>
-                          <SelectItem value="business">Business Engine - $6,000 (2-3 weeks)</SelectItem>
-                          <SelectItem value="enterprise">Custom Enterprise - $12,000+ (3-4 weeks)</SelectItem>
+                          <SelectItem value="essential">Foundation - Starting at $3,500 (2-3 weeks)</SelectItem>
+                          <SelectItem value="business">Growth Engine - Starting at $6,000 (3-4 weeks)</SelectItem>
+                          <SelectItem value="enterprise">Market Leader - Starting at $12,000 (4-8 weeks)</SelectItem>
                         </SelectContent>
                       </Select>
                       {form.formState.errors.package && (

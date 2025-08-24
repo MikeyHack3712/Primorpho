@@ -45,11 +45,11 @@ export default function LiveChatWidget() {
     const msg = userMessage.toLowerCase();
     
     if (msg.includes("price") || msg.includes("cost")) {
-      return "Our packages start at $3,500 for Essential Presence, $6,000 for Business Engine, and $12,000+ for Custom Enterprise. Would you like details on any specific package?";
+      return "Our strategic investment levels start at $3,500 for Foundation, $6,000 for Growth Engine, and $12,000+ for Market Leader. Each includes full consultation and custom strategy. Would you like details on any specific level?";
     }
     
     if (msg.includes("time") || msg.includes("long")) {
-      return "Essential Presence takes 1-2 weeks, Business Engine 2-3 weeks, and Custom Enterprise 3-4 weeks. All projects include regular updates and communication.";
+      return "Foundation takes 2-3 weeks, Growth Engine 3-4 weeks, and Market Leader 4-8 weeks. All projects include strategic consultation, regular updates, and collaborative refinement.";
     }
     
     if (msg.includes("audit") || msg.includes("analyze")) {

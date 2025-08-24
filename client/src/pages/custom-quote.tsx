@@ -19,44 +19,46 @@ export default function CustomQuote() {
 
   const packages = {
     essential: {
-      name: "Essential Presence",
+      name: "Foundation",
       price: 3500,
-      description: "Perfect for small businesses and personal websites",
+      description: "Professional web presence that establishes credibility and drives initial growth",
       features: [
-        "Up to 5 pages",
-        "Custom design",
-        "Mobile optimization",
-        "Basic SEO setup",
-        "Contact forms",
-        "30-day support"
+        "Strategic brand positioning online",
+        "Lead-generating contact systems",
+        "Mobile-first responsive design",
+        "Search engine optimization foundation",
+        "Professional content presentation",
+        "Performance-optimized delivery",
+        "30-day launch support"
       ]
     },
     business: {
-      name: "Business Engine",
+      name: "Growth Engine",
       price: 6000,
-      description: "Ideal for growing businesses and professional services",
+      description: "Advanced systems designed to scale your business and maximize conversions",
       features: [
-        "Up to 15 pages",
-        "Advanced design & animations",
-        "Content management system",
-        "Enhanced SEO optimization",
-        "Analytics integration",
-        "90-day support",
-        "Performance optimization"
+        "Conversion-optimized user experience",
+        "Advanced analytics and tracking",
+        "Content management for ongoing updates",
+        "Lead nurturing and automation features",
+        "Enhanced SEO and marketing integration",
+        "Performance monitoring dashboard",
+        "90-day growth optimization support"
       ]
     },
     enterprise: {
-      name: "Custom Enterprise",
+      name: "Market Leader",
       price: 12000,
-      description: "Enterprise solution for complex business needs",
+      description: "Enterprise-grade solutions that dominate your market and drive significant ROI",
       features: [
-        "Unlimited pages",
-        "Custom web applications",
-        "E-commerce functionality",
-        "Advanced integrations",
-        "Database design",
-        "1-year support",
-        "Priority maintenance"
+        "Custom application development",
+        "Advanced e-commerce and payment systems",
+        "Multi-system integrations and automation",
+        "Database architecture and management",
+        "Scalable infrastructure planning",
+        "Priority development and support",
+        "1-year strategic partnership",
+        "Unlimited feature customization"
       ]
     }
   };
@@ -268,13 +270,13 @@ export default function CustomQuote() {
                   </SelectTrigger>
                   <SelectContent className="bg-gray-900/90 border-gray-600/50 backdrop-blur-sm">
                     <SelectItem value="essential" className="text-white hover:bg-gray-700/50 focus:bg-gray-700/50 py-3 cursor-pointer">
-                      Essential Presence - $3,500
+                      Foundation - Starting at $3,500
                     </SelectItem>
                     <SelectItem value="business" className="text-white hover:bg-gray-700/50 focus:bg-gray-700/50 py-3 cursor-pointer">
-                      Business Engine - $6,000
+                      Growth Engine - Starting at $6,000
                     </SelectItem>
                     <SelectItem value="enterprise" className="text-white hover:bg-gray-700/50 focus:bg-gray-700/50 py-3 cursor-pointer">
-                      Custom Enterprise - $12,000
+                      Market Leader - Starting at $12,000
                     </SelectItem>
                   </SelectContent>
                 </Select>

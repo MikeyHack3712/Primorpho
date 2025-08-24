@@ -236,9 +236,9 @@ export default function Portfolio() {
             <div className="glass-card border border-cyan-400/30 p-6">
               <h3 className="font-cyber text-cyan-400 text-lg tracking-wider mb-4">Services</h3>
               <ul className="space-y-2 text-gray-300 text-sm">
-                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Essential Presence - $3,500</Link></li>
-                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Business Engine - $6,000</Link></li>
-                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Custom Enterprise - $12,000+</Link></li>
+                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Foundation - Starting at $3,500</Link></li>
+                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Growth Engine - Starting at $6,000</Link></li>
+                <li><Link href="/services" className="hover:text-cyan-400 transition-colors">Market Leader - Starting at $12,000</Link></li>
               </ul>
             </div>
             

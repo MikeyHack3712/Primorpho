@@ -96,52 +96,62 @@ export default function Services() {
 
   const pricingTiers = [
     {
-      name: "Essential Presence",
-      price: "$3,500",
-      description: "Perfect for small businesses and personal websites",
+      name: "Foundation",
+      price: "Starting at $3,500",
+      timeline: "2-3 weeks",
+      description: "Professional web presence that establishes credibility and drives initial growth",
+      value: "Perfect for businesses ready to make a professional first impression online",
       features: [
-        "Up to 5 pages",
-        "Custom design",
-        "Mobile optimization",
-        "Basic SEO setup",
-        "Contact forms",
-        "30-day support"
+        "Strategic brand positioning online",
+        "Lead-generating contact systems",
+        "Mobile-first responsive design",
+        "Search engine optimization foundation",
+        "Professional content presentation",
+        "Performance-optimized delivery",
+        "30-day launch support"
       ],
       popular: false,
-      color: "blue"
+      color: "blue",
+      bestFor: "New businesses, professionals, and service providers"
     },
     {
-      name: "Business Engine", 
-      price: "$6,000",
-      description: "Ideal for growing businesses and professional services",
+      name: "Growth Engine", 
+      price: "Starting at $6,000",
+      timeline: "3-4 weeks",
+      description: "Advanced systems designed to scale your business and maximize conversions",
+      value: "Built for businesses ready to accelerate growth and capture more market share",
       features: [
-        "Up to 15 pages",
-        "Advanced design & animations",
-        "Content management system",
-        "Enhanced SEO optimization",
-        "Analytics integration",
-        "90-day support",
-        "Performance optimization"
+        "Conversion-optimized user experience",
+        "Advanced analytics and tracking",
+        "Content management for ongoing updates",
+        "Lead nurturing and automation features",
+        "Enhanced SEO and marketing integration",
+        "Performance monitoring dashboard",
+        "90-day growth optimization support"
       ],
       popular: true,
-      color: "cyan"
+      color: "cyan",
+      bestFor: "Growing businesses and established companies"
     },
     {
-      name: "Custom Enterprise",
-      price: "$12,000+",
-      description: "Enterprise solution for complex business needs",
+      name: "Market Leader",
+      price: "Starting at $12,000",
+      timeline: "4-8 weeks",
+      description: "Enterprise-grade solutions that dominate your market and drive significant ROI",
+      value: "For businesses requiring sophisticated systems to maintain competitive advantage",
       features: [
-        "Unlimited pages",
-        "Custom web applications",
-        "E-commerce functionality",
-        "Advanced integrations",
-        "Database design",
-        "1-year support",
-        "Priority maintenance",
-        "Custom features"
+        "Custom application development",
+        "Advanced e-commerce and payment systems",
+        "Multi-system integrations and automation",
+        "Database architecture and management",
+        "Scalable infrastructure planning",
+        "Priority development and support",
+        "1-year strategic partnership",
+        "Unlimited feature customization"
       ],
       popular: false,
-      color: "purple"
+      color: "purple",
+      bestFor: "Established enterprises and high-growth companies"
     }
   ];
 
@@ -215,30 +225,48 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Pricing Tiers */}
-      <section className="py-6 md:py-8 px-4">
+      {/* Investment Tiers */}
+      <section className="py-8 md:py-12 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-6 md:mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-3 md:mb-4 text-cyan-400 break-words">
-              Service Packages
+          <div className="text-center mb-8 md:mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 md:mb-6 text-cyan-400 break-words">
+              Strategic Investment Levels
             </h2>
-            <p className="text-base md:text-lg text-readable max-w-2xl mx-auto break-words">
-              Choose the package that best fits your needs. All quotes are customized based on your specific requirements.
+            <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto break-words mb-4">
+              Every project is custom-built for your unique goals. These levels represent starting points for our strategic partnership.
             </p>
+            <div className="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 rounded-lg px-4 py-2">
+              <Award className="w-5 h-5 text-yellow-400" />
+              <span className="text-yellow-400 font-semibold">All pricing includes full consultation and custom strategy</span>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
             {pricingTiers.map((tier) => (
-              <Card key={tier.name} className={`backdrop-blur-sm bg-gray-900/50 border-gray-700/50 hover:border-${tier.color}-400/50 transition-all duration-300 relative ${tier.popular ? 'ring-2 ring-cyan-400/30' : ''}`}>
-                <CardHeader className="text-center pb-6">
+              <Card key={tier.name} className={`backdrop-blur-sm bg-gray-900/50 border-gray-700/50 hover:border-${tier.color}-400/50 transition-all duration-300 relative ${tier.popular ? 'ring-2 ring-cyan-400/30 scale-105' : ''}`}>
+                <CardHeader className="pb-4">
                   {tier.popular && (
                     <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-cyan-500 to-purple-500 text-white">
-                      Most Popular
+                      Most Chosen
                     </Badge>
                   )}
-                  <CardTitle className="text-2xl text-cyan-400 mb-2">{tier.name}</CardTitle>
-                  <div className="text-3xl font-bold text-white mb-2">{tier.price}</div>
-                  <p className="text-sm text-gray-400">{tier.description}</p>
+                  <div className="text-center mb-4">
+                    <CardTitle className="text-2xl md:text-3xl text-cyan-400 mb-2">{tier.name}</CardTitle>
+                    <div className="text-2xl md:text-3xl font-bold text-white mb-1">{tier.price}</div>
+                    <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3">
+                      <Clock className="w-4 h-4" />
+                      <span>{tier.timeline}</span>
+                    </div>
+                  </div>
+                  
+                  <div className="bg-gray-800/50 rounded-lg p-4 mb-4">
+                    <p className="text-sm font-semibold text-cyan-300 mb-2">{tier.value}</p>
+                    <p className="text-sm text-gray-400">{tier.description}</p>
+                  </div>
+                  
+                  <div className="text-xs font-semibold text-purple-300 mb-3">
+                    BEST FOR: {tier.bestFor}
+                  </div>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-3 mb-6">
@@ -249,18 +277,57 @@ export default function Services() {
                       </div>
                     ))}
                   </div>
-                  <Button 
-                    className={`glass-button w-full ${tier.popular ? 'bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 hover:bg-cyan-400/20' : 'bg-gray-800/50 border border-gray-600/50 text-gray-300 hover:bg-gray-700/50'}`}
-                    asChild
-                  >
-                    <Link href={`/custom-quote?package=${tier.name === 'Essential Presence' ? 'essential' : tier.name === 'Business Engine' ? 'business' : 'enterprise'}`}>
-                      Get Custom Quote
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Link>
-                  </Button>
+                  <div className="space-y-3">
+                    <Button 
+                      className={`glass-button w-full ${tier.popular ? 'bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 hover:bg-cyan-400/20' : 'bg-gray-800/50 border border-gray-600/50 text-gray-300 hover:bg-gray-700/50'}`}
+                      asChild
+                    >
+                      <Link href={`/contact?package=${tier.name === 'Foundation' ? 'essential' : tier.name === 'Growth Engine' ? 'business' : 'enterprise'}`}>
+                        Start Consultation
+                        <ArrowRight className="w-4 h-4 ml-2" />
+                      </Link>
+                    </Button>
+                    <Button 
+                      variant="outline"
+                      className="w-full border-gray-600/50 text-gray-400 hover:bg-gray-800/50 text-xs"
+                      asChild
+                    >
+                      <Link href={`/custom-quote?package=${tier.name === 'Foundation' ? 'essential' : tier.name === 'Growth Engine' ? 'business' : 'enterprise'}`}>
+                        Get Detailed Quote
+                      </Link>
+                    </Button>
+                  </div>
                 </CardContent>
               </Card>
             ))}
+          </div>
+
+          {/* Value Proposition */}
+          <div className="mt-12">
+            <Card className="backdrop-blur-sm bg-gradient-to-br from-cyan-400/5 to-purple-400/5 border-cyan-400/30 p-6 md:p-8">
+              <div className="text-center">
+                <h3 className="text-xl md:text-2xl font-bold text-cyan-400 mb-4">
+                  Why Invest in Professional Web Development?
+                </h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-green-400 mb-2">ROI</div>
+                    <p className="text-sm text-gray-300">Average 300% return on investment within first year</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-yellow-400 mb-2">24/7</div>
+                    <p className="text-sm text-gray-300">Your website works around the clock to generate leads</p>
+                  </div>
+                  <div className="text-center">
+                    <div className="text-3xl font-bold text-purple-400 mb-2">GROWTH</div>
+                    <p className="text-sm text-gray-300">Scalable foundation that grows with your business</p>
+                  </div>
+                </div>
+                <p className="text-sm text-gray-400 max-w-2xl mx-auto">
+                  Every dollar invested in professional web development typically returns $3-5 in increased revenue through better lead generation, improved conversion rates, and enhanced credibility.
+                </p>
+              </div>
+            </Card>
           </div>
         </div>
       </section>
@@ -326,15 +393,76 @@ export default function Services() {
         </div>
       </section>
 
+      {/* Consultation Process */}
+      <section className="py-12 px-4">
+        <div className="max-w-6xl mx-auto">
+          <Card className="backdrop-blur-sm bg-gray-900/50 border-purple-400/30 p-8">
+            <div className="text-center mb-8">
+              <h3 className="text-2xl md:text-3xl font-bold text-purple-400 mb-4">
+                Our Strategic Consultation Process
+              </h3>
+              <p className="text-readable text-lg max-w-3xl mx-auto">
+                Every successful project starts with understanding your unique business goals, challenges, and opportunities.
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div className="text-center">
+                <div className="w-16 h-16 bg-cyan-400/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-cyan-400 font-bold text-xl">1</span>
+                </div>
+                <h4 className="font-semibold text-cyan-400 mb-2 text-lg">Discovery Call</h4>
+                <p className="text-sm text-gray-400">Deep dive into your business objectives, target audience, and competitive landscape</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-purple-400/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-purple-400 font-bold text-xl">2</span>
+                </div>
+                <h4 className="font-semibold text-purple-400 mb-2 text-lg">Strategic Planning</h4>
+                <p className="text-sm text-gray-400">Custom strategy development with detailed project roadmap and success metrics</p>
+              </div>
+              <div className="text-center">
+                <div className="w-16 h-16 bg-yellow-400/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <span className="text-yellow-400 font-bold text-xl">3</span>
+                </div>
+                <h4 className="font-semibold text-yellow-400 mb-2 text-lg">Partnership</h4>
+                <p className="text-sm text-gray-400">Transparent execution with regular updates and collaborative refinement</p>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="py-12 px-4">
         <div className="max-w-4xl mx-auto text-center">
           <h3 className="text-3xl md:text-4xl font-bold mb-4 text-cyan-400">
-            Ready to Start Your Project?
+            Ready to Transform Your Business Online?
           </h3>
-          <p className="text-lg text-readable mb-8">
-            Let's discuss your vision and create a custom quote for your website project.
+          <p className="text-lg text-readable mb-6">
+            Let's discuss your vision and create a strategic plan for your digital growth.
           </p>
+          <div className="bg-gray-800/30 rounded-lg p-6 mb-8 max-w-2xl mx-auto">
+            <p className="text-sm text-yellow-400 font-semibold mb-2">FREE STRATEGY SESSION INCLUDES:</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-gray-300">
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-green-400" />
+                <span>Business goal analysis</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-green-400" />
+                <span>Competitive landscape review</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-green-400" />
+                <span>Custom strategy recommendations</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <CheckCircle className="w-4 h-4 text-green-400" />
+                <span>Investment level guidance</span>
+              </div>
+            </div>
+          </div>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               size="lg" 
@@ -342,7 +470,7 @@ export default function Services() {
               asChild
             >
               <Link href="/contact">
-                Request Free Quote
+                Book Free Strategy Session
                 <ArrowRight className="w-5 h-5 ml-2" />
               </Link>
             </Button>
@@ -352,8 +480,8 @@ export default function Services() {
               className="border-purple-400/20 text-purple-400 hover:bg-purple-400/10 px-8 py-4"
               asChild
             >
-              <Link href="/testimonials">
-                Read Client Reviews
+              <Link href="/portfolio">
+                View Success Stories
               </Link>
             </Button>
           </div>
