@@ -15,15 +15,15 @@ export default function Cover() {
       <div className="absolute inset-0">
         {/* Neural Network Hero Background */}
         <div 
-          className="absolute inset-0 bg-cover bg-center opacity-30"
+          className="absolute inset-0 bg-cover bg-center opacity-25"
           style={{ backgroundImage: `url(${cyberpunkHeroImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-br from-gray-900/95 via-gray-900/80 to-gray-900/95"></div>
+          <div className="absolute inset-0 bg-gradient-to-br from-gray-900/98 via-gray-900/90 to-gray-900/98"></div>
         </div>
         
         {/* Circuit Pattern Overlay */}
         <div 
-          className="absolute inset-0 opacity-8"
+          className="absolute inset-0 opacity-6"
           style={{ backgroundImage: `url(${cyberpunkCircuitImage})`, backgroundSize: '600px 600px', backgroundRepeat: 'repeat' }}
         ></div>
         
@@ -89,31 +89,31 @@ export default function Cover() {
 
         {/* Enhanced Subtitle Section */}
         <div className="mb-8 md:mb-12">
-          <div className="backdrop-blur-md bg-gray-900/20 border border-cyan-300/20 rounded-xl p-6 md:p-8 max-w-3xl mx-auto">
-            <p className="text-xl sm:text-2xl md:text-3xl text-cyan-200/90 font-light tracking-wide mb-4 md:mb-6">
+          <div className="backdrop-blur-lg bg-gray-900/60 border border-cyan-300/30 rounded-xl p-6 md:p-8 max-w-3xl mx-auto shadow-2xl">
+            <p className="text-xl sm:text-2xl md:text-3xl text-cyan-200 font-light tracking-wide mb-4 md:mb-6">
               Website Design & Development
             </p>
             
             <div className="flex items-center justify-center gap-4 md:gap-6 mb-4 md:mb-6">
               <div className="flex items-center gap-2">
                 <Globe className="w-5 md:w-6 h-5 md:h-6 text-purple-300" />
-                <span className="text-sm md:text-base text-slate-300">Digital Excellence</span>
+                <span className="text-sm md:text-base text-slate-200 font-medium">Digital Excellence</span>
               </div>
-              <div className="w-px h-6 bg-gradient-to-b from-transparent via-cyan-300/50 to-transparent"></div>
+              <div className="w-px h-6 bg-gradient-to-b from-transparent via-cyan-300/60 to-transparent"></div>
               <div className="flex items-center gap-2">
                 <Cpu className="w-5 md:w-6 h-5 md:h-6 text-cyan-300" />
-                <span className="text-sm md:text-base text-slate-300">Smart Solutions</span>
+                <span className="text-sm md:text-base text-slate-200 font-medium">Smart Solutions</span>
               </div>
-              <div className="w-px h-6 bg-gradient-to-b from-transparent via-purple-300/50 to-transparent"></div>
+              <div className="w-px h-6 bg-gradient-to-b from-transparent via-purple-300/60 to-transparent"></div>
               <div className="flex items-center gap-2">
                 <Zap className="w-5 md:w-6 h-5 md:h-6 text-yellow-300" />
-                <span className="text-sm md:text-base text-slate-300">Fast Results</span>
+                <span className="text-sm md:text-base text-slate-200 font-medium">Fast Results</span>
               </div>
             </div>
             
             {/* Elegant Description */}
-            <p className="text-base sm:text-lg md:text-xl text-slate-200/90 leading-relaxed">
-              Crafting websites that blend <span className="text-cyan-300 font-medium">innovation</span>, <span className="text-purple-300 font-medium">elegance</span>, and <span className="text-yellow-300 font-medium">performance</span>.
+            <p className="text-base sm:text-lg md:text-xl text-slate-100 leading-relaxed font-medium">
+              Crafting websites that blend <span className="text-cyan-300 font-semibold">innovation</span>, <span className="text-purple-300 font-semibold">elegance</span>, and <span className="text-yellow-300 font-semibold">performance</span>.
             </p>
           </div>
         </div>
@@ -126,7 +126,7 @@ export default function Cover() {
             
             <Button
               size="lg"
-              className="relative group bg-gradient-to-r from-gray-900/80 via-gray-800/80 to-gray-900/80 border-2 border-cyan-300/30 text-cyan-200 hover:border-cyan-300/80 hover:text-white px-8 sm:px-12 md:px-16 py-5 md:py-7 text-lg sm:text-xl md:text-2xl font-medium tracking-wider transition-all duration-500 rounded-2xl backdrop-blur-md overflow-hidden shadow-2xl"
+              className="relative group bg-gradient-to-r from-gray-900/90 via-gray-800/90 to-gray-900/90 border-2 border-cyan-300/40 text-cyan-100 hover:border-cyan-300/90 hover:text-white px-8 sm:px-12 md:px-16 py-5 md:py-7 text-lg sm:text-xl md:text-2xl font-semibold tracking-wider transition-all duration-500 rounded-2xl backdrop-blur-lg overflow-hidden shadow-2xl"
               asChild
             >
               <Link href="/home">
@@ -139,7 +139,7 @@ export default function Cover() {
                 
                 {/* Content */}
                 <div className="relative z-10 flex items-center gap-3 md:gap-4">
-                  <span className="bg-gradient-to-r from-cyan-300 to-purple-300 bg-clip-text text-transparent group-hover:from-white group-hover:to-white transition-all duration-500">
+                  <span className="text-cyan-100 group-hover:text-white transition-all duration-500 font-semibold text-shadow-lg">
                     ENTER PRIMORPHO
                   </span>
                   <ArrowRight className="w-6 md:w-7 h-6 md:h-7 group-hover:translate-x-2 transition-all duration-500 text-cyan-300 group-hover:text-white" />
@@ -151,27 +151,27 @@ export default function Cover() {
 
         {/* Custom Development Statement */}
         <div className="mb-6 md:mb-8 max-w-4xl mx-auto">
-          <div className="backdrop-blur-sm bg-gray-900/20 border border-cyan-300/20 rounded-lg p-4 md:p-6">
+          <div className="backdrop-blur-md bg-gray-900/50 border border-cyan-300/30 rounded-lg p-4 md:p-6 shadow-xl">
             <div className="text-center space-y-2 md:space-y-3">
-              <p className="text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed">
-                No templates. No gimmicks. Just <span className="text-cyan-300 font-semibold">handcrafted code</span> tailored to you.
+              <p className="text-slate-100 text-sm sm:text-base md:text-lg leading-relaxed font-medium">
+                No templates. No gimmicks. Just <span className="text-cyan-300 font-bold">handcrafted code</span> tailored to you.
               </p>
             </div>
           </div>
         </div>
 
         {/* Status indicators */}
-        <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 md:gap-8 text-xs md:text-sm text-slate-400">
-          <div className="flex items-center justify-center gap-2">
-            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+        <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 md:gap-8 text-xs md:text-sm text-slate-200 font-medium">
+          <div className="flex items-center justify-center gap-2 bg-gray-900/30 backdrop-blur-sm px-3 py-2 rounded-full border border-green-400/20">
+            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse shadow-green-400/50 shadow-lg"></div>
             <span>SYSTEMS ONLINE</span>
           </div>
-          <div className="flex items-center justify-center gap-2">
-            <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse delay-300"></div>
+          <div className="flex items-center justify-center gap-2 bg-gray-900/30 backdrop-blur-sm px-3 py-2 rounded-full border border-cyan-400/20">
+            <div className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse delay-300 shadow-cyan-400/50 shadow-lg"></div>
             <span>ONLINE & READY</span>
           </div>
-          <div className="flex items-center justify-center gap-2">
-            <div className="w-2 h-2 bg-purple-400 rounded-full animate-pulse delay-700"></div>
+          <div className="flex items-center justify-center gap-2 bg-gray-900/30 backdrop-blur-sm px-3 py-2 rounded-full border border-purple-400/20">
+            <div className="w-2 h-2 bg-purple-400 rounded-full animate-pulse delay-700 shadow-purple-400/50 shadow-lg"></div>
             <span className="hidden sm:inline">READY TO START</span>
             <span className="sm:hidden">READY</span>
           </div>
