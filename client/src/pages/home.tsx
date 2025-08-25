@@ -18,10 +18,10 @@ export default function Home() {
       <section className="relative pt-20 md:pt-32 pb-16 md:pb-24 px-6 md:px-4 overflow-hidden">
         {/* Cyberpunk Hero Background */}
         <div 
-          className="absolute inset-0 bg-cover bg-center opacity-20"
+          className="absolute inset-0 bg-cover bg-center opacity-40"
           style={{ backgroundImage: `url(${cyberpunkHeroImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-gray-900/80 via-gray-900/60 to-gray-900"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-gray-900/70 via-gray-900/50 to-gray-900/80"></div>
         </div>
         
         <div className="max-w-6xl mx-auto text-center relative z-10">
@@ -69,9 +69,11 @@ export default function Home() {
       <section className="py-16 md:py-24 px-6 relative">
         {/* Subtle Background Pattern */}
         <div 
-          className="absolute inset-0 opacity-5"
-          style={{ backgroundImage: `url(${cyberpunkCircuitImage})`, backgroundSize: '400px 400px', backgroundRepeat: 'repeat' }}
-        ></div>
+          className="absolute inset-0 opacity-15"
+          style={{ backgroundImage: `url(${cyberpunkCircuitImage})`, backgroundSize: '300px 300px', backgroundRepeat: 'repeat' }}
+        >
+          <div className="absolute inset-0 bg-gradient-to-b from-gray-900/60 via-transparent to-gray-900/60"></div>
+        </div>
         
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-12">
@@ -86,8 +88,8 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <Card className="bg-gray-900/80 border-gray-700/50 backdrop-blur-sm p-6 text-center hover:bg-gray-900/90 transition-all duration-300">
-              <div className="w-12 h-12 bg-cyan-400/20 rounded-lg flex items-center justify-center mx-auto mb-4 border border-cyan-400/30">
+            <Card className="bg-gray-900/85 border-gray-700/50 backdrop-blur-md p-6 text-center hover:bg-gray-900/95 hover:border-cyan-400/30 transition-all duration-300 shadow-lg">
+              <div className="w-12 h-12 bg-cyan-400/25 rounded-lg flex items-center justify-center mx-auto mb-4 border border-cyan-400/40 shadow-[0_0_15px_rgba(103,232,249,0.2)]">
                 <svg viewBox="0 0 24 24" className="w-6 h-6 text-cyan-400" fill="none">
                   <rect x="2" y="3" width="20" height="14" rx="2" stroke="currentColor" strokeWidth="2"/>
                   <path d="M8 21h8M12 17v4" stroke="currentColor" strokeWidth="2"/>
@@ -97,8 +99,8 @@ export default function Home() {
               <p className="text-gray-400 text-sm">Tailored designs that reflect your brand and connect with your audience</p>
             </Card>
 
-            <Card className="bg-gray-900/80 border-gray-700/50 backdrop-blur-sm p-6 text-center hover:bg-gray-900/90 transition-all duration-300">
-              <div className="w-12 h-12 bg-purple-400/20 rounded-lg flex items-center justify-center mx-auto mb-4 border border-purple-400/30">
+            <Card className="bg-gray-900/85 border-gray-700/50 backdrop-blur-md p-6 text-center hover:bg-gray-900/95 hover:border-purple-400/30 transition-all duration-300 shadow-lg">
+              <div className="w-12 h-12 bg-purple-400/25 rounded-lg flex items-center justify-center mx-auto mb-4 border border-purple-400/40 shadow-[0_0_15px_rgba(168,85,247,0.2)]">
                 <svg viewBox="0 0 24 24" className="w-6 h-6 text-purple-400" fill="none">
                   <path d="M12 2L2 7v10l10 5 10-5V7l-10-5z" stroke="currentColor" strokeWidth="2"/>
                   <polyline points="2,7 12,12 22,7" stroke="currentColor" strokeWidth="2"/>
@@ -109,8 +111,8 @@ export default function Home() {
               <p className="text-gray-400 text-sm">Complete business solutions with advanced functionality and integrations</p>
             </Card>
 
-            <Card className="bg-gray-900/80 border-gray-700/50 backdrop-blur-sm p-6 text-center hover:bg-gray-900/90 transition-all duration-300">
-              <div className="w-12 h-12 bg-yellow-400/20 rounded-lg flex items-center justify-center mx-auto mb-4 border border-yellow-400/30">
+            <Card className="bg-gray-900/85 border-gray-700/50 backdrop-blur-md p-6 text-center hover:bg-gray-900/95 hover:border-yellow-400/30 transition-all duration-300 shadow-lg">
+              <div className="w-12 h-12 bg-yellow-400/25 rounded-lg flex items-center justify-center mx-auto mb-4 border border-yellow-400/40 shadow-[0_0_15px_rgba(234,179,8,0.2)]">
                 <svg viewBox="0 0 24 24" className="w-6 h-6 text-yellow-400" fill="none">
                   <circle cx="12" cy="12" r="3" stroke="currentColor" strokeWidth="2"/>
                   <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="currentColor" strokeWidth="2"/>
@@ -183,14 +185,14 @@ export default function Home() {
       <section className="py-20 px-6 relative overflow-hidden">
         {/* Background Workspace Image */}
         <div 
-          className="absolute inset-0 bg-cover bg-center opacity-15"
+          className="absolute inset-0 bg-cover bg-center opacity-30"
           style={{ backgroundImage: `url(${cyberpunkWorkspaceImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-gray-900/60"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/70 to-gray-900/50"></div>
         </div>
         
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <div className="bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-400/30 rounded-2xl p-8 md:p-12 backdrop-blur-sm">
+          <div className="bg-gradient-to-r from-cyan-500/15 to-purple-500/15 border border-cyan-400/40 rounded-2xl p-8 md:p-12 backdrop-blur-md shadow-[0_0_50px_rgba(103,232,249,0.1)]">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-300">
                 Ready to Get Started?
