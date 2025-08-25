@@ -18,10 +18,10 @@ export default function Home() {
       <section className="relative pt-20 md:pt-32 pb-16 md:pb-24 px-6 md:px-4 overflow-hidden">
         {/* Cyberpunk Hero Background */}
         <div 
-          className="absolute inset-0 bg-cover bg-center opacity-40"
+          className="absolute inset-0 bg-cover bg-center opacity-20"
           style={{ backgroundImage: `url(${cyberpunkHeroImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-b from-gray-900/70 via-gray-900/50 to-gray-900/80"></div>
+          <div className="absolute inset-0 bg-gradient-to-b from-gray-900/80 via-gray-900/60 to-gray-900"></div>
         </div>
         
         <div className="max-w-6xl mx-auto text-center relative z-10">
@@ -69,8 +69,8 @@ export default function Home() {
       <section className="py-16 md:py-24 px-6 relative">
         {/* Subtle Background Pattern */}
         <div 
-          className="absolute inset-0 opacity-15"
-          style={{ backgroundImage: `url(${cyberpunkCircuitImage})`, backgroundSize: '600px 600px', backgroundRepeat: 'repeat' }}
+          className="absolute inset-0 opacity-5"
+          style={{ backgroundImage: `url(${cyberpunkCircuitImage})`, backgroundSize: '400px 400px', backgroundRepeat: 'repeat' }}
         ></div>
         
         <div className="max-w-6xl mx-auto relative z-10">
@@ -183,10 +183,10 @@ export default function Home() {
       <section className="py-20 px-6 relative overflow-hidden">
         {/* Background Workspace Image */}
         <div 
-          className="absolute inset-0 bg-cover bg-center opacity-30"
+          className="absolute inset-0 bg-cover bg-center opacity-15"
           style={{ backgroundImage: `url(${cyberpunkWorkspaceImage})` }}
         >
-          <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/70 to-gray-900/70"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-gray-900/60"></div>
         </div>
         
         <div className="max-w-4xl mx-auto text-center relative z-10">
