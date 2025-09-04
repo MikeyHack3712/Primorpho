@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,7 +10,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage, FormDescription } from "@/components/ui/form";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, ArrowLeft, CheckCircle2, Building, Target, DollarSign, Clock } from "lucide-react";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { ArrowRight, ArrowLeft, CheckCircle2, Building, Target, DollarSign, Clock, AlertTriangle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 const clientIntakeSchema = z.object({
@@ -59,9 +60,11 @@ export default function ClientIntakePage() {
   const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [hasValidationErrors, setHasValidationErrors] = useState(false);
 
   const form = useForm<ClientIntakeForm>({
     resolver: zodResolver(clientIntakeSchema),
+    mode: "onBlur", // Validate on blur for better UX
     defaultValues: {
       contactName: "",
       companyName: "",
@@ -80,7 +83,29 @@ export default function ClientIntakePage() {
     },
   });
 
+  // Watch for form errors to show/hide summary alert
+  useEffect(() => {
+    const errors = form.formState.errors;
+    const hasErrors = Object.keys(errors).length > 0;
+    setHasValidationErrors(hasErrors);
+  }, [form.formState.errors]);
+
   const onSubmit = async (data: ClientIntakeForm) => {
+    // Trigger validation manually to ensure all errors are shown
+    const isValid = await form.trigger();
+    
+    if (!isValid) {
+      // Scroll to first error field
+      const firstErrorField = Object.keys(form.formState.errors)[0];
+      if (firstErrorField) {
+        const element = document.querySelector(`[name="${firstErrorField}"]`);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       const response = await fetch('/api/client-intake', {
@@ -102,7 +127,7 @@ export default function ClientIntakePage() {
         description: "Thank you! We'll review your information and get back to you within 24 hours.",
       });
       
-      // Redirect to home page instead of non-existent onboarding page
+      // Redirect to home page
       setTimeout(() => {
         setLocation('/');
       }, 2000);
@@ -177,6 +202,16 @@ export default function ClientIntakePage() {
             </div>
           </div>
 
+          {/* Validation Error Summary */}
+          {hasValidationErrors && (
+            <Alert className="mb-6 border-red-500 bg-red-500/10 backdrop-blur-sm">
+              <AlertTriangle className="h-4 w-4 text-red-400" />
+              <AlertDescription className="text-red-400">
+                Please complete all required fields to continue.
+              </AlertDescription>
+            </Alert>
+          )}
+
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
               {/* Company Information */}
@@ -202,11 +237,15 @@ export default function ClientIntakePage() {
                         <FormControl>
                           <Input
                             placeholder="Your full name"
-                            className="bg-white/5 border-gray-600 text-white placeholder:text-gray-400"
+                            className={`bg-white/5 text-white placeholder:text-gray-400 transition-colors ${
+                              form.formState.errors.contactName 
+                                ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                            }`}
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
@@ -220,11 +259,15 @@ export default function ClientIntakePage() {
                         <FormControl>
                           <Input
                             placeholder="Your company or organization"
-                            className="bg-white/5 border-gray-600 text-white placeholder:text-gray-400"
+                            className={`bg-white/5 text-white placeholder:text-gray-400 transition-colors ${
+                              form.formState.errors.companyName 
+                                ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                            }`}
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
@@ -239,11 +282,15 @@ export default function ClientIntakePage() {
                           <Input
                             type="email"
                             placeholder="your@email.com"
-                            className="bg-white/5 border-gray-600 text-white placeholder:text-gray-400"
+                            className={`bg-white/5 text-white placeholder:text-gray-400 transition-colors ${
+                              form.formState.errors.email 
+                                ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                            }`}
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
@@ -257,11 +304,15 @@ export default function ClientIntakePage() {
                         <FormControl>
                           <Input
                             placeholder="(555) 123-4567"
-                            className="bg-white/5 border-gray-600 text-white placeholder:text-gray-400"
+                            className={`bg-white/5 text-white placeholder:text-gray-400 transition-colors ${
+                              form.formState.errors.phone 
+                                ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                            }`}
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
@@ -275,11 +326,15 @@ export default function ClientIntakePage() {
                         <FormControl>
                           <Input
                             placeholder="https://yourwebsite.com"
-                            className="bg-white/5 border-gray-600 text-white placeholder:text-gray-400"
+                            className={`bg-white/5 text-white placeholder:text-gray-400 transition-colors ${
+                              form.formState.errors.website 
+                                ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                            }`}
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
@@ -292,7 +347,11 @@ export default function ClientIntakePage() {
                         <FormLabel className="text-white">Industry *</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
-                            <SelectTrigger className="bg-white/5 border-gray-600 text-white">
+                            <SelectTrigger className={`bg-white/5 text-white transition-colors ${
+                              form.formState.errors.industry 
+                                ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                            }`}>
                               <SelectValue placeholder="Select your industry" />
                             </SelectTrigger>
                           </FormControl>
@@ -308,7 +367,7 @@ export default function ClientIntakePage() {
                             ))}
                           </SelectContent>
                         </Select>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
@@ -345,7 +404,9 @@ export default function ClientIntakePage() {
                               className={`p-4 border rounded-lg cursor-pointer transition-all ${
                                 field.value === service.value
                                   ? "border-cyan-400 bg-cyan-400/10"
-                                  : "border-gray-600 hover:border-gray-500"
+                                  : form.formState.errors.serviceType
+                                    ? "border-red-500 hover:border-red-400"
+                                    : "border-gray-600 hover:border-gray-500"
                               }`}
                               onClick={() => field.onChange(service.value)}
                             >
@@ -354,7 +415,7 @@ export default function ClientIntakePage() {
                             </div>
                           ))}
                         </div>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
@@ -368,7 +429,11 @@ export default function ClientIntakePage() {
                           <FormLabel className="text-white">Budget Range *</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
-                              <SelectTrigger className="bg-white/5 border-gray-600 text-white">
+                              <SelectTrigger className={`bg-white/5 text-white transition-colors ${
+                                form.formState.errors.budget 
+                                  ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                  : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                              }`}>
                                 <SelectValue placeholder="Select budget range" />
                               </SelectTrigger>
                             </FormControl>
@@ -384,7 +449,7 @@ export default function ClientIntakePage() {
                               ))}
                             </SelectContent>
                           </Select>
-                          <FormMessage />
+                          <FormMessage className="text-red-400 text-sm mt-1" />
                         </FormItem>
                       )}
                     />
@@ -397,7 +462,11 @@ export default function ClientIntakePage() {
                           <FormLabel className="text-white">Timeline *</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
-                              <SelectTrigger className="bg-white/5 border-gray-600 text-white">
+                              <SelectTrigger className={`bg-white/5 text-white transition-colors ${
+                                form.formState.errors.timeline 
+                                  ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                  : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                              }`}>
                                 <SelectValue placeholder="Select timeline" />
                               </SelectTrigger>
                             </FormControl>
@@ -413,7 +482,7 @@ export default function ClientIntakePage() {
                               ))}
                             </SelectContent>
                           </Select>
-                          <FormMessage />
+                          <FormMessage className="text-red-400 text-sm mt-1" />
                         </FormItem>
                       )}
                     />
@@ -431,11 +500,15 @@ export default function ClientIntakePage() {
                         <FormControl>
                           <Textarea
                             placeholder="Describe your project, goals, and any specific requirements..."
-                            className="bg-white/5 border-gray-600 text-white placeholder:text-gray-400 min-h-[120px]"
+                            className={`bg-white/5 text-white placeholder:text-gray-400 min-h-[120px] transition-colors ${
+                              form.formState.errors.projectDescription 
+                                ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                            }`}
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
@@ -452,11 +525,15 @@ export default function ClientIntakePage() {
                         <FormControl>
                           <Textarea
                             placeholder="Increase sales, improve user experience, expand market reach..."
-                            className="bg-white/5 border-gray-600 text-white placeholder:text-gray-400"
+                            className={`bg-white/5 text-white placeholder:text-gray-400 transition-colors ${
+                              form.formState.errors.goals 
+                                ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                            }`}
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
@@ -473,11 +550,15 @@ export default function ClientIntakePage() {
                         <FormControl>
                           <Textarea
                             placeholder="Slow website, poor mobile experience, low conversion rates..."
-                            className="bg-white/5 border-gray-600 text-white placeholder:text-gray-400"
+                            className={`bg-white/5 text-white placeholder:text-gray-400 transition-colors ${
+                              form.formState.errors.currentChallenges 
+                                ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                            }`}
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
@@ -494,11 +575,15 @@ export default function ClientIntakePage() {
                         <FormControl>
                           <Textarea
                             placeholder="Small business owners, tech professionals, millennials..."
-                            className="bg-white/5 border-gray-600 text-white placeholder:text-gray-400"
+                            className={`bg-white/5 text-white placeholder:text-gray-400 transition-colors ${
+                              form.formState.errors.targetAudience 
+                                ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                            }`}
                             {...field}
                           />
                         </FormControl>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
@@ -511,7 +596,11 @@ export default function ClientIntakePage() {
                         <FormLabel className="text-white">Preferred Communication *</FormLabel>
                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
-                            <SelectTrigger className="bg-white/5 border-gray-600 text-white">
+                            <SelectTrigger className={`bg-white/5 text-white transition-colors ${
+                              form.formState.errors.communicationPreference 
+                                ? "border-red-500 focus:border-red-400 focus:ring-red-400/20" 
+                                : "border-gray-600 focus:border-cyan-400 focus:ring-cyan-400/20"
+                            }`}>
                               <SelectValue placeholder="How would you like to communicate?" />
                             </SelectTrigger>
                           </FormControl>
@@ -527,7 +616,7 @@ export default function ClientIntakePage() {
                             ))}
                           </SelectContent>
                         </Select>
-                        <FormMessage />
+                        <FormMessage className="text-red-400 text-sm mt-1" />
                       </FormItem>
                     )}
                   />
