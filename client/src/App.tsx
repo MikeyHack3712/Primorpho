@@ -35,10 +35,6 @@ import Testimonials from "@/pages/testimonials";
 
 import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsOfService from "@/pages/terms-of-service";
-import PortalLogin from "@/pages/portal-login";
-import PortalDashboard from "@/pages/portal-dashboard";
-import PortalProject from "@/pages/portal-project";
-import PortalDebug from "@/pages/portal-debug";
 import AdminLogin from "@/pages/admin-login";
 import Admin from "@/pages/admin";
 import NotFound from "@/pages/not-found";
@@ -82,10 +78,6 @@ function Router() {
 
       <Route path="/privacy-policy" component={PrivacyPolicy} />
       <Route path="/terms-of-service" component={TermsOfService} />
-      <Route path="/portal/login" component={PortalLogin} />
-      <Route path="/portal/debug" component={PortalDebug} />
-      <Route path="/portal" component={PortalDashboard} />
-      <Route path="/portal/project/:id" component={PortalProject} />
       
       {/* Onboarding Routes */}
       <Route path="/client-intake" component={ClientIntake} />

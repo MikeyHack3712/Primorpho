@@ -41,8 +41,7 @@ export default function Navigation() {
     { href: "/testimonials", label: "Testimonials", icon: Star },
     { href: "/pricing", label: "Pricing", icon: DollarSign },
     { href: "/about", label: "About", icon: User },
-    { href: "/contact", label: "Contact", icon: MessageSquare },
-    { href: "/portal/login", label: "Client Portal", icon: User, special: true }
+    { href: "/contact", label: "Contact", icon: MessageSquare }
   ];
 
   const isActive = (href: string) => {
@@ -85,8 +84,6 @@ export default function Navigation() {
                 className={`nav-item relative overflow-hidden rounded-lg transition-all duration-500 hover:scale-105 ${
                   isActive(item.href) 
                     ? "bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 shadow-lg shadow-cyan-400/25 backdrop-blur-md" 
-                    : item.special
-                    ? "bg-gradient-to-r from-purple-500/10 to-cyan-500/10 border border-purple-400/30 hover:border-purple-400/50 hover:bg-gradient-to-r hover:from-purple-500/25 hover:to-cyan-500/25 hover:backdrop-blur-xl hover:shadow-lg hover:shadow-purple-500/20"
                     : "bg-gray-900/40 border border-gray-700/50 hover:border-gray-600/70 hover:bg-gray-800/80 hover:backdrop-blur-xl hover:shadow-lg hover:shadow-gray-500/10"
                 }`}
                 style={{ animationDelay: `${index * 100}ms` }}
@@ -104,8 +101,6 @@ export default function Navigation() {
                       <item.icon className={`w-5 h-5 group-hover:mr-3 transition-all duration-500 ${
                         isActive(item.href) 
                           ? "text-cyan-400 drop-shadow-lg" 
-                          : item.special
-                          ? "text-purple-400 group-hover:text-purple-300"
                           : "text-gray-400 group-hover:text-gray-200"
                       }`} />
                       {isActive(item.href) && (
@@ -117,8 +112,6 @@ export default function Navigation() {
                     <span className={`opacity-0 group-hover:opacity-100 max-w-0 group-hover:max-w-xs overflow-hidden whitespace-nowrap font-medium tracking-wide transition-all duration-500 ${
                       isActive(item.href) 
                         ? "text-cyan-300 font-semibold" 
-                        : item.special
-                        ? "text-purple-300 group-hover:text-purple-100"
                         : "text-gray-300 group-hover:text-gray-100"
                     }`}>
                       {item.label}
@@ -181,8 +174,6 @@ export default function Navigation() {
                       className={`group relative overflow-hidden rounded-lg transition-all duration-500 ${
                         isActive(item.href) 
                           ? "bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border border-cyan-400/40 shadow-lg shadow-cyan-400/25 backdrop-blur-md" 
-                          : item.special
-                          ? "bg-gradient-to-r from-purple-500/10 to-cyan-500/10 border border-purple-400/30 hover:border-purple-400/50 hover:bg-gradient-to-r hover:from-purple-500/25 hover:to-cyan-500/25 hover:backdrop-blur-xl hover:shadow-lg hover:shadow-purple-500/20"
                           : "bg-gray-900/50 border border-gray-700/50 hover:border-gray-600/70 hover:bg-gray-800/80 hover:backdrop-blur-xl hover:shadow-lg hover:shadow-gray-500/10"
                       }`}
                       style={{ animationDelay: `${index * 100}ms` }}
@@ -205,9 +196,7 @@ export default function Navigation() {
                           <span className={`font-medium tracking-wide text-lg transition-colors duration-300 ${
                             isActive(item.href) 
                               ? "text-cyan-300 font-semibold" 
-                              : item.special 
-                                ? "text-yellow-300" 
-                                : "text-gray-300"
+                              : "text-gray-300"
                           }`}>
                             {item.label}
                           </span>
