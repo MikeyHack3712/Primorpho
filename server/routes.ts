@@ -55,7 +55,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     
     // Clean up old entries
     if (Math.random() < 0.1) {
-      for (const [key, data] of requestCounts.entries()) {
+      const entriesToClean = Array.from(requestCounts.entries());
+      for (const [key, data] of entriesToClean) {
         if (data.resetTime < now) {
           requestCounts.delete(key);
         }
@@ -68,36 +69,56 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Client intake form submission
   app.post("/api/client-intake", rateLimit(3, 60000), async (req, res) => {
     try {
-      const intakeData = clientIntakeSchema.parse(req.body);
+      // Create a simplified schema that matches the frontend form
+      const frontendIntakeSchema = z.object({
+        contactName: z.string().min(2, "Name must be at least 2 characters"),
+        companyName: z.string().min(2, "Company name must be at least 2 characters"),
+        email: z.string().email("Please enter a valid email address"),
+        phone: z.string().optional(),
+        website: z.string().optional(),
+        industry: z.string().min(1, "Please select an industry"),
+        serviceType: z.string().min(1, "Please select a service type"),
+        budget: z.string().min(1, "Please select a budget range"),
+        timeline: z.string().min(1, "Please select a timeline"),
+        goals: z.string().min(20, "Please describe your goals in at least 20 characters"),
+        currentChallenges: z.string().min(20, "Please describe your challenges in at least 20 characters"),
+        targetAudience: z.string().min(10, "Please describe your target audience"),
+        communicationPreference: z.string().min(1, "Please select a communication preference"),
+        projectDescription: z.string().min(50, "Please provide a detailed project description (minimum 50 characters)"),
+      });
+
+      const intakeData = frontendIntakeSchema.parse(req.body);
       
       // Store the client intake data
       const submission = await storage.createContactSubmission({
-        name: `${intakeData.firstName} ${intakeData.lastName}`,
+        name: intakeData.contactName,
         email: intakeData.email,
-        phone: intakeData.phone,
-        business: intakeData.company,
-        package: `${intakeData.projectType} - ${intakeData.budget}`,
-        currentWebsite: intakeData.currentWebsite || "",
-        goals: intakeData.primaryGoal,
-        description: `Professional Client Intake Submission:
-        
-Company: ${intakeData.company}
-Position: ${intakeData.position}
-Project Type: ${intakeData.projectType}
+        phone: intakeData.phone || "",
+        business: intakeData.companyName,
+        package: `${intakeData.serviceType} - ${intakeData.budget}`,
+        websiteUrl: intakeData.website || "",
+        details: `Professional Client Intake Submission:
+
+Company: ${intakeData.companyName}
+Industry: ${intakeData.industry}
+Service Type: ${intakeData.serviceType}
 Budget: ${intakeData.budget}
 Timeline: ${intakeData.timeline}
+Current Website: ${intakeData.website || "None"}
 
 Business Goals:
-${intakeData.primaryGoal}
+${intakeData.goals}
 
-Target Audience: ${intakeData.targetAudience}
+Current Challenges:
+${intakeData.currentChallenges}
 
-Required Features: ${intakeData.requiredFeatures.join(", ")}
-Design Style: ${intakeData.designStyle}
+Target Audience:
+${intakeData.targetAudience}
 
-Communication Preference: ${intakeData.communicationPreference}
+Project Description:
+${intakeData.projectDescription}
 
-${intakeData.additionalRequirements ? `Additional Requirements: ${intakeData.additionalRequirements}` : ""}`,
+Communication Preference: ${intakeData.communicationPreference}`,
         status: "new"
       });
 
@@ -110,11 +131,11 @@ ${intakeData.additionalRequirements ? `Additional Requirements: ${intakeData.add
           
           <div style="background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
             <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">
-              Dear ${intakeData.firstName},
+              Dear ${intakeData.contactName.split(' ')[0]},
             </p>
             
             <p style="font-size: 16px; line-height: 1.6; color: #333; margin-bottom: 20px;">
-              We've received your comprehensive project intake form and are excited about the opportunity to work with ${intakeData.company}. Your detailed information helps us understand your vision and requirements perfectly.
+              We've received your comprehensive project intake form and are excited about the opportunity to work with ${intakeData.companyName}. Your detailed information helps us understand your vision and requirements perfectly.
             </p>
             
             <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
@@ -150,31 +171,25 @@ ${intakeData.additionalRequirements ? `Additional Requirements: ${intakeData.add
           
           <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <h3 style="color: #2d2d2d; margin-top: 0;">Client Information</h3>
-            <p><strong>Name:</strong> ${intakeData.firstName} ${intakeData.lastName}</p>
+            <p><strong>Name:</strong> ${intakeData.contactName}</p>
             <p><strong>Email:</strong> ${intakeData.email}</p>
-            <p><strong>Phone:</strong> ${intakeData.phone}</p>
-            <p><strong>Company:</strong> ${intakeData.company}</p>
-            <p><strong>Position:</strong> ${intakeData.position}</p>
+            <p><strong>Phone:</strong> ${intakeData.phone || 'Not provided'}</p>
+            <p><strong>Company:</strong> ${intakeData.companyName}</p>
+            <p><strong>Industry:</strong> ${intakeData.industry}</p>
+            <p><strong>Current Website:</strong> ${intakeData.website || 'None'}</p>
           </div>
           
           <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
             <h3 style="color: #2d2d2d; margin-top: 0;">Project Details</h3>
-            <p><strong>Project Type:</strong> ${intakeData.projectType}</p>
+            <p><strong>Service Type:</strong> ${intakeData.serviceType}</p>
             <p><strong>Budget:</strong> ${intakeData.budget}</p>
             <p><strong>Timeline:</strong> ${intakeData.timeline}</p>
-            <p><strong>Primary Goal:</strong> ${intakeData.primaryGoal}</p>
+            <p><strong>Business Goals:</strong> ${intakeData.goals}</p>
+            <p><strong>Current Challenges:</strong> ${intakeData.currentChallenges}</p>
             <p><strong>Target Audience:</strong> ${intakeData.targetAudience}</p>
-            <p><strong>Required Features:</strong> ${intakeData.requiredFeatures.join(", ")}</p>
-            <p><strong>Design Style:</strong> ${intakeData.designStyle}</p>
+            <p><strong>Project Description:</strong> ${intakeData.projectDescription}</p>
             <p><strong>Communication Preference:</strong> ${intakeData.communicationPreference}</p>
           </div>
-          
-          ${intakeData.additionalRequirements ? `
-          <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <h3 style="color: #2d2d2d; margin-top: 0;">Additional Requirements</h3>
-            <p>${intakeData.additionalRequirements}</p>
-          </div>
-          ` : ''}
           
           <div style="text-align: center; margin: 30px 0;">
             <a href="https://primorpho.com/admin" style="background: #007bff; color: white; padding: 15px 30px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">View in Admin Panel</a>
@@ -193,7 +208,7 @@ ${intakeData.additionalRequirements ? `Additional Requirements: ${intakeData.add
         // Send admin notification
         await sendEmailViaGmail({
           to: process.env.NOTIFICATION_EMAIL || "mike@primorpho.com",
-          subject: `New Professional Client Intake: ${intakeData.firstName} ${intakeData.lastName} (${intakeData.company})`,
+          subject: `New Professional Client Intake: ${intakeData.contactName} (${intakeData.companyName})`,
           html: adminEmailHtml
         });
       } catch (emailError) {
@@ -1009,10 +1024,9 @@ ${intakeData.additionalRequirements ? `Additional Requirements: ${intakeData.add
         email: 'consultation@primorpho.com',
         business: 'Consultation Request',
         phone: 'Not provided',
-        message: `Consultation Booking:\nType: ${consultationType}\nTime: ${selectedTime}\nBooked at: ${new Date().toISOString()}`,
+        details: `Consultation Booking:\nType: ${consultationType}\nTime: ${selectedTime}\nBooked at: ${new Date().toISOString()}`,
         websiteUrl: null,
-        requestAudit: false,
-        source: 'consultation_booking'
+        isAuditRequest: false
       });
 
       // Create calendar event
@@ -1242,10 +1256,9 @@ ${intakeData.additionalRequirements ? `Additional Requirements: ${intakeData.add
         email: requirements.contactInfo.email || userEmail || 'not-provided@chatbot.ai',
         business: requirements.businessInfo.businessName || 'Not specified',
         phone: requirements.contactInfo.phone || 'Not provided',
-        message: `AI-Generated Requirements Form\n\nBusiness: ${requirements.businessInfo.businessName || 'Not specified'}\nIndustry: ${requirements.businessInfo.industry || 'Not specified'}\nProject Type: ${requirements.projectDetails.projectType || 'Not specified'}\nBudget: ${requirements.projectDetails.budget || 'Not discussed'}\nTimeline: ${requirements.projectDetails.timeline || 'Not specified'}\n\nDesired Features: ${requirements.projectDetails.desiredFeatures?.join(', ') || 'None specified'}\n\nAdditional Notes: ${requirements.additionalNotes || 'Generated from chatbot conversation'}`,
+        details: `AI-Generated Requirements Form\n\nBusiness: ${requirements.businessInfo.businessName || 'Not specified'}\nIndustry: ${requirements.businessInfo.industry || 'Not specified'}\nProject Type: ${requirements.projectDetails.projectType || 'Not specified'}\nBudget: ${requirements.projectDetails.budget || 'Not discussed'}\nTimeline: ${requirements.projectDetails.timeline || 'Not specified'}\n\nDesired Features: ${requirements.projectDetails.desiredFeatures?.join(', ') || 'None specified'}\n\nAdditional Notes: ${requirements.additionalNotes || 'Generated from chatbot conversation'}`,
         websiteUrl: requirements.businessInfo.currentWebsite,
-        requestAudit: false,
-        source: 'ai_chatbot_form_generator'
+        isAuditRequest: false
       });
 
       // Email the generated form to Primorpho team

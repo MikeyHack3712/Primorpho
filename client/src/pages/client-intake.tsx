@@ -83,22 +83,35 @@ export default function ClientIntakePage() {
   const onSubmit = async (data: ClientIntakeForm) => {
     setIsSubmitting(true);
     try {
-      // In real implementation, this would save to database
-      console.log("Client intake data:", data);
+      const response = await fetch('/api/client-intake', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.error || 'Submission failed');
+      }
       
       toast({
-        title: "Intake Form Submitted",
-        description: "Thank you! We'll review your information and get back to you shortly.",
+        title: "Intake Form Submitted Successfully!",
+        description: "Thank you! We'll review your information and get back to you within 24 hours.",
       });
       
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      // Redirect to home page instead of non-existent onboarding page
+      setTimeout(() => {
+        setLocation('/');
+      }, 2000);
       
-      setLocation('/onboarding');
     } catch (error) {
+      console.error('Form submission error:', error);
       toast({
         title: "Submission Failed",
-        description: "Please try again or contact us directly.",
+        description: error instanceof Error ? error.message : "Please try again or contact us directly.",
         variant: "destructive",
       });
     } finally {
