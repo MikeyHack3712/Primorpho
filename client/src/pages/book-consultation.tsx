@@ -270,6 +270,7 @@ export default function BookConsultation() {
                         <FormControl>
                           <Input 
                             {...field}
+                            value={field.value || ""}
                             placeholder="(555) 123-4567"
                             className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400"
                           />
@@ -291,6 +292,7 @@ export default function BookConsultation() {
                         <FormControl>
                           <Input 
                             {...field}
+                            value={field.value || ""}
                             placeholder="Your company name"
                             className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400"
                           />
@@ -395,6 +397,7 @@ export default function BookConsultation() {
                       <FormControl>
                         <Textarea 
                           {...field}
+                          value={field.value || ""}
                           placeholder="Describe your project, requirements, and what you hope to achieve..."
                           className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400 min-h-[100px]"
                         />
@@ -418,7 +421,7 @@ export default function BookConsultation() {
                           <DollarSign className="w-4 h-4" />
                           Budget Range
                         </FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} defaultValue={field.value || undefined}>
                           <FormControl>
                             <SelectTrigger className="bg-gray-800/50 border-gray-600 text-gray-100">
                               <SelectValue placeholder="Select budget range" />
@@ -446,7 +449,7 @@ export default function BookConsultation() {
                           <Clock className="w-4 h-4" />
                           Timeline
                         </FormLabel>
-                        <Select onValueChange={field.onChange} defaultValue={field.value}>
+                        <Select onValueChange={field.onChange} defaultValue={field.value || undefined}>
                           <FormControl>
                             <SelectTrigger className="bg-gray-800/50 border-gray-600 text-gray-100">
                               <SelectValue placeholder="Select timeline" />
@@ -479,6 +482,7 @@ export default function BookConsultation() {
                       <FormControl>
                         <Input 
                           {...field}
+                          value={field.value || ""}
                           placeholder="https://yourwebsite.com"
                           className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400"
                         />
@@ -504,6 +508,7 @@ export default function BookConsultation() {
                       <FormControl>
                         <Textarea 
                           {...field}
+                          value={field.value || ""}
                           placeholder="What are your main business goals? What success looks like to you?"
                           className="bg-gray-800/50 border-gray-600 text-gray-100 placeholder-gray-400 min-h-[100px]"
                         />
