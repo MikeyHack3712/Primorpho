@@ -4,10 +4,24 @@ import { Link } from "wouter";
 import { ArrowRight, ExternalLink, Code, TrendingUp, Zap } from "lucide-react";
 import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 import tropiKreyolImage from "../assets/tropi-kreyol-flavors.svg";
+import primorphoHomepageImage from "@assets/generated_images/Primorpho_homepage_mockup_289e0814.png";
 
 
 export default function Portfolio() {
   const projects = [
+    {
+      title: "PRIMORPHO",
+      subtitle: "Agency Website",
+      category: "FLAGSHIP PROJECT",
+      description: "Designed and built from scratch as the flagship site for Primorpho, showcasing premium web design and AI-powered development.",
+      metrics: { design: "100%", performance: "98%", conversion: "+240%" },
+      tech: ["React", "TypeScript", "Tailwind CSS", "Node.js"],
+      color: "cyan-400",
+      image: primorphoHomepageImage,
+      liveUrl: "https://primorpho.com",
+      features: ["Custom Design", "AI Integration", "Client Portal", "Mobile Optimized"],
+      isFlagship: true
+    },
     {
       title: "KMBX WEST",
       category: "CONSTRUCTION",
@@ -36,7 +50,7 @@ export default function Portfolio() {
           
           <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-4 md:p-6 mb-4 md:mb-8">
             <p className="text-base sm:text-lg md:text-xl text-gray-300 leading-relaxed break-words hyphens-none overflow-wrap-anywhere">
-              Featured project: <span className="text-cyan-300">KMBX West</span> construction platform.
+              Flagship project: <span className="text-cyan-300">Primorpho</span> agency website and <span className="text-purple-300">KMBX West</span> construction platform.
             </p>
           </div>
         </div>
@@ -45,14 +59,18 @@ export default function Portfolio() {
       {/* Projects Grid */}
       <section className="pb-6 md:pb-12 px-4">
         <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 auto-rows-max">
             {projects.map((project, index) => (
               <Card 
                 key={project.title} 
-                className="backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg hover:bg-gray-900/40 transition-all duration-300 group overflow-hidden"
+                className={`backdrop-blur-sm bg-gray-900/30 border rounded-lg hover:bg-gray-900/40 transition-all duration-300 group overflow-hidden ${
+                  project.isFlagship 
+                    ? 'border-cyan-400/60 shadow-[0_0_30px_rgba(103,232,249,0.2)] md:col-span-2 lg:col-span-3' 
+                    : 'border-gray-700/30'
+                }`}
               >
                 {/* Project Image */}
-                <div className="relative h-48 overflow-hidden">
+                <div className={`relative overflow-hidden ${project.isFlagship ? 'h-64 md:h-80' : 'h-48'}`}>
                   <div 
                     className="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-105"
                     style={{ backgroundImage: `url(${project.image})` }}
@@ -60,13 +78,16 @@ export default function Portfolio() {
                     <div className="absolute inset-0 bg-gradient-to-t from-gray-900/90 via-gray-900/30 to-transparent"></div>
                   </div>
                   <div className="absolute top-4 left-4">
-                    <span className={`text-xs px-2 py-1 bg-${project.color}/20 border border-${project.color}/40 text-${project.color} rounded-full font-semibold`}>
+                    <span className={`text-xs px-3 py-1.5 bg-${project.color}/20 border border-${project.color}/40 text-${project.color} rounded-full font-semibold ${
+                      project.isFlagship ? 'text-sm px-4 py-2 shadow-[0_0_15px_rgba(103,232,249,0.3)]' : ''
+                    }`}>
                       {project.category}
                     </span>
                   </div>
                   <div className="absolute bottom-4 left-4 right-4">
                     <h3 className={`text-xl font-bold text-${project.color} tracking-wide`}>
                       {project.title}
+                      {project.subtitle && <span className="text-gray-300 font-normal"> – {project.subtitle}</span>}
                     </h3>
                   </div>
                 </div>
@@ -152,7 +173,7 @@ export default function Portfolio() {
               PROJECT RESULTS
             </h2>
             <p className="text-gray-300">
-              KMBX West achieved <span className="text-cyan-400">measurable improvements</span> across key metrics.
+              Our portfolio projects achieved <span className="text-cyan-400">exceptional performance</span> across key metrics.
             </p>
           </div>
 
@@ -160,23 +181,23 @@ export default function Portfolio() {
             {[
               {
                 icon: <TrendingUp className="w-8 h-8 text-cyan-400" />,
-                metric: "165%",
-                label: "EFFICIENCY GAIN",
-                description: "Operational improvement",
+                metric: "240%",
+                label: "CONVERSION BOOST",
+                description: "Primorpho lead generation",
                 color: "cyan-400"
               },
               {
                 icon: <Zap className="w-8 h-8 text-yellow-400" />,
-                metric: "89%",
-                label: "FASTER DELIVERY",
-                description: "Project completion speed",
+                metric: "98%",
+                label: "PERFORMANCE SCORE",
+                description: "Page speed optimization",
                 color: "yellow-400"
               },
               {
                 icon: <Code className="w-8 h-8 text-purple-400" />,
-                metric: "0.7s",
-                label: "LOAD TIME",
-                description: "Page speed performance",
+                metric: "165%",
+                label: "EFFICIENCY GAIN",
+                description: "KMBX operations improvement",
                 color: "purple-400"
               }
             ].map((result, index) => (
