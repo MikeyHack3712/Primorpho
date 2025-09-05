@@ -152,7 +152,7 @@ export default function Services() {
     },
     {
       name: "Foundation",
-      price: "Starting at $3,500",
+      price: "Starting at $3,500+",
       timeline: "2-3 weeks",
       description: "Professional web presence built to the highest standards with reliable functionality",
       value: "Perfect for businesses ready to establish a strong professional foundation online",
@@ -171,7 +171,7 @@ export default function Services() {
     },
     {
       name: "Growth Engine", 
-      price: "Starting at $6,000",
+      price: "Starting at $6,000+",
       timeline: "3-4 weeks",
       description: "Advanced systems built with scalable architecture and optimized user experience",
       value: "Built for businesses ready to expand their capabilities with sophisticated features",
@@ -190,7 +190,7 @@ export default function Services() {
     },
     {
       name: "Market Leader",
-      price: "Starting at $12,000",
+      price: "Starting at $12,000+",
       timeline: "4-8 weeks",
       description: "Enterprise-grade solutions built with advanced technology and comprehensive functionality",
       value: "For businesses requiring sophisticated systems with extensive customization and integration",
