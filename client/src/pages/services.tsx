@@ -165,6 +165,14 @@ export default function Services() {
         "Performance-optimized delivery",
         "30-day launch support"
       ],
+      addOns: [
+        "Advanced animations/interactions",
+        "Content strategy and copywriting",
+        "Additional pages beyond core structure",
+        "Enhanced SEO optimization",
+        "Social media integration",
+        "Basic analytics and tracking setup"
+      ],
       popular: false,
       color: "blue",
       bestFor: "New businesses, professionals, and service providers"
@@ -183,6 +191,14 @@ export default function Services() {
         "Enhanced SEO and marketing integration",
         "Performance monitoring dashboard",
         "90-day growth optimization support"
+      ],
+      addOns: [
+        "E-commerce functionality",
+        "Advanced integrations (CRM, email marketing)",
+        "Custom admin dashboard",
+        "Performance optimization suite",
+        "Multi-language support",
+        "Advanced security features"
       ],
       popular: true,
       color: "cyan",
@@ -203,6 +219,14 @@ export default function Services() {
         "Priority development and support",
         "1-year strategic partnership",
         "Unlimited feature customization"
+      ],
+      addOns: [
+        "Custom API development",
+        "Third-party system integrations",
+        "Advanced automation workflows",
+        "Mobile app companion",
+        "Advanced analytics and reporting",
+        "Priority support and maintenance"
       ],
       popular: false,
       color: "purple",
