@@ -6,21 +6,39 @@ import Neural3DOptimized from "@/components/ui/neural-3d-optimized";
 import { CheckCircle, ArrowRight, DollarSign, Calendar, Shield, Clock, RotateCcw, Edit, Lightbulb } from "lucide-react";
 
 export default function Pricing() {
+  // Get URL parameters to detect selected package
+  const urlParams = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : new URLSearchParams();
+  const selectedPackage = urlParams.get('package') || 'essential';
+  
+  // Package configurations
+  const packageConfig = {
+    'landing': { name: 'Landing Page Package', basePrice: 1000, revisions: 1 },
+    'essential': { name: 'Foundation', basePrice: 3500, revisions: 1 },
+    'business': { name: 'Growth Engine', basePrice: 6000, revisions: 2 },
+    'enterprise': { name: 'Market Leader', basePrice: 12000, revisions: 3 }
+  };
+  
+  const currentPackage = packageConfig[selectedPackage as keyof typeof packageConfig] || packageConfig.essential;
+  const fullPayPrice = currentPackage.basePrice;
+  const planPrice = Math.round(currentPackage.basePrice * 1.15); // 15% markup for payment plans
+  const monthlyPayment = Math.round(planPrice / 3);
+  const biweeklyPayment = Math.round(planPrice / 4);
+
   const paymentOptions = [
     {
       id: "full-payment",
       title: "Pay in Full",
       subtitle: "Best Value",
-      price: "$3,500", 
-      totalPrice: 3500,
+      price: `$${fullPayPrice.toLocaleString()}+`, 
+      totalPrice: fullPayPrice,
       description: "Pay upfront and save. This includes the full design, development, and launch of your website.",
-      badge: "SAVE $500",
+      badge: "BEST VALUE",
       badgeColor: "bg-green-400/20 text-green-400 border-green-400/30",
       perks: [
         "Priority scheduling",
-        "1 free update after delivery", 
-        "Optional 1-month free maintenance",
+        "No additional fees",
         "Immediate project start",
+        "Full ownership on completion",
         "Best value pricing"
       ],
       paymentStructure: "Single upfront payment",
@@ -32,14 +50,14 @@ export default function Pricing() {
       id: "payment-plan",
       title: "Payment Plan", 
       subtitle: "More Flexible",
-      price: "$4,000",
-      totalPrice: 4000,
-      description: "Spread the cost over time. Great for small businesses or new entrepreneurs.",
+      price: `$${planPrice.toLocaleString()}+`,
+      totalPrice: planPrice,
+      description: "Spread the cost over time. Great for managing cash flow.",
       badge: "FLEXIBLE",
       badgeColor: "bg-cyan-400/20 text-cyan-400 border-cyan-400/30",
       perks: [
-        "3 monthly payments of $1,333",
-        "OR 4 bi-weekly payments of $1,000",
+        `3 monthly payments of $${monthlyPayment.toLocaleString()}`,
+        `OR 4 bi-weekly payments of $${biweeklyPayment.toLocaleString()}`,
         "Project starts after first payment",
         "Site launches after 80% paid",
         "Flexible scheduling"
@@ -60,12 +78,15 @@ export default function Pricing() {
         <div className="max-w-7xl mx-auto text-center">
           <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 page-title">
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-300 to-yellow-300 animate-gradient">
-              PRICING OPTIONS
+              PAYMENT OPTIONS
             </span>
           </h1>
-          <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto mb-8">
-            Choose the payment option that works best for your business. Both options include full website design, development, and launch.
-          </p>
+          <div className="mb-6">
+            <h2 className="text-xl text-cyan-400 mb-2">{currentPackage.name}</h2>
+            <p className="text-lg md:text-xl text-readable max-w-3xl mx-auto mb-8">
+              Choose the payment option that works best for your business. Both options include the same complete service.
+            </p>
+          </div>
           
           {/* Value Proposition */}
           <div className="flex flex-wrap justify-center gap-6 mb-12">
@@ -183,11 +204,11 @@ export default function Pricing() {
                   <ul className="space-y-2 text-sm text-gray-300">
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-3 h-3 text-cyan-400 mt-1 flex-shrink-0" />
-                      3 monthly payments of $1,333
+                      3 monthly payments of ${monthlyPayment.toLocaleString()}
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-3 h-3 text-cyan-400 mt-1 flex-shrink-0" />
-                      4 bi-weekly payments of $1,000
+                      4 bi-weekly payments of ${biweeklyPayment.toLocaleString()}
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-3 h-3 text-yellow-400 mt-1 flex-shrink-0" />
@@ -222,15 +243,15 @@ export default function Pricing() {
                   <ul className="space-y-2 text-sm text-gray-300">
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
-                      <span><strong>Starter Package</strong> → 1 round of revisions</span>
+                      <span><strong>Your Package</strong> → {currentPackage.revisions} round{currentPackage.revisions > 1 ? 's' : ''} of revisions included</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
-                      <span><strong>Growth Package</strong> → 2 rounds of revisions</span>
+                      <span>Changes grouped efficiently per round</span>
                     </li>
                     <li className="flex items-start gap-2">
                       <CheckCircle className="w-3 h-3 text-green-400 mt-1 flex-shrink-0" />
-                      <span><strong>Premium Package</strong> → 3 rounds + 7-day window</span>
+                      <span>Clear feedback process for best results</span>
                     </li>
                   </ul>
                   <div className="mt-3 p-2 bg-gray-800/50 rounded text-xs text-gray-400 italic">
@@ -311,13 +332,13 @@ export default function Pricing() {
           {/* Call to Action */}
           <div className="text-center mt-12">
             <h3 className="text-2xl font-bold text-white mb-4">Ready to Get Started?</h3>
-            <p className="text-gray-300 mb-6">Have questions about pricing or want to discuss your project?</p>
+            <p className="text-gray-300 mb-6">Questions about pricing or want to discuss your {currentPackage.name} project?</p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 className="bg-gradient-to-r from-cyan-500/20 to-purple-500/20 border-2 border-cyan-400/50 text-white hover:border-cyan-400/80 shadow-lg shadow-cyan-400/20 hover:shadow-cyan-400/40 transition-all duration-300"
                 asChild
               >
-                <Link href="/contact">
+                <Link href={`/contact?package=${selectedPackage}`}>
                   Get Started Today
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Link>
@@ -327,8 +348,8 @@ export default function Pricing() {
                 className="border-purple-400/30 text-purple-400 hover:bg-purple-400/10 shadow-lg shadow-purple-400/20 hover:shadow-purple-400/40 transition-all duration-300"
                 asChild
               >
-                <Link href="/book-consultation">
-                  Schedule Free Consultation
+                <Link href={`/client-intake?package=${selectedPackage}`}>
+                  Start Project Consultation
                 </Link>
               </Button>
             </div>
