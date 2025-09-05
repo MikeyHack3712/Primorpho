@@ -377,8 +377,8 @@ export default function Services() {
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
                   <div className="text-center">
-                    <div className="text-3xl font-bold text-green-400 mb-2">ROI</div>
-                    <p className="text-sm text-gray-300">Average 300% return on investment within first year</p>
+                    <div className="text-3xl font-bold text-green-400 mb-2">VALUE</div>
+                    <p className="text-sm text-gray-300">Professional websites deliver measurable business value</p>
                   </div>
                   <div className="text-center">
                     <div className="text-3xl font-bold text-yellow-400 mb-2">24/7</div>
@@ -390,7 +390,7 @@ export default function Services() {
                   </div>
                 </div>
                 <p className="text-sm text-gray-400 max-w-2xl mx-auto">
-                  Every dollar invested in professional web development typically returns $3-5 in increased revenue through better lead generation, improved conversion rates, and enhanced credibility.
+                  Professional web development helps businesses achieve their goals through better lead generation, improved conversion rates, and enhanced credibility. Results vary based on your business, market, and implementation.
                 </p>
               </div>
             </Card>
@@ -485,7 +485,7 @@ export default function Services() {
                   <li>• Sales performance tracking</li>
                   <li>• Customer behavior analysis</li>
                   <li>• Inventory forecasting</li>
-                  <li>• ROI optimization</li>
+                  <li>• Performance optimization</li>
                 </ul>
               </div>
             </Card>
