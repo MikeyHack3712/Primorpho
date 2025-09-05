@@ -15,7 +15,7 @@ export default function Testimonials() {
       rating: 5,
       text: "Professional, responsive, and results-driven. Primorpho delivered a project management platform that streamlined our operations and improved client communication significantly.",
       project: "Custom Enterprise Solution",
-      results: "+165% efficiency, +89% faster delivery"
+      results: "Significantly improved efficiency and faster delivery"
     }
   ];
 

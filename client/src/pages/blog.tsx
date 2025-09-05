@@ -10,7 +10,7 @@ export default function Blog() {
   const articles = [
     {
       title: "Website Performance Optimization: Advanced Techniques",
-      excerpt: "Discover how modern optimization techniques can boost your website performance by 300% while maintaining security protocols.",
+      excerpt: "Discover how modern optimization techniques can significantly boost your website performance while maintaining security protocols.",
       author: "Primorpho Dev Team",
       date: "December 15, 2024",
       readTime: "5 min read",
@@ -50,7 +50,7 @@ export default function Blog() {
     },
     {
       title: "E-commerce Revolution: Beyond Traditional Platforms",
-      excerpt: "Case study: How we achieved 400% revenue growth for EcoMart Online using quantum-enhanced e-commerce solutions.",
+      excerpt: "Case study: How we achieved significant revenue growth for EcoMart Online using advanced e-commerce solutions.",
       author: "Primorpho Dev Team",
       date: "November 20, 2024",
       readTime: "10 min read",

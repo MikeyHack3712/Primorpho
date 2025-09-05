@@ -12,7 +12,7 @@ export default function PortfolioConservative() {
       image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&w=800&q=80",
       results: {
         performance: "+85% page speed",
-        conversion: "+125% user signups",
+        conversion: "Increased user signups",
         engagement: "+67% session duration"
       },
       technologies: ["React", "Node.js", "PostgreSQL", "AWS"],
@@ -27,7 +27,7 @@ export default function PortfolioConservative() {
       image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&w=800&q=80",
       results: {
         performance: "+92% mobile performance",
-        conversion: "+156% appointment bookings",
+        conversion: "More appointment bookings",
         engagement: "+45% patient portal usage"
       },
       technologies: ["React", "TypeScript", "Stripe", "HIPAA Compliant"],
@@ -42,8 +42,8 @@ export default function PortfolioConservative() {
       image: "https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&w=800&q=80",
       results: {
         performance: "+78% site speed",
-        conversion: "+203% online sales",
-        engagement: "+89% return customers"
+        conversion: "Improved online sales",
+        engagement: "Higher return customers"
       },
       technologies: ["React", "Shopify", "Analytics", "Email Marketing"],
       timeline: "5 weeks",
@@ -57,7 +57,7 @@ export default function PortfolioConservative() {
       image: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?ixlib=rb-4.0.3&w=800&q=80",
       results: {
         performance: "+95% lighthouse score",
-        conversion: "+134% consultation requests",
+        conversion: "More consultation requests",
         engagement: "+76% case study views"
       },
       technologies: ["React", "CMS", "Forms", "SEO"],
@@ -72,7 +72,7 @@ export default function PortfolioConservative() {
       image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&w=800&q=80",
       results: {
         performance: "+88% performance score",
-        conversion: "+167% investor inquiries",
+        conversion: "Increased investor inquiries",
         engagement: "+92% demo requests"
       },
       technologies: ["React", "Animation", "SEO", "Analytics"],
@@ -87,7 +87,7 @@ export default function PortfolioConservative() {
       image: "https://images.unsplash.com/photo-1541354329998-f4d9a9f9297f?ixlib=rb-4.0.3&w=800&q=80",
       results: {
         performance: "+91% security score",
-        conversion: "+145% account openings",
+        conversion: "More account openings",
         engagement: "+83% mobile usage"
       },
       technologies: ["React", "Security", "API Integration", "Compliance"],
@@ -227,24 +227,24 @@ export default function PortfolioConservative() {
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <TrendingUp className="w-8 h-8 text-blue-600" />
               </div>
-              <div className="text-4xl font-bold text-blue-600 mb-2">150%</div>
-              <div className="text-gray-600 font-medium">Average Conversion Increase</div>
+              <div className="text-4xl font-bold text-blue-600 mb-2">HIGH</div>
+              <div className="text-gray-600 font-medium">Conversion Results</div>
             </div>
 
             <div className="text-center">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <BarChart className="w-8 h-8 text-green-600" />
               </div>
-              <div className="text-4xl font-bold text-green-600 mb-2">87%</div>
-              <div className="text-gray-600 font-medium">Performance Improvement</div>
+              <div className="text-4xl font-bold text-green-600 mb-2">FAST</div>
+              <div className="text-gray-600 font-medium">Performance Results</div>
             </div>
 
             <div className="text-center">
               <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="w-8 h-8 text-purple-600" />
               </div>
-              <div className="text-4xl font-bold text-purple-600 mb-2">98%</div>
-              <div className="text-gray-600 font-medium">Client Satisfaction Rate</div>
+              <div className="text-4xl font-bold text-purple-600 mb-2">EXCELLENT</div>
+              <div className="text-gray-600 font-medium">Client Satisfaction</div>
             </div>
 
             <div className="text-center">

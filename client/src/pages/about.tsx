@@ -400,7 +400,7 @@ export default function About() {
                 <div className="text-sm text-gray-400">Response Time</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl md:text-3xl font-bold text-yellow-300 mb-1">100%</div>
+                <div className="text-2xl md:text-3xl font-bold text-yellow-300 mb-1">HIGH</div>
                 <div className="text-sm text-gray-400">Commitment</div>
               </div>
             </div>

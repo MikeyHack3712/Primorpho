@@ -57,7 +57,7 @@ export default function LiveChatWidget() {
     }
     
     if (msg.includes("portfolio") || msg.includes("examples")) {
-      return "Check out our portfolio section to see our work! We've helped restaurants increase online orders by 300%, healthcare platforms boost bookings by 150%, and e-commerce sites grow revenue by 400%.";
+      return "Check out our portfolio section to see our work! We've helped restaurants improve online orders, healthcare platforms boost bookings, and e-commerce sites grow their revenue with professional, results-focused websites.";
     }
     
     return "That's a great question! For detailed information, I recommend booking a free consultation where we can discuss your specific needs. Would you like me to schedule that for you?";

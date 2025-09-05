@@ -49,7 +49,7 @@ export default function CustomQuote() {
     enterprise: {
       name: "Market Leader",
       price: 12000,
-      description: "Enterprise-grade solutions that dominate your market and drive significant ROI",
+      description: "Enterprise-grade solutions that dominate your market and drive measurable business value",
       features: [
         "Custom application development",
         "Advanced e-commerce and payment systems",

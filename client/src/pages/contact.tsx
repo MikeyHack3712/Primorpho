@@ -111,7 +111,7 @@ export default function Contact() {
                   <div className="text-xs md:text-sm text-readable">Years Experience</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-xl md:text-2xl font-bold text-purple-300 mb-1">100%</div>
+                  <div className="text-xl md:text-2xl font-bold text-purple-300 mb-1">HIGH</div>
                   <div className="text-xs md:text-sm text-readable">Success Rate</div>
                 </div>
               </div>
@@ -283,19 +283,19 @@ export default function Contact() {
               </div>
 
               <div className="backdrop-blur-sm bg-gray-900/30 border border-cyan-300/20 rounded-lg p-8">
-                <h3 className="text-cyan-300 text-2xl tracking-wide mb-6 text-subheading">STRATEGIC METRICS</h3>
+                <h3 className="text-cyan-300 text-2xl tracking-wide mb-6 text-subheading">OUR COMMITMENT</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between">
-                    <span className="text-readable">Average ROI Increase</span>
-                    <span className="text-green-300 font-semibold">247%</span>
+                    <span className="text-readable">Business Value</span>
+                    <span className="text-green-300 font-semibold">Measurable Results</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-readable">Project Success Rate</span>
-                    <span className="text-cyan-300 font-semibold">100%</span>
+                    <span className="text-readable">Project Completion</span>
+                    <span className="text-cyan-300 font-semibold">On Time & Budget</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-readable">Client Retention</span>
-                    <span className="text-purple-300 font-semibold">95%</span>
+                    <span className="text-readable">Client Satisfaction</span>
+                    <span className="text-purple-300 font-semibold">Exceptional</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-readable">Response Time</span>

@@ -232,19 +232,19 @@ export default function ContactConservative() {
               </div>
 
               <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-8">
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">Performance Metrics</h3>
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">Our Commitment</h3>
                 <div className="space-y-3">
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Average ROI Increase</span>
-                    <span className="text-green-600 font-semibold">247%</span>
+                    <span className="text-gray-600">Business Value</span>
+                    <span className="text-green-600 font-semibold">Measurable Results</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Project Success Rate</span>
-                    <span className="text-blue-600 font-semibold">100%</span>
+                    <span className="text-gray-600">Project Completion</span>
+                    <span className="text-blue-600 font-semibold">On Time & Budget</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-gray-600">Client Retention</span>
-                    <span className="text-purple-600 font-semibold">95%</span>
+                    <span className="text-gray-600">Client Satisfaction</span>
+                    <span className="text-purple-600 font-semibold">Exceptional</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">Response Time</span>

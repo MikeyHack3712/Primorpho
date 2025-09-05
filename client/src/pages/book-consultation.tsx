@@ -45,7 +45,7 @@ export default function BookConsultation() {
       id: "project-consultation",
       name: "PROJECT CONSULTATION",
       duration: "30 minutes",
-      description: "Strategic project assessment with ROI analysis and efficiency optimization recommendations",
+      description: "Strategic project assessment with business value analysis and efficiency optimization recommendations",
       color: "primary",
       icon: <Zap className="w-5 h-5" />,
     },
