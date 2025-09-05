@@ -124,6 +124,33 @@ export default function Services() {
 
   const pricingTiers = [
     {
+      name: "Landing Page Package",
+      subtitle: "Primorpho Landing Page Package",
+      price: "Starting at $1,000+",
+      timeline: "1-2 weeks",
+      description: "A single, high-impact page designed to be cleaner, faster, and more custom than Wix, GoDaddy, or other template-based platforms. Perfect for product launches, events, or lead generation.",
+      value: "Perfect entry point for focused projects requiring a single, high-converting page",
+      features: [
+        "Custom UX/UI design",
+        "Fully responsive (desktop + mobile)",
+        "Smooth hosting setup",
+        "Contact form or lead capture",
+        "Basic SEO setup",
+        "One round of revisions included"
+      ],
+      addOns: [
+        "Animation/motion effects",
+        "Copywriting",
+        "Embedded video/interactive features",
+        "Email marketing integration",
+        "Analytics & tracking setup"
+      ],
+      popular: false,
+      color: "green",
+      bestFor: "Product launches, events, and focused campaigns",
+      isEntryLevel: true
+    },
+    {
       name: "Foundation",
       price: "Starting at $3,500",
       timeline: "2-3 weeks",
@@ -329,7 +356,7 @@ export default function Services() {
               Strategic Investment Levels
             </h2>
             <p className="text-base sm:text-lg md:text-xl text-readable max-w-3xl mx-auto break-words hyphens-none overflow-wrap-anywhere mb-4 px-4">
-              Every project is custom-built for your unique goals. These levels represent starting points for our strategic partnership.
+              From focused landing pages to comprehensive business platforms - every project is custom-built for your unique goals. These levels represent starting points for our strategic partnership.
             </p>
             <div className="inline-flex items-center gap-2 bg-yellow-400/10 border border-yellow-400/30 rounded-lg px-4 py-2">
               <Award className="w-5 h-5 text-yellow-400" />
@@ -337,7 +364,7 @@ export default function Services() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {pricingTiers.map((tier) => (
               <Card key={tier.name} className={`backdrop-blur-sm bg-gray-900/50 border-gray-700/50 hover:border-${tier.color}-400/50 transition-all duration-300 relative ${tier.popular ? 'ring-2 ring-cyan-400/30 scale-105' : ''}`}>
                 <CardHeader className="pb-4">
@@ -346,9 +373,16 @@ export default function Services() {
                       Most Chosen
                     </Badge>
                   )}
+                  {tier.isEntryLevel && (
+                    <Badge className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-green-500 to-emerald-500 text-white">
+                      Entry Level
+                    </Badge>
+                  )}
                   <div className="text-center mb-4">
-                    <CardTitle className="text-2xl md:text-3xl text-cyan-400 mb-2">{tier.name}</CardTitle>
-                    <div className="text-2xl md:text-3xl font-bold text-white mb-1">{tier.price}</div>
+                    <CardTitle className={`text-xl md:text-2xl ${tier.isEntryLevel ? 'text-green-400' : 'text-cyan-400'} mb-2`}>
+                      {tier.subtitle || tier.name}
+                    </CardTitle>
+                    <div className="text-xl md:text-2xl font-bold text-white mb-1">{tier.price}</div>
                     <div className="flex items-center justify-center gap-2 text-sm text-gray-400 mb-3">
                       <Clock className="w-4 h-4" />
                       <span>{tier.timeline}</span>
@@ -373,12 +407,32 @@ export default function Services() {
                       </div>
                     ))}
                   </div>
+                  
+                  {tier.addOns && (
+                    <div className="space-y-3 mb-6">
+                      <div className="text-xs font-semibold text-yellow-400 mb-2">
+                        OPTIONAL ADD-ONS:
+                      </div>
+                      {tier.addOns.map((addOn, idx) => (
+                        <div key={idx} className="flex items-start gap-3">
+                          <div className="w-4 h-4 border-2 border-yellow-400/50 rounded mt-0.5 flex-shrink-0"></div>
+                          <span className="text-xs text-gray-400">{addOn}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                   <div className="space-y-3">
                     <Button 
-                      className={`glass-button w-full ${tier.popular ? 'bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 hover:bg-cyan-400/20' : 'bg-gray-800/50 border border-gray-600/50 text-gray-300 hover:bg-gray-700/50'}`}
+                      className={`glass-button w-full ${
+                        tier.popular 
+                          ? 'bg-cyan-400/10 border border-cyan-400/20 text-cyan-400 hover:bg-cyan-400/20' 
+                          : tier.isEntryLevel 
+                            ? 'bg-green-400/10 border border-green-400/20 text-green-400 hover:bg-green-400/20'
+                            : 'bg-gray-800/50 border border-gray-600/50 text-gray-300 hover:bg-gray-700/50'
+                      }`}
                       asChild
                     >
-                      <Link href={`/contact?package=${tier.name === 'Foundation' ? 'essential' : tier.name === 'Growth Engine' ? 'business' : 'enterprise'}`}>
+                      <Link href={`/contact?package=${tier.name === 'Landing Page Package' ? 'landing' : tier.name === 'Foundation' ? 'essential' : tier.name === 'Growth Engine' ? 'business' : 'enterprise'}`}>
                         Start Consultation
                         <ArrowRight className="w-4 h-4 ml-2" />
                       </Link>
@@ -388,7 +442,7 @@ export default function Services() {
                       className="w-full border-gray-600/50 text-gray-400 hover:bg-gray-800/50 text-xs"
                       asChild
                     >
-                      <Link href={`/custom-quote?package=${tier.name === 'Foundation' ? 'essential' : tier.name === 'Growth Engine' ? 'business' : 'enterprise'}`}>
+                      <Link href={`/custom-quote?package=${tier.name === 'Landing Page Package' ? 'landing' : tier.name === 'Foundation' ? 'essential' : tier.name === 'Growth Engine' ? 'business' : 'enterprise'}`}>
                         Get Detailed Quote
                       </Link>
                     </Button>
