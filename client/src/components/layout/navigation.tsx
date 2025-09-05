@@ -39,7 +39,6 @@ export default function Navigation() {
     { href: "/services", label: "Services", icon: Package },
     { href: "/process", label: "Process", icon: GitBranch },
     { href: "/testimonials", label: "Testimonials", icon: Star },
-    { href: "/pricing", label: "Pricing", icon: DollarSign },
     { href: "/about", label: "About", icon: User },
     { href: "/contact", label: "Contact", icon: MessageSquare }
   ];
