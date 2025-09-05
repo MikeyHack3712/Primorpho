@@ -240,114 +240,6 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Services Grid */}
-      <section className="py-6 md:py-8 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
-            {services.map((service) => (
-              <Card key={service.id} className={`backdrop-blur-sm bg-gray-900/50 border-gray-700/50 hover:${getColorClasses(service.color).split(' ')[1]} transition-all duration-300 relative overflow-hidden`}>
-                <CardHeader>
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className={`p-3 rounded-lg ${getColorClasses(service.color)}`}>
-                      <service.icon className="w-6 h-6" />
-                    </div>
-                    {service.badge && (
-                      <Badge variant="outline" className={service.badge === 'Popular' ? 'text-orange-400 border-orange-400/30' : service.badge === 'Trending' ? 'text-green-400 border-green-400/30' : 'text-yellow-400 border-yellow-400/30'}>
-                        {service.badge}
-                      </Badge>
-                    )}
-                  </div>
-                  <CardTitle className="text-xl text-cyan-400 mb-3">
-                    {service.title}
-                  </CardTitle>
-                  <p className="text-readable leading-relaxed">
-                    {service.description}
-                  </p>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    {service.features.map((feature, idx) => (
-                      <div key={idx} className="flex items-start gap-3">
-                        <CheckCircle className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
-                        <span className="text-sm text-gray-300">{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Additional Specialized Services */}
-      <section className="py-8 md:py-12 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold mb-4 text-purple-400 break-words">
-              Specialized E-commerce & Business Solutions
-            </h2>
-            <p className="text-base md:text-lg text-readable max-w-3xl mx-auto break-words">
-              Advanced features and integrations for serious online businesses ready to scale.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Card className="backdrop-blur-sm bg-gray-900/50 border-purple-400/30 p-6">
-              <div className="text-center">
-                <CreditCard className="w-8 h-8 text-purple-400 mx-auto mb-3" />
-                <h3 className="font-semibold text-purple-400 mb-2">Payment Processing</h3>
-                <ul className="text-sm text-gray-300 space-y-1">
-                  <li>• Stripe & PayPal integration</li>
-                  <li>• Subscription billing</li>
-                  <li>• Multi-currency support</li>
-                  <li>• Fraud protection</li>
-                </ul>
-              </div>
-            </Card>
-
-            <Card className="backdrop-blur-sm bg-gray-900/50 border-green-400/30 p-6">
-              <div className="text-center">
-                <Truck className="w-8 h-8 text-green-400 mx-auto mb-3" />
-                <h3 className="font-semibold text-green-400 mb-2">Fulfillment & Shipping</h3>
-                <ul className="text-sm text-gray-300 space-y-1">
-                  <li>• Real-time shipping rates</li>
-                  <li>• Order tracking</li>
-                  <li>• Warehouse integrations</li>
-                  <li>• International shipping</li>
-                </ul>
-              </div>
-            </Card>
-
-            <Card className="backdrop-blur-sm bg-gray-900/50 border-cyan-400/30 p-6">
-              <div className="text-center">
-                <BarChart className="w-8 h-8 text-cyan-400 mx-auto mb-3" />
-                <h3 className="font-semibold text-cyan-400 mb-2">Analytics & Reporting</h3>
-                <ul className="text-sm text-gray-300 space-y-1">
-                  <li>• Sales performance tracking</li>
-                  <li>• Customer behavior analysis</li>
-                  <li>• Inventory forecasting</li>
-                  <li>• ROI optimization</li>
-                </ul>
-              </div>
-            </Card>
-
-            <Card className="backdrop-blur-sm bg-gray-900/50 border-yellow-400/30 p-6">
-              <div className="text-center">
-                <Users className="w-8 h-8 text-yellow-400 mx-auto mb-3" />
-                <h3 className="font-semibold text-yellow-400 mb-2">Customer Management</h3>
-                <ul className="text-sm text-gray-300 space-y-1">
-                  <li>• Customer profiles & history</li>
-                  <li>• Loyalty programs</li>
-                  <li>• Email automation</li>
-                  <li>• Support ticket system</li>
-                </ul>
-              </div>
-            </Card>
-          </div>
-        </div>
-      </section>
-
       {/* Investment Tiers */}
       <section className="py-8 md:py-12 px-4">
         <div className="max-w-7xl mx-auto">
@@ -476,6 +368,114 @@ export default function Services() {
                 <p className="text-sm text-gray-400 max-w-2xl mx-auto">
                   Every dollar invested in professional web development typically returns $3-5 in increased revenue through better lead generation, improved conversion rates, and enhanced credibility.
                 </p>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Grid */}
+      <section className="py-6 md:py-8 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+            {services.map((service) => (
+              <Card key={service.id} className={`backdrop-blur-sm bg-gray-900/50 border-gray-700/50 hover:${getColorClasses(service.color).split(' ')[1]} transition-all duration-300 relative overflow-hidden`}>
+                <CardHeader>
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className={`p-3 rounded-lg ${getColorClasses(service.color)}`}>
+                      <service.icon className="w-6 h-6" />
+                    </div>
+                    {service.badge && (
+                      <Badge variant="outline" className={service.badge === 'Popular' ? 'text-orange-400 border-orange-400/30' : service.badge === 'Trending' ? 'text-green-400 border-green-400/30' : 'text-yellow-400 border-yellow-400/30'}>
+                        {service.badge}
+                      </Badge>
+                    )}
+                  </div>
+                  <CardTitle className="text-xl text-cyan-400 mb-3">
+                    {service.title}
+                  </CardTitle>
+                  <p className="text-readable leading-relaxed">
+                    {service.description}
+                  </p>
+                </CardHeader>
+                <CardContent>
+                  <div className="space-y-3">
+                    {service.features.map((feature, idx) => (
+                      <div key={idx} className="flex items-start gap-3">
+                        <CheckCircle className="w-4 h-4 text-green-400 mt-0.5 flex-shrink-0" />
+                        <span className="text-sm text-gray-300">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Additional Specialized Services */}
+      <section className="py-8 md:py-12 px-4">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-8">
+            <h2 className="text-2xl md:text-3xl font-bold mb-4 text-purple-400 break-words">
+              Specialized E-commerce & Business Solutions
+            </h2>
+            <p className="text-base md:text-lg text-readable max-w-3xl mx-auto break-words">
+              Advanced features and integrations for serious online businesses ready to scale.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-purple-400/30 p-6">
+              <div className="text-center">
+                <CreditCard className="w-8 h-8 text-purple-400 mx-auto mb-3" />
+                <h3 className="font-semibold text-purple-400 mb-2">Payment Processing</h3>
+                <ul className="text-sm text-gray-300 space-y-1">
+                  <li>• Stripe & PayPal integration</li>
+                  <li>• Subscription billing</li>
+                  <li>• Multi-currency support</li>
+                  <li>• Fraud protection</li>
+                </ul>
+              </div>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-green-400/30 p-6">
+              <div className="text-center">
+                <Truck className="w-8 h-8 text-green-400 mx-auto mb-3" />
+                <h3 className="font-semibold text-green-400 mb-2">Fulfillment & Shipping</h3>
+                <ul className="text-sm text-gray-300 space-y-1">
+                  <li>• Real-time shipping rates</li>
+                  <li>• Order tracking</li>
+                  <li>• Warehouse integrations</li>
+                  <li>• International shipping</li>
+                </ul>
+              </div>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-cyan-400/30 p-6">
+              <div className="text-center">
+                <BarChart className="w-8 h-8 text-cyan-400 mx-auto mb-3" />
+                <h3 className="font-semibold text-cyan-400 mb-2">Analytics & Reporting</h3>
+                <ul className="text-sm text-gray-300 space-y-1">
+                  <li>• Sales performance tracking</li>
+                  <li>• Customer behavior analysis</li>
+                  <li>• Inventory forecasting</li>
+                  <li>• ROI optimization</li>
+                </ul>
+              </div>
+            </Card>
+
+            <Card className="backdrop-blur-sm bg-gray-900/50 border-yellow-400/30 p-6">
+              <div className="text-center">
+                <Users className="w-8 h-8 text-yellow-400 mx-auto mb-3" />
+                <h3 className="font-semibold text-yellow-400 mb-2">Customer Management</h3>
+                <ul className="text-sm text-gray-300 space-y-1">
+                  <li>• Customer profiles & history</li>
+                  <li>• Loyalty programs</li>
+                  <li>• Email automation</li>
+                  <li>• Support ticket system</li>
+                </ul>
               </div>
             </Card>
           </div>
