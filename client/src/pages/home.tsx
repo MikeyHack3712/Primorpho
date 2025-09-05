@@ -67,12 +67,19 @@ export default function Home() {
 
       {/* What We Do - Simple Overview with Background */}
       <section className="py-16 md:py-24 px-6 relative">
-        {/* Subtle Background Pattern */}
-        <div 
-          className="absolute inset-0 opacity-15"
-          style={{ backgroundImage: `url(${cyberpunkCircuitImage})`, backgroundSize: '300px 300px', backgroundRepeat: 'repeat' }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-b from-gray-900/60 via-transparent to-gray-900/60"></div>
+        {/* Subtle Neural Grid Background */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/20 via-transparent to-purple-500/20"></div>
+          <div 
+            className="absolute inset-0"
+            style={{
+              backgroundImage: `
+                linear-gradient(90deg, rgba(103,232,249,0.1) 1px, transparent 1px),
+                linear-gradient(rgba(103,232,249,0.1) 1px, transparent 1px)
+              `,
+              backgroundSize: '60px 60px'
+            }}
+          ></div>
         </div>
         
         <div className="max-w-6xl mx-auto relative z-10">
