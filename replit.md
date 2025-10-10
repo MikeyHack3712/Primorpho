@@ -8,7 +8,12 @@ Primorpho is a full-stack web application designed to showcase custom web develo
 
 Preferred communication style: Simple, everyday language.
 
-## Recent Changes (August 2025)
+## Recent Changes (October 2025)
+
+**Portfolio Updates (October 10, 2025):**
+- Added Henrich Liquor e-commerce website to portfolio showcase
+- Updated portfolio page to display three flagship projects: Primorpho, Henrich Liquor, and KMBX West
+- Henrich Liquor features: Premium online liquor store with product catalog, secure checkout, order tracking, and mobile optimization
 
 **Professional Client Onboarding System (August 24, 2025):**
 - Implemented comprehensive professional client onboarding flow with structured intake forms

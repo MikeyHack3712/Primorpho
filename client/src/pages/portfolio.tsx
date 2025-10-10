@@ -23,6 +23,17 @@ export default function Portfolio() {
       isFlagship: true
     },
     {
+      title: "HENRICH LIQUOR",
+      category: "E-COMMERCE",
+      description: "Premium online liquor store with seamless shopping experience and secure payment integration",
+      metrics: { design: "Premium", experience: "Smooth", speed: "0.8s" },
+      tech: ["React", "Stripe", "Tailwind CSS", "Express"],
+      color: "yellow-400",
+      image: "https://images.unsplash.com/photo-1569529465841-dfecdab7503b?w=600&h=400&fit=crop&crop=center",
+      liveUrl: "https://henrichliquor.com",
+      features: ["Product Catalog", "Secure Checkout", "Order Tracking", "Mobile Optimized"]
+    },
+    {
       title: "KMBX WEST",
       category: "CONSTRUCTION",
       description: "Project management platform for modular homes",
@@ -50,7 +61,7 @@ export default function Portfolio() {
           
           <div className="max-w-3xl mx-auto backdrop-blur-sm bg-gray-900/30 border border-gray-700/30 rounded-lg p-4 md:p-6 mb-4 md:mb-8">
             <p className="text-base sm:text-lg md:text-xl text-gray-300 leading-relaxed break-words hyphens-none overflow-wrap-anywhere">
-              Flagship project: <span className="text-cyan-300">Primorpho</span> agency website and <span className="text-purple-300">KMBX West</span> construction platform.
+              Flagship projects: <span className="text-cyan-300">Primorpho</span> agency website, <span className="text-yellow-300">Henrich Liquor</span> e-commerce store, and <span className="text-purple-300">KMBX West</span> construction platform.
             </p>
           </div>
         </div>
