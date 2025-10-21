@@ -7,7 +7,7 @@
 ### Authentication & Authorization
 - ✅ **Admin Authentication**: bcrypt password hashing (cost factor 12)
 - ✅ **Session Management**: Secure httpOnly cookies with SameSite protection
-- ✅ **Replit Auth Integration**: OpenID Connect with secure session storage
+- ✅ **Primorpho Auth Integration**: OpenID Connect with secure session storage
 - ✅ **Password Security**: bcrypt for new passwords, legacy SHA-256 support
 - ✅ **Production Validation**: Enforced environment variable checks
 

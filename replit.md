@@ -2,87 +2,83 @@
 
 ## Overview
 
-Primorpho is a full-stack web application designed to showcase custom web development services with a futuristic, neural-enhanced theme. The platform aims to attract wealthy business clients by emphasizing expertise, strategic partnerships, and measurable results. It features client portfolio displays, service packages, contact forms, a website audit tool, and an admin dashboard for managing submissions and reservations. The core vision is to provide handcrafted, conversion-focused websites that act as a business's best salesperson.
+Primorpho is a professional web development service platform designed to attract and convert high-value business clients. The platform combines a futuristic, neural-themed design with comprehensive business tools including contact forms, website audits, consultation booking, mood board generation, and a full client onboarding system. Built as a modern full-stack application, it serves both as a marketing website and an operational platform for managing client relationships and projects.
 
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
 
-## Recent Changes (October 2025)
-
-**Portfolio Updates (October 10, 2025):**
-- Added Henrich Liquor e-commerce website to portfolio showcase
-- Updated portfolio page to display three flagship projects: Primorpho, Henrich Liquor, and KMBX West
-- Henrich Liquor features: Premium online liquor store with product catalog, secure checkout, order tracking, and mobile optimization
-
-**Professional Client Onboarding System (August 24, 2025):**
-- Implemented comprehensive professional client onboarding flow with structured intake forms
-- Created detailed client intake form covering personal info, project details, business goals, features, design preferences, and technical requirements
-- Built onboarding dashboard showing project phases, progress tracking, and milestone management
-- Added client portal for project communication, file sharing, and progress monitoring
-- Integrated onboarding resources page with guides, FAQs, and past work examples
-- Enhanced home page with professional onboarding call-to-action section
-- Added server-side API endpoint for client intake form processing with automated email notifications
-- Professional email templates for client confirmation and admin notifications
-
-**Pricing Structure Overhaul:**
-- Redesigned entire pricing approach from "packages" to "Strategic Investment Levels"
-- Changed package names: Foundation ($3,500), Growth Engine ($6,000), Market Leader ($12,000)
-- Added "Starting at" pricing to emphasize consultation-driven approach
-- Enhanced value propositions focusing on ROI and business outcomes
-- Updated all forms, chatbots, and AI responses with new structure
-- Improved button text wrapping on homepage for better mobile experience
-
-**Copy and Messaging Updates:**
-- Removed promises about outcomes outside direct control (sales numbers, traffic growth)
-- Updated language to emphasize commitment to understanding client vision
-- Focus on building smooth, functional, and reliable websites
-- Emphasize quality design and development standards
-- Changed AI assistant name from Sarah to Melie
-
-**New Features:**
-- Implemented personalized user greeting with dynamic time-of-day backgrounds
-- Greeting component shows different messages and visual themes based on current time
-- Optional user name storage for personalized experience
-- Time-aware messaging and visual styling
-
 ## System Architecture
 
-### UI/UX Decisions
-- **Theme**: Custom futuristic cyberpunk theme with neon accents (cyan, purple, yellow) and dark mode design.
-- **Visuals**: Glass morphism effects, neural grid backgrounds, animated scanner lines, and subtle tech animations.
-- **Responsiveness**: Mobile-first approach with optimized spacing and typography for all screen sizes.
-- **Interactivity**: Hover effects, animations, and interactive elements.
-- **Branding**: Consistent use of Primorpho branding, professional typography (Orbitron), and a refined logo without excessive effects.
-- **Design Consistency**: Unified card styling, button designs, and color schemes across all pages.
+### Frontend Architecture
+- **Framework**: React 18 with TypeScript and ES modules
+- **Routing**: Wouter for lightweight client-side routing
+- **UI Framework**: Tailwind CSS with shadcn/ui component library
+- **State Management**: TanStack Query (React Query) for server state synchronization
+- **Build System**: Vite with TypeScript compilation and hot module replacement
+- **Styling Approach**: CSS-in-JS with Tailwind utilities, custom CSS variables for theming
+- **Design System**: Dual-theme support (futuristic neural theme and conservative professional theme) selectable via URL parameter
+- **3D Graphics**: React Three Fiber with Drei helpers for interactive 3D elements (Neural3D component)
 
-### Technical Implementations
-- **Frontend**: React 18 with TypeScript, Vite for bundling, Wouter for routing, Tailwind CSS for styling (with shadcn/ui), React Query for server state, and React Hook Form with Zod for forms.
-- **Backend**: Node.js with Express.js.
-- **Database**: Drizzle ORM with PostgreSQL.
-- **Authentication**: Replit Auth with OpenID Connect for user management and session-based authentication.
-- **Email Service**: SendGrid for notifications, with Gmail SMTP fallback.
+### Backend Architecture
+- **Runtime**: Node.js 18+ with Express.js framework
+- **Language**: TypeScript with strict type checking, ES module syntax throughout
+- **API Design**: RESTful endpoints with comprehensive validation
+- **Session Management**: express-session with PostgreSQL store (connect-pg-simple)
+- **Authentication**: Dual system - Primorpho Auth (OpenID Connect) for client portal, separate bcrypt-based admin authentication
+- **Rate Limiting**: In-memory request tracking with configurable windows per endpoint
+- **Security**: HTTP security headers, CORS configuration, input validation with Zod schemas
 
-### Feature Specifications
-- **Core Pages**: Cover (immersive entrance), Home (service intro, CTAs), Services (package offerings), Portfolio (project showcases), About (developer background), Contact (multi-purpose form, audit request), Tools (website audit), Admin (dashboard).
-- **Professional Onboarding System**: Comprehensive client intake forms, onboarding flow with progress tracking, client portal with project dashboard, resources page with guides and FAQs, automated email notifications for client confirmation and admin alerts.
-- **Authentication**: Secure admin routes with user role validation and bcrypt password hashing.
-- **Data Flow**: Structured flows for contact form submissions, audit tool requests, slot reservations, and professional client intake, including database storage and email notifications.
-- **Audit Tool**: Integrates Google PageSpeed Insights API for authentic Core Web Vitals and performance metrics, with a professional analysis fallback.
-- **AI Assistant**: OpenAI-powered chatbot for guiding users and providing information on services and pricing.
-- **Deployment**: Replit hosting with autoscale, Node.js production server, and environment configuration for API keys and database connections.
+### Data Storage Solutions
+- **Database**: PostgreSQL with Neon Database serverless driver
+- **ORM**: Drizzle ORM with type-safe schema definitions
+- **Schema Design**: 
+  - Core tables: users, sessions, clients, projects, invoices
+  - Business tables: contact_submissions, slot_reservations, audit_results, mood_boards, consultations
+  - Project management: project_milestones, deliverables, project_notes, project_updates, project_status_history
+- **Connection Pooling**: Neon serverless pool for optimized connections
+- **Migrations**: Drizzle Kit for schema management
+
+### Authentication & Authorization
+- **Client Authentication**: Primorpho Auth with OpenID Connect integration for client portal access
+- **Admin Authentication**: Separate bcrypt-based system with session tokens, environment-driven credentials
+- **Password Security**: bcrypt with cost factor 12 for new passwords, legacy SHA-256 support for migration
+- **Session Storage**: PostgreSQL-backed sessions with 7-day TTL, HTTP-only cookies with SameSite protection
+- **Authorization Pattern**: Middleware-based (isAuthenticated, requireAdminAuth) for route protection
 
 ## External Dependencies
 
-- **@neondatabase/serverless**: PostgreSQL connection for Neon database.
-- **drizzle-orm**: Type-safe database ORM.
-- **@tanstack/react-query**: Server state management.
-- **@sendgrid/mail**: Email service integration.
-- **passport**: Authentication middleware.
-- **@radix-ui/***: Accessible UI primitives.
-- **tailwindcss**: Utility-first CSS framework.
-- **class-variance-authority**: Component variant management.
-- **lucide-react**: Icon library.
-- **googleapis**: Google Calendar API integration.
-- **nodemailer**: Email sending for Gmail SMTP.
-- **openai**: AI chatbot functionality.
+### Third-Party APIs
+- **Google PageSpeed Insights API**: Website performance audits and Core Web Vitals analysis
+- **OpenAI GPT-4**: AI-powered chatbot (Melie) with fallback to rule-based responses when API unavailable
+- **Google Calendar API**: Optional integration for consultation booking (via service account with JWT auth)
+
+### Email Services
+- **SendGrid**: Primary email delivery system for notifications and client communications
+- **Gmail SMTP**: Fallback email service via nodemailer with App Password authentication
+- **Email Fallback Strategy**: Attempts SendGrid first, falls back to Gmail SMTP, logs failures for manual follow-up
+
+### Payment Integration
+- **PayPal SDK**: Server-side integration for payment processing (installed but implementation pending)
+- **Stripe**: Client-side integration libraries installed for future payment features
+
+### Development Tools
+- **Replit Integration**: Vite plugin for runtime error overlay and cartographer (development only)
+- **TypeScript**: Strict type checking with incremental builds
+- **ESLint & Prettier**: Code quality and formatting (configuration present)
+
+### Key Environment Variables Required
+- `DATABASE_URL`: PostgreSQL connection string (auto-provided by Neon/Replit)
+- `OPENAI_API_KEY`: For AI chatbot functionality (optional, has fallback)
+- `SENDGRID_API_KEY`: For email notifications
+- `GMAIL_USER` & `GMAIL_APP_PASSWORD`: Fallback email service
+- `GOOGLE_PAGESPEED_API_KEY`: Website audit functionality
+- `ADMIN_USERNAME` & `ADMIN_PASSWORD_HASH`: Admin dashboard access (production security)
+- `SESSION_SECRET`: Session encryption key
+- `GOOGLE_CALENDAR_PRIVATE_KEY` & `GOOGLE_CALENDAR_CLIENT_EMAIL`: Optional calendar integration
+
+### Build & Deployment
+- **Build Process**: Vite for frontend bundling, esbuild for server-side bundling
+- **Deployment Targets**: Configured for Replit deployment with Railway/Vercel alternatives documented
+- **Production Optimization**: Code splitting, tree shaking, minification via Vite
+- **Static Assets**: Served from dist/public in production, Vite dev server in development
