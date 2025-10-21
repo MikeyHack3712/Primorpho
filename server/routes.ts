@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { setupAuth, isAuthenticated } from "./replitAuth";
+import { setupAuth, isAuthenticated } from "./primorphoAuth";
 import { setupAdminAuth, requireAdminAuth } from "./admin-auth";
 import { sendEmailViaGmail } from "./gmail";
 import { sendEmail as sendGridEmail } from "./sendgrid";
